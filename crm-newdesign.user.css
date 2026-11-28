@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.21
+@version        1.16.22
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3141,7 +3141,24 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 #kt_content .card-header .card-toolbar{align-items:center!important}
 
 /* ===== thumbnails inside tables: big enough to see ===== */
-#kt_content table.MuiTable-root td.MuiTableCell-root img:not(.main-page-icon, [width="16"], [width="20"], [width="24"]){width:auto!important;height:64px!important;max-width:128px!important;object-fit:cover;border-radius:10px!important;border:1px solid var(--nd-line)}
+#kt_content table.MuiTable-root td.MuiTableCell-root img:not(.main-page-icon, [width][height], button *, .btn *){width:auto!important;height:64px!important;max-width:128px!important;object-fit:cover;border-radius:10px!important;border:1px solid var(--nd-line)}
 #kt_content table.MuiTable-root td.MuiTableCell-root img.rounded[style*="aspect-ratio"]{width:114px!important;height:64px!important}
+
+/* ===== referrer QR table: QR right after the number, real QR preview shown ===== */
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"]{display:block!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody){display:block!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr{display:flex!important;align-items:center;width:100%!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :is(th,td){display:flex!important;align-items:center;justify-content:center;box-sizing:border-box}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(1){order:0;flex:0 0 96px!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(2){order:1;flex:0 0 72px!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(5){order:2;flex:0 0 200px!important;gap:8px}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(3){order:3;flex:1 1 auto!important;justify-content:flex-start}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(4){order:4;flex:0 0 96px!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > canvas{display:block!important;width:88px!important;height:88px!important;border-radius:10px;border:1px solid var(--nd-line);padding:4px;background:#fff}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > .MuiIconButton-root{width:40px;height:40px;background:var(--nd-tint)!important;border-radius:12px!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > .MuiIconButton-root svg{font-size:22px!important}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > thead > tr > th:nth-child(5) span[style*="color: red"]{display:block;font-size:11px;font-weight:500;line-height:1.3;white-space:normal}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > thead > tr{background:var(--nd-tint)!important;border-radius:12px}
+#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :is(th,td).MuiTableCell-root{background:transparent!important;box-shadow:none!important;border-right:0!important}
 
 }
