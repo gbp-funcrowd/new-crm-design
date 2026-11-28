@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.25
+@version        1.13.26
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2634,5 +2634,25 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
   #kt_content div:has(> .qr-container) > div.d-flex{justify-content:flex-start!important;text-align:left}
 }
 #kt_content#kt_content .setting-page{max-width:none!important;width:100%!important}
+
+/* ===== Notification: ไอคอนช่องทาง + การ์ดมือถือ ===== */
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex{flex-wrap:wrap;gap:6px;justify-content:center}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div{display:inline-flex!important;align-items:center;gap:6px;padding:4px 10px 4px 5px!important;border:1px solid var(--nd-line)!important;border-radius:999px!important;background:var(--nd-card)!important;color:var(--nd-text)!important;font-size:12.5px!important;font-weight:600!important;line-height:1.4;white-space:nowrap}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div::before{content:"";width:18px;height:18px;flex:none;border-radius:5px;background:var(--nd-tint) center/contain no-repeat}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div:is([data-nd-ch="line"],[style*="color: rgb(40, 167, 69)"]){color:#05a24a!important}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div:is([data-nd-ch="line"],[style*="color: rgb(40, 167, 69)"])::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306C755'/%3E%3Cpath d='M12 5.5c-4.1 0-7.5 2.6-7.5 5.9 0 2.9 2.7 5.4 6.3 5.8l-.3 1.9c0 .3.2.4.5.3 1.6-.9 4.6-2.8 6.1-4.6.9-1 1.4-2.2 1.4-3.4 0-3.3-3.4-5.9-7.5-5.9z' fill='%23fff'/%3E%3C/svg%3E");background-color:transparent}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div[data-nd-ch="telegram"]{color:#1c8fcc!important}
+#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div[data-nd-ch="telegram"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%232AABEE'/%3E%3Cpath d='M5.4 11.7l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z' fill='%23fff'/%3E%3C/svg%3E");background-color:transparent;border-radius:50%}
+@media (max-width:767.98px){
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr{grid-template-columns:auto 1fr!important;box-shadow:none!important;padding:14px!important;gap:8px 10px!important}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root{border:0!important;box-shadow:none!important}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(2){grid-column:1!important;grid-row:1!important;justify-self:start!important}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(1){grid-column:2!important;grid-row:1!important;justify-self:end;text-align:right!important}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(3){font-size:13.5px!important;line-height:1.6!important;word-break:break-word}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(4){display:flex!important;align-items:center;gap:8px;border-top:1px solid var(--nd-line)!important;padding-top:10px!important;margin-top:2px}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(4)::before{display:inline!important;margin:0!important;font-size:12px}
+#kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(4):has(> .d-flex:empty){display:none!important}
+#kt_content .setting-page table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex{justify-content:flex-start}
+}
 
 }

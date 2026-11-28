@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.5.0
+// @version      1.6.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -209,6 +209,15 @@
   });
   const startFmt = () => setInterval(fmtAxis, 700);
   if (document.body) startFmt(); else document.addEventListener('DOMContentLoaded', startFmt, { once: true });
+
+
+  // ป้ายช่องทางในหน้าแจ้งเตือน (Sent to): ติด data-nd-ch ให้ CSS ใส่ไอคอน LINE / Telegram
+  const tagChannels = () => document.querySelectorAll('#kt_content table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex > div:not([data-nd-ch])').forEach((d) => {
+    const t = d.textContent.trim().toLowerCase();
+    d.dataset.ndCh = t.includes('telegram') ? 'telegram' : t.includes('line') ? 'line' : 'other';
+  });
+  const startTag = () => setInterval(tagChannels, 700);
+  if (document.body) startTag(); else document.addEventListener('DOMContentLoaded', startTag, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
