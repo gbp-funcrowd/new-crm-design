@@ -131,8 +131,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div[mode="default"] + .d-flex.py-3:has(> select) > select{width:auto!important;min-width:70px;height:36px!important;margin:0!important;border-radius:10px!important;background:var(--nd-tint-2)!important;color:var(--nd-primary)!important;font-weight:600!important;padding:0 26px 0 12px!important}
 #kt_content div[mode="default"] + .d-flex.py-3:has(> select) > span{font-size:12.5px;color:var(--nd-muted);white-space:normal}
 #kt_content div[mode="default"]:empty + .d-flex.py-3:has(> select),#kt_content div[mode="default"] + .d-flex.py-3:has(> select[disabled]){display:none!important}
-#kt_content div[mode="default"].sc-dCFHLb:empty{display:block!important;width:auto!important;box-sizing:border-box;min-height:0;margin:0 var(--nd-gutter,16px)!important;padding:22px 16px 22px 64px!important;border:1.5px dashed var(--nd-line-2);border-radius:var(--nd-radius);background:#fff;position:relative;max-width:1100px}
-#kt_content div[mode="default"].sc-dCFHLb:empty::before{content:"";position:absolute;left:16px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:12px;background:var(--nd-tint)}
+#kt_content div[mode="default"].sc-dCFHLb:empty{display:block!important;width:auto!important;box-sizing:border-box;min-height:0;margin:0 var(--nd-gutter,16px)!important;padding:22px 16px!important;text-align:center;border:1.5px dashed var(--nd-line-2);border-radius:var(--nd-radius);background:#fff;position:relative;max-width:1100px}
 #kt_content div[mode="default"].sc-dCFHLb:empty::after{content:"ยังไม่มีรายการในหมวดนี้";font-size:14px;color:var(--nd-muted);font-weight:500}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{width:100%!important;max-width:520px;justify-self:stretch}
@@ -142,3 +141,30 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] *{height:100%!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] img{width:100%!important;object-fit:cover!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > .text-left{margin:0!important;padding:12px 14px!important}
+
+/* ===== หน้ารายละเอียดสินค้า (shopProduct/<id>) แบบแอปในมือถือ ===== */
+@media (max-width:767.98px){
+#kt_content div:has(> .card-toolbar + .center-content){position:relative;padding-top:0!important}
+#kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar{position:absolute;top:12px;left:var(--nd-gutter,16px);z-index:5;margin:0!important}
+#kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar > div{margin:0!important}
+#kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar .btn{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;border:0!important}
+#kt_content .card-toolbar + .center-content{padding:0!important}
+#kt_content .card-toolbar + .center-content > div{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 96px!important;overflow:visible!important}
+#kt_content .card-toolbar + .center-content > div > div:first-child{background:var(--nd-tint-2);aspect-ratio:1 / 1;max-height:62vh;overflow:hidden}
+#kt_content .card-toolbar + .center-content > div > div:first-child :is(.carousel,.carousel-inner,.carousel-item){height:100%}
+#kt_content .card-toolbar + .center-content .carousel img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover}
+#kt_content .card-toolbar + .center-content > div > div:not(:first-child){background:#fff;position:relative;z-index:1}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2){margin-top:-24px!important;border-radius:24px 24px 0 0;padding:22px 18px 6px!important;box-shadow:0 -8px 24px -16px color-mix(in srgb,var(--nd-ink) 40%,transparent)}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2)::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--nd-line-2)}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:first-child > div:first-child > div:first-child{font-size:21px!important;font-weight:700!important;line-height:1.35!important;color:var(--nd-text)!important}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:first-child .d-flex > div:first-child{font-size:24px!important}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child{margin-top:14px!important;padding:8px 8px 8px 10px!important;background:var(--nd-tint-2)!important;border:0!important;border-radius:16px!important}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child > .d-flex{gap:10px;min-width:0}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child > .d-flex > img{width:34px!important;height:34px!important;border-radius:50%!important;object-fit:cover;background:#fff}
+#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child > .d-flex > span{font-size:13.5px!important;font-weight:600!important;color:var(--nd-text)!important;line-height:1.3}
+#kt_content .card-toolbar + .center-content div:has(> .flaticon2-next){flex:none;white-space:nowrap;background:#fff!important}
+#kt_content .card-toolbar + .center-content > div > div[style*="max-width: 500px"]{margin:0!important;padding:18px 18px 8px!important;font-size:16px!important;font-weight:700!important;max-width:none!important;border-top:8px solid var(--nd-bg,#f4f4f8)}
+#kt_content .card-toolbar + .center-content > div > div:has(> .ql-editor){padding:0 18px 20px!important}
+#kt_content div:has(> .card-toolbar + .center-content) ~ .d-flex.justify-content-center.mt-4:not(:empty),#kt_content .card-toolbar + .center-content ~ .d-flex.justify-content-center.mt-4:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0!important;padding:12px var(--nd-gutter,16px) calc(12px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--nd-line);gap:10px}
+#kt_content div:has(> .card-toolbar + .center-content) ~ .d-flex.justify-content-center.mt-4:not(:empty) :is(.btn,button){flex:1 1 0;min-height:48px;border-radius:14px!important;margin:0!important}
+}
