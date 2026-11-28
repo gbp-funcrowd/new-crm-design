@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.11.1
+// @version      1.12.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -438,6 +438,22 @@
   });
   const startTabs = () => setInterval(tagTabs, 300);
   if (document.body) startTabs(); else document.addEventListener('DOMContentLoaded', startTabs, { once: true });
+
+  // ย้ายคอลัมน์ "ทำรายการ" ไปท้ายตาราง: ติด data-nd-n (จำนวนคอลัมน์) + data-nd-a1/a2 (ตำแหน่งคอลัมน์ทำรายการ) ให้ CSS จัดด้วย grid
+  const ACT_RE = /^(ทำรายการ|actions?|จัดการ|ดำเนินการ|แก้ไข)$/i;
+  const tagActions = () => document.querySelectorAll('#kt_content table[style*="--col-"]:not([style*="--col-qrcode-size"])').forEach((t) => {
+    const ths = t.querySelectorAll(':scope > thead > tr:first-child > th');
+    const n = ths.length, idx = [];
+    ths.forEach((th, i) => { if (ACT_RE.test(th.textContent.replace(/\s+/g, ' ').trim())) idx.push(i); });
+    // ย้ายเฉพาะคอลัมน์ที่ยังไม่อยู่ท้าย (สูงสุด 2 คอลัมน์)
+    const ok = n >= 3 && idx.length && idx.length <= 2 && idx[idx.length - 1] < n - 1;
+    const want = ok ? [String(n), String(idx[0]), idx[1] != null ? String(idx[1]) : ''] : ['', '', ''];
+    ['ndN', 'ndA1', 'ndA2'].forEach((k, j) => {
+      if (want[j]) { if (t.dataset[k] !== want[j]) t.dataset[k] = want[j]; } else if (k in t.dataset) delete t.dataset[k];
+    });
+  });
+  const startAct = () => { tagActions(); setInterval(tagActions, 400); };
+  if (document.body) startAct(); else document.addEventListener('DOMContentLoaded', startAct, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
