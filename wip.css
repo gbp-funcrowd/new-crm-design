@@ -1,16 +1,15 @@
 
-/* ===== ซ่อนปุ่มลอย F (แชท Funcrowd Care / AI) ===== */
-#kt_content div:has(> button > img):has(> a .circle){display:none!important}
-/* ===== การ์ดตารางในมือถือ: ไม่มีพื้นเทาตอนแตะ/ชี้ ===== */
-@media (max-width:767.98px){
-#kt_content .MuiTableBody-root > tr > td::after{background-color:transparent!important;box-shadow:none!important}
-#kt_content .MuiTableBody-root > tr:hover > td, #kt_content .MuiTableBody-root > tr.Mui-selected > td{background-image:none!important}
-/* packages v2: ช่องข้อมูลเป็นกล่องสีอ่อน ไม่มีเส้นประ */
-#kt_content table[style*="--col-packLimit-size"] > tbody > tr, #kt_content table[style*="--col-packLimit-size"] > tbody > tr:hover{gap:0 8px!important;padding:14px!important;background:#fff!important}
-#kt_content#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td.MuiTableCell-root{border-top:0!important;border-bottom:0!important}
-#kt_content#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td.MuiTableCell-root[data-index="3"]{margin-top:6px!important;padding:8px 12px!important;background:var(--nd-tint)!important;border-radius:12px!important}
-#kt_content#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td.MuiTableCell-root:is([data-index="5"],[data-index="6"],[data-index="7"],[data-index="8"],[data-index="9"],[data-index="10"],[data-index="11"],[data-index="12"]){flex:0 0 calc(50% - 4px)!important;width:calc(50% - 4px)!important;margin-top:8px!important;padding:8px 12px!important;background:var(--nd-tint)!important;border-radius:12px!important;align-self:stretch!important;justify-content:flex-start!important;gap:2px!important}
-#kt_content#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td.MuiTableCell-root:is([data-index="1"],[data-index="13"],[data-index="15"]){border-top:1px solid var(--nd-line)!important;margin-top:12px!important;padding-top:10px!important}
-#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"]){flex-direction:row!important;gap:6px!important}
-#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"])::before{order:2}
-}
+/* ===== ฟอร์มแพ็กเกจ: หน่วยท้ายช่องตัวเลข ===== */
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])){position:relative}
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])) > input{padding-right:56px!important}
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"]))::after{position:absolute;right:14px;bottom:0;height:var(--nd-input-h,46px);display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--nd-muted);pointer-events:none}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="originalPrice"])::after{content:"บาท"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="specialPrice"])::after{content:"บาท"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="point"])::after{content:"คะแนน"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="numberOfUses"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfUsesPerDayPerUser"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfUsesPerMonthPerUser"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limit"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerUser"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerDayPerUser"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])::after{content:"สิทธิ์"}
