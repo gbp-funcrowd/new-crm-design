@@ -3591,3 +3591,8 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
   #kt_content div[style*="justify-content: flex-end"]:has(> .btn-light:first-child + .btn-primary:last-child) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;box-shadow:none!important;font-size:var(--nd-fs-base)!important}
   #kt_content div[style*="justify-content: flex-end"]:has(> .btn-light:first-child + .btn-primary:last-child) > .btn-primary{flex-grow:2}
 }
+@media (max-width:767.98px){
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child){flex:1 1 auto;gap:8px!important;margin-top:8px}
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;box-shadow:none!important;font-size:var(--nd-fs-base)!important}
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn-primary{flex-grow:2}
+}
