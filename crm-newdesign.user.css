@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.12.1
+@version        1.12.2
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2240,6 +2240,11 @@ body .modal-body[style*="align-items: center"] > div{margin-top:auto;margin-bott
 @media (max-width:767.98px){
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] > div > div:empty{display:none!important}
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] > div > button{flex:1 1 0!important;width:auto!important;max-width:none!important}
+}
+/* ===== /tier: การ์ดระดับกลุ่มกว้างเท่าส่วนอื่น ===== */
+@media (max-width:767.98px){
+#kt_content .card > .card-body > div[class*="sc-"]:has(> .card.card-custom){padding-left:0!important;padding-right:0!important}
+#kt_content .card > .card-body > div[class*="sc-"]:has(> .card.card-custom) > .card.card-custom{margin-left:0!important;margin-right:0!important;width:100%!important}
 }
 
 }
