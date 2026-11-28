@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.23
+@version        1.13.24
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2621,5 +2621,17 @@ body .MuiDialogContent-root form fieldset > .MuiFormLabel-root{font-family:inher
 :is(body .MuiDialog-paper, #kt_content) .MuiChip-root:is(.MuiChip-filled,.MuiChip-colorPrimary){border-radius:999px!important;background:var(--nd-primary)!important;color:#fff!important;border-color:var(--nd-primary)!important;font-family:inherit!important}
 body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked{color:var(--nd-primary)!important}
 body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{background:var(--nd-primary)!important;opacity:.45!important}
+/* ===== /invite: เต็มความกว้าง ===== */
+#kt_content div:has(> .qr-container){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+@media (min-width:900px){
+  #kt_content div:has(> .qr-container){display:grid!important;grid-template-columns:minmax(260px,380px) 1fr;column-gap:40px;align-items:center;align-content:start}
+  #kt_content div:has(> .qr-container) > h2{grid-column:1 / -1}
+  #kt_content div:has(> .qr-container) > .qr-container{grid-column:1;grid-row:2 / span 6;align-self:start}
+  #kt_content div:has(> .qr-container) > :not(h2):not(.qr-container){grid-column:2}
+  #kt_content div:has(> .qr-container) > hr{display:none!important}
+  #kt_content div:has(> .qr-container) > div[style*="justify-content: center"]{justify-content:flex-start!important}
+  #kt_content div:has(> .qr-container) > div[style*="justify-content: center"] > button{max-width:360px}
+  #kt_content div:has(> .qr-container) > div.d-flex{justify-content:flex-start!important;text-align:left}
+}
 
 }
