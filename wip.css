@@ -1,8 +1,8 @@
 
 /* ===== sidebar: sub-items sit on a darker inset panel ===== */
-#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))){background:rgba(0,0,0,.16)!important}
-#kt_aside .menu-nav > li.menu-item:not(:has(> a.menu-link:not(:has(svg, img, .menu-icon, i)))) + #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))){border-top-left-radius:14px;border-top-right-radius:14px;padding-top:6px!important;margin-top:4px!important}
-#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))):not(:has(+ #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))))){border-bottom-left-radius:14px;border-bottom-right-radius:14px;padding-bottom:6px!important;margin-bottom:6px!important}
-#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))) > a.menu-link::after{background:color-mix(in srgb, var(--nd-primary), #000 16%)!important}
-#kt_aside .menu-nav > li.menu-item:not(:has(> a.menu-link:not(:has(svg, img, .menu-icon, i)))) + #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))) > a.menu-link::before{top:50%!important}
-#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))):not(:has(+ #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link:not(:has(svg, img, .menu-icon, i))))) > a.menu-link::before{bottom:50%!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child){background:rgba(0,0,0,.16)!important}
+#kt_aside .menu-nav > li:not(:has(> a.menu-link > .menu-text:first-child)) + li.menu-item:has(> a.menu-link > .menu-text:first-child){border-top-left-radius:14px;border-top-right-radius:14px;padding-top:6px!important;margin-top:4px!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child):not(:has(+ li.menu-item > a.menu-link > .menu-text:first-child)){border-bottom-left-radius:14px;border-bottom-right-radius:14px;padding-bottom:6px!important;margin-bottom:6px!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::after{background:color-mix(in srgb, var(--nd-primary), #000 16%)!important}
+#kt_aside .menu-nav > li:not(:has(> a.menu-link > .menu-text:first-child)) + li.menu-item:has(> a.menu-link > .menu-text:first-child) > a.menu-link::before{top:50%!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child):not(:has(+ li.menu-item > a.menu-link > .menu-text:first-child)) > a.menu-link::before{bottom:50%!important}
