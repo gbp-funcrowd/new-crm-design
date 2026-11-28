@@ -8,3 +8,4 @@
 #kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table{min-width:0!important;width:100%!important;table-layout:fixed}
 #kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > thead{display:none!important}
 #kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan]{width:100%!important;max-width:none!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) > button{align-self:end!important}
