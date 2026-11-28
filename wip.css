@@ -1,7 +1,4 @@
 
-/* thumbnails: never enlarge icon images that declare their own size */
-#kt_content table.MuiTable-root td.MuiTableCell-root img[width][height]{width:revert-layer!important;height:revert-layer!important;max-width:none!important;border:0!important;border-radius:0!important}
-
 /* ===== referrer QR table: QR right after the number, real QR preview shown ===== */
 #kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"]{display:block!important}
 #kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody){display:block!important}
