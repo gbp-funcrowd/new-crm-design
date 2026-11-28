@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.19
+@version        1.16.20
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3135,5 +3135,9 @@ body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body
 #kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child:has(> .btn-primary.mr-3:only-child){height:0;margin:0!important}
 #kt_content#kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child{position:absolute!important;top:20px;right:calc(var(--nd-pad) + var(--nd-toolbar-w, 142px) + 12px);margin:0!important;z-index:2}
 #kt_content:has(.card.card-custom > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child) > #nd-back.nd-inline{transform:translateX(-180px)}
+
+/* ===== back buttons same height as primary buttons (44px) so they line up ===== */
+body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left){height:44px!important;min-height:44px!important;padding:0 16px 0 14px!important}
+#kt_content .card-header .card-toolbar{align-items:center!important}
 
 }
