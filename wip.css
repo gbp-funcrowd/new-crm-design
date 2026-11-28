@@ -232,3 +232,5 @@
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))){background:transparent!important;box-shadow:none!important;border:0!important}
 }
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) tbody td[colspan] p{font-size:0!important}
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) tbody td[colspan] p::after{content:"ยังไม่มีโปรโมชั่น กด “สร้างโปรโมชั่น” เพื่อเริ่มต้น";font-size:14px}
