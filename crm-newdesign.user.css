@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.16
+@version        1.16.17
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3064,5 +3064,28 @@ body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body
 #kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar{height:6px;width:6px}
 #kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:99px}
 #kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar-track{background:transparent}
+
+/* ===== filter rows (customers etc): every control bottom-aligned, same 44px height ===== */
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary){align-items:flex-end!important;row-gap:12px}
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"]{margin-top:0!important;justify-content:flex-end!important;align-self:flex-end!important}
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"] > select.form-control, #kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"] > div:has(input){height:44px!important;min-height:44px!important;box-sizing:border-box}
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"]:has(> .btn-primary){display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:8px}
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"] > .btn{height:44px!important;min-height:44px!important;min-width:0!important;padding:0 18px!important;margin:0!important;border-radius:12px!important;flex:none!important}
+#kt_content#kt_content .form-group.row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > .btn-primary) > [class*="col-"] > .btn-secondary{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
+/* status select + search + trash switch rows (packages, promotions, coupons…) */
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control){align-items:flex-end!important;row-gap:12px;margin-bottom:16px!important}
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]{margin-top:0!important;justify-content:flex-end!important}
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"] > input.form-control{height:44px!important}
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> input.form-control){flex:1 1 220px!important;max-width:320px!important}
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> .MuiSwitch-root){flex:0 0 auto!important;width:auto!important;max-width:none!important;flex-direction:row!important;align-items:center!important;height:44px;gap:2px}
+#kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> .MuiSwitch-root) > label{margin:0!important;white-space:nowrap;font-size:14px!important;color:var(--nd-text)}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root){align-items:flex-end!important;row-gap:12px}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:empty{display:none!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]{margin-top:0!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > input.form-control{height:44px!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:has(> input.form-control){flex:1 1 220px!important;max-width:320px!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:has(> div > .MuiSwitch-root){flex:0 0 auto!important;width:auto!important;max-width:none!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > div:has(> .MuiSwitch-root){display:flex!important;align-items:center;height:44px;gap:2px;white-space:nowrap}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > div:has(> .MuiSwitch-root) > label{margin:0!important;font-size:14px!important;color:var(--nd-text)}
 
 }
