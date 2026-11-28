@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.10.0
+// @version      1.11.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -218,10 +218,10 @@
     const here = location.pathname.replace(/\/$/, '');
     const link = [...document.querySelectorAll('#kt_aside a.menu-link[href]')].find((a) => { try { return new URL(a.href).pathname.replace(/\/$/, '') === here; } catch (e) { return false; } });
     const li = (link && link.closest('li')) || document.querySelector('#kt_aside li.menu-item-active');
-    let store = {}; try { store = JSON.parse(localStorage.getItem('nd_title_icons') || '{}'); } catch (e) {}
-    const remember = (u) => { if (u && store[here] !== u) { store[here] = u; try { localStorage.setItem('nd_title_icons', JSON.stringify(store)); } catch (e) {} } return u; };
+    let store = {}; try { store = JSON.parse(localStorage.getItem('nd_title_icons2') || '{}'); } catch (e) {}
+    const remember = (u) => { if (u && store[here] !== u) { store[here] = u; try { localStorage.setItem('nd_title_icons2', JSON.stringify(store)); } catch (e) {} } return u; };
     if (!li) return store[here] || '';
-    let n = li, svg = li.querySelector(':scope > .menu-link svg');
+    let n = li, svg = li.querySelector(':scope > .menu-link svg:not(.nd-pin svg)');
     while (!svg && (n = n.previousElementSibling)) {
       if (n.querySelector(':scope > a.menu-link[href]')) continue;
       svg = n.querySelector(':scope > .menu-link svg');
@@ -255,6 +255,89 @@
   };
   const startIcon = () => { syncIcon(); setInterval(syncIcon, 600); };
   if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
+
+  // ปักหมุดเมนูในแถบข้าง (จำไว้ในเครื่อง)
+  const PIN_KEY = 'nd_pins';
+  const PIN_SVG = '';
+  const PIN_MASK = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z%27/%3E%3C/svg%3E")';
+  const PIN_MASK_ON = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z%27/%3E%3C/svg%3E")';
+  const PIN_CSS = '#kt_aside a.menu-link{position:relative}' +
+    '.nd-pin{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#fff;opacity:0;cursor:pointer;transition:opacity .15s,background .15s;padding:0}' +
+    '.nd-pin::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:' + PIN_MASK + ' center/contain no-repeat;mask:' + PIN_MASK + ' center/contain no-repeat}' +
+    '.nd-pin.on::before{-webkit-mask-image:' + PIN_MASK_ON + ';mask-image:' + PIN_MASK_ON + '}' +
+    '.nd-pin:hover{background:rgba(255,255,255,.16)}' +
+    '#kt_aside a.menu-link:hover .nd-pin,.nd-pin.on{opacity:.9}' +
+    '@media (hover:none){.nd-pin{opacity:.45}}' +
+    '#nd-pins-head .menu-section-text,#nd-pins-head{color:rgba(255,255,255,.6);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px 4px;list-style:none}' +
+    'li.nd-pin-item > a.menu-link{display:flex!important;align-items:center;gap:10px;padding:8px 40px 8px 16px!important;border-radius:12px;color:#fff;text-decoration:none}' +
+    'li.nd-pin-item > a.menu-link:hover{background:rgba(255,255,255,.1)}' +
+    'li.nd-pin-item.active > a.menu-link{background:rgba(255,255,255,.18)}' +
+    'li.nd-pin-item .nd-pin-ic{flex:none;width:22px;height:22px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;opacity:.9}' +
+    'li.nd-pin-item .nd-pin-tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:500}' +
+    '#nd-pins-sep{list-style:none;height:1px;margin:8px 16px;background:rgba(255,255,255,.15)}';
+  const readPins = () => { try { return JSON.parse(localStorage.getItem(PIN_KEY) || '[]'); } catch (e) { return []; } };
+  const writePins = (a) => { try { localStorage.setItem(PIN_KEY, JSON.stringify(a)); } catch (e) {} };
+  const pathOf = (href) => { try { return new URL(href, location.href).pathname.replace(/\/$/, ''); } catch (e) { return href; } };
+  const groupSvgUrl = (li) => {
+    let n = li, svg = li.querySelector(':scope > .menu-link svg');
+    while (!svg && (n = n.previousElementSibling)) { if (n.querySelector(':scope > a.menu-link[href]')) continue; svg = n.querySelector(':scope > .menu-link svg'); }
+    if (!svg) return '';
+    const c = svg.cloneNode(true); c.querySelectorAll('style').forEach((x) => x.remove());
+    c.removeAttribute('class'); c.removeAttribute('id'); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    c.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line').forEach((x) => { x.removeAttribute('class'); if (x.getAttribute('fill') !== 'none') x.setAttribute('fill', '#000'); });
+    return 'url("data:image/svg+xml,' + encodeURIComponent(c.outerHTML).replace(/'/g, '%27') + '")';
+  };
+  const spaGo = (href) => { const u = new URL(href, location.href); if (u.pathname === location.pathname) return; history.pushState({}, '', u.pathname + u.search); dispatchEvent(new PopStateEvent('popstate', { state: history.state })); };
+  const togglePin = (a) => {
+    const li = a.closest('li'); const href = pathOf(a.getAttribute('href'));
+    let pins = readPins(); const i = pins.findIndex((p) => p.href === href);
+    if (i >= 0) pins.splice(i, 1); else pins.push({ href, text: (a.textContent || '').trim(), ic: li ? groupSvgUrl(li) : '' });
+    writePins(pins); renderPins(true);
+  };
+  let pinSig = '';
+  const renderPins = (force) => {
+    const nav = document.querySelector('#kt_aside ul.menu-nav'); if (!nav) return;
+    const pins = readPins(); const here = location.pathname.replace(/\/$/, '');
+    const sig = JSON.stringify(pins.map((p) => p.href)) + here;
+    const head = document.getElementById('nd-pins-head');
+    if (!force && sig === pinSig && (pins.length ? head && head.parentNode === nav && nav.firstElementChild === head : !head)) return;
+    pinSig = sig;
+    nav.querySelectorAll('#nd-pins-head, li.nd-pin-item, #nd-pins-sep').forEach((x) => x.remove());
+    if (!pins.length) return;
+    const frag = document.createDocumentFragment();
+    const h = document.createElement('li'); h.id = 'nd-pins-head'; h.textContent = 'ปักหมุด'; frag.appendChild(h);
+    pins.forEach((p) => {
+      const li = document.createElement('li'); li.className = 'nd-pin-item' + (p.href === here ? ' active' : '');
+      const a = document.createElement('a'); a.className = 'menu-link'; a.href = p.href;
+      a.innerHTML = '<span class="nd-pin-ic"></span><span class="nd-pin-tx"></span>';
+      if (p.ic) a.firstChild.style.setProperty('--ic', p.ic); else a.firstChild.style.display = 'none';
+      a.querySelector('.nd-pin-tx').textContent = p.text;
+      a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); spaGo(p.href); renderPins(true); });
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'nd-pin on'; b.title = 'เลิกปักหมุด'; b.innerHTML = PIN_SVG;
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); writePins(readPins().filter((x) => x.href !== p.href)); renderPins(true); });
+      a.appendChild(b); li.appendChild(a); frag.appendChild(li);
+    });
+    const sep = document.createElement('li'); sep.id = 'nd-pins-sep'; frag.appendChild(sep);
+    nav.insertBefore(frag, nav.firstChild);
+  };
+  const syncPins = () => {
+    if (!document.getElementById('kt_aside')) return;
+    if (!document.getElementById('nd-pin-css')) { const st = document.createElement('style'); st.id = 'nd-pin-css'; st.textContent = PIN_CSS; document.head.appendChild(st); }
+    const pinned = new Set(readPins().map((p) => p.href));
+    document.querySelectorAll('#kt_aside li:not(.nd-pin-item) > a.menu-link[href]').forEach((a) => {
+      let b = a.querySelector(':scope > .nd-pin');
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'nd-pin'; b.innerHTML = PIN_SVG;
+        b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); togglePin(a); });
+        a.appendChild(b);
+      }
+      const on = pinned.has(pathOf(a.getAttribute('href')));
+      b.classList.toggle('on', on); b.title = on ? 'เลิกปักหมุด' : 'ปักหมุดเมนูนี้';
+    });
+    renderPins(false);
+  };
+  const startPins = () => { syncPins(); setInterval(syncPins, 700); };
+  if (document.body) startPins(); else document.addEventListener('DOMContentLoaded', startPins, { once: true });
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';
