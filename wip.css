@@ -1,46 +1,17 @@
-(()=>{
-  // ไอคอนเมนูหน้าชื่อหน้า: ใช้ไอคอนของเมนูข้างที่กำลังเปิดอยู่
-  const ICON_CSS = '[data-nd-ic]{display:flex!important;align-items:center;gap:12px}' +
-    '[data-nd-ic]::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--nd-primary,#5254a3) 12%,#fff) var(--nd-ic-img) center/22px 22px no-repeat}' +
-    '@media (max-width:767.98px){[data-nd-ic]::before{width:34px;height:34px;border-radius:10px;background-size:19px 19px}}';
-  let icCache = { key: '', url: '' };
-  const menuIconUrl = () => {
-    const here = location.pathname.replace(/\/$/, '');
-    const link = [...document.querySelectorAll('#kt_aside a.menu-link[href]')].find((a) => { try { return new URL(a.href).pathname.replace(/\/$/, '') === here; } catch (e) { return false; } });
-    const li = (link && link.closest('li')) || document.querySelector('#kt_aside li.menu-item-active');
-    let store = {}; try { store = JSON.parse(localStorage.getItem('nd_title_icons') || '{}'); } catch (e) {}
-    const remember = (u) => { if (u && store[here] !== u) { store[here] = u; try { localStorage.setItem('nd_title_icons', JSON.stringify(store)); } catch (e) {} } return u; };
-    if (!li) return store[here] || '';
-    let n = li, svg = li.querySelector(':scope > .menu-link svg');
-    while (!svg && (n = n.previousElementSibling)) {
-      if (n.querySelector(':scope > a.menu-link[href]')) continue;
-      svg = n.querySelector(':scope > .menu-link svg');
-    }
-    if (!svg) return store[here] || '';
-    const key = location.pathname + '|' + svg.innerHTML.length;
-    if (icCache.key === key) return remember(icCache.url);
-    const c = svg.cloneNode(true);
-    c.querySelectorAll('style').forEach((x) => x.remove());
-    c.removeAttribute('class'); c.removeAttribute('id'); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    const col = (getComputedStyle(document.documentElement).getPropertyValue('--nd-primary') || '').trim();
-    const probe = document.createElement('span'); probe.style.color = col || '#5254a3'; document.body.appendChild(probe);
-    const rgb = getComputedStyle(probe).color; probe.remove();
-    c.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line').forEach((x) => { x.removeAttribute('class'); if (x.getAttribute('fill') !== 'none') x.setAttribute('fill', rgb); if (x.getAttribute('stroke') && x.getAttribute('stroke') !== 'none') x.setAttribute('stroke', rgb); });
-    const url = 'url("data:image/svg+xml,' + encodeURIComponent(c.outerHTML).replace(/'/g, '%27') + '")';
-    icCache = { key, url };
-    return remember(url);
-  };
-  const syncIcon = () => {
-    const content = document.getElementById('kt_content');
-    const old = content && content.querySelector('[data-nd-ic]');
-    if (!content) return;
-    if (!document.getElementById('nd-icon-css')) { const st = document.createElement('style'); st.id = 'nd-icon-css'; st.textContent = ICON_CSS; document.head.appendChild(st); }
-    const cr = content.getBoundingClientRect();
-    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
-    const url = h ? menuIconUrl() : '';
-    if (old && (old !== h || !url)) { old.removeAttribute('data-nd-ic'); old.style.removeProperty('--nd-ic-img'); }
-    if (!h || !url) return;
-    if (!h.hasAttribute('data-nd-ic')) h.setAttribute('data-nd-ic', '');
-    if (h.style.getPropertyValue('--nd-ic-img') !== url) h.style.setProperty('--nd-ic-img', url);
-  };
-window.__syncIcon=syncIcon; setInterval(syncIcon,600);})()
+
+/* ===== ทุกหน้าอยู่ในกล่องขาวแบบเดียวกัน: ระยะขอบ ความมน เงา เท่ากัน / กล่องด้านในไม่มีเงา ===== */
+:root{--nd-pad:24px}
+@media (max-width:767.98px){:root{--nd-pad:16px}}
+#kt_content#kt_content .card.card-custom:not(.card .card){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:visible!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-header{padding:20px var(--nd-pad) 8px!important;border-bottom:0!important;background:transparent!important;min-height:0!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-body{padding:12px var(--nd-pad) var(--nd-pad)!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-footer{padding:16px var(--nd-pad)!important;background:transparent!important}
+#kt_content :where(div[style*="z-index: 2"] > div[class*="sc-"]) > div[class*="sc-"]:only-child:not(:has(.card)){padding:var(--nd-pad)!important}
+#kt_content#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> div > h1):has(table){margin:16px var(--nd-gutter) 28px!important;padding:var(--nd-pad)!important;width:auto!important}
+#kt_content .card.card-custom:not(.card .card) .card-body :is(div,section,.card,.MuiPaper-root),
+#kt_content :where(div[style*="z-index: 2"] > div[class*="sc-"]) > div[class*="sc-"]:only-child:not(:has(.card)) :is(div,section,.MuiPaper-root),
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> div > h1):has(table) :is(div,section,.MuiPaper-root){box-shadow:none!important}
+@media (min-width:768px){
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{top:20px!important;right:var(--nd-pad)!important}
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header > .card-toolbar:has(.btn-light){margin-right:156px!important}
+}
