@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.11.1
+@version        1.11.2
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -1974,5 +1974,10 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) :is(.MuiFormControlLabel-root){margin-left:-6px!important;margin-right:0!important}
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) input:not([type="checkbox"]):not([type="radio"]){min-height:44px;border:1.5px solid var(--nd-line-2)!important;border-radius:12px!important;padding:0 12px!important;background:#fff;max-width:100%}
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) .btn{margin-left:0!important}
+@media (max-width:767.98px){
+#kt_content .setting-page > .card.card-custom.card-custom:has(.form-control,.MuiInputBase-root){background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
+#kt_content .setting-page > .card.card-custom.card-custom:has(.form-control,.MuiInputBase-root) > .card-header.card-header{padding:18px 16px 4px!important}
+#kt_content .setting-page > .card.card-custom.card-custom:has(.form-control,.MuiInputBase-root) > .card-body.card-body{padding:12px 16px 20px!important}
+}
 
 }
