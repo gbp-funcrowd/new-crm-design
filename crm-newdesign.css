@@ -2922,3 +2922,10 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .
 #kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:nth-child(3) > div > span::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%2329A9EB%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M5.4%2011.7l11.3-4.4c.5-.2%201%20.1.8.9l-1.9%209c-.1.6-.5.8-1%20.5l-2.9-2.1-1.4%201.3c-.2.2-.3.3-.6.3l.2-3%205.4-4.9c.2-.2%200-.3-.3-.1l-6.7%204.2-2.9-.9c-.6-.2-.6-.6.1-.9z%22/%3E%3C/svg%3E");border-radius:50%}
 #kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:is(:nth-child(2),:nth-child(3)) > div > span{display:inline-flex;align-items:center;font-weight:700}
 #kt_content .card-body > .d-flex.justify-content-between.mt-8:has(> .btn-light + .btn-primary){gap:12px}
+
+/* ===== shop-setting: QR / external tabs used extra side padding ===== */
+#kt_content#kt_content .setting-page:has(> .card.card-custom) > :is(.MuiTabs-root,.card.card-custom){margin-left:0!important;margin-right:0!important}
+/* language picker chips: same size, active one not stretched */
+#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary){gap:8px}
+#kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm{display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;min-width:0!important;width:auto!important;padding:0 16px!important;margin:0!important;border-radius:999px!important;font-size:13.5px!important;line-height:1!important;flex:none!important}
+#kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm.btn-outline-secondary{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
