@@ -1,15 +1,52 @@
 
-/* ===== referrer QR table: QR right after the number, real QR preview shown ===== */
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"]{display:block!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody){display:block!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr{display:flex!important;align-items:center;width:100%!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :is(th,td){display:flex!important;align-items:center;justify-content:center;box-sizing:border-box}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(1){order:0;flex:0 0 96px!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(2){order:1;flex:0 0 72px!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(5){order:2;flex:0 0 200px!important;gap:8px}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(3){order:3;flex:1 1 auto!important;justify-content:flex-start}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > :is(thead,tbody) > tr > :nth-child(4){order:4;flex:0 0 96px!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > canvas{display:block!important;width:88px!important;height:88px!important;border-radius:10px;border:1px solid var(--nd-line);padding:4px;background:#fff}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > .MuiIconButton-root{width:40px;height:40px;background:var(--nd-tint)!important;border-radius:12px!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > tbody > tr > td:nth-child(5) > .MuiIconButton-root svg{font-size:22px!important}
-#kt_content#kt_content table.MuiTable-root[style*="--col-qrcode-size"] > thead > tr > th:nth-child(5) span[style*="color: red"]{display:block;font-size:11px;font-weight:500;line-height:1.3;white-space:normal}
+/* ===== คอลัมน์ทำรายการไว้ท้ายตาราง (loader 1.12.0 ติด data-nd-n / data-nd-a1 / a2) ===== */
+@media (min-width:768px){
+#kt_content table[data-nd-a1]{display:grid!important;grid-auto-flow:row dense!important;width:100%!important;min-width:0!important}
+#kt_content table[data-nd-a1] > :is(thead,tbody,tfoot), #kt_content table[data-nd-a1] > :is(thead,tbody,tfoot) > tr{display:contents!important}
+#kt_content table[data-nd-a1] > * > tr > :is(th,td){position:static!important;left:auto!important;right:auto!important;width:auto!important;min-width:0!important;max-width:none!important;display:flex!important;align-items:center;box-sizing:border-box}
+#kt_content table[data-nd-a1] > thead > tr > th{align-items:flex-end}
+#kt_content table[data-nd-a1] > * > tr > td[colspan]{grid-column:1 / -1!important}
+#kt_content table[data-nd-a1][data-nd-n="3"]{grid-template-columns:repeat(3,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="4"]{grid-template-columns:repeat(4,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="5"]{grid-template-columns:repeat(5,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="6"]{grid-template-columns:repeat(6,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="7"]{grid-template-columns:repeat(7,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="8"]{grid-template-columns:repeat(8,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="9"]{grid-template-columns:repeat(9,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="10"]{grid-template-columns:repeat(10,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="11"]{grid-template-columns:repeat(11,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="12"]{grid-template-columns:repeat(12,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="13"]{grid-template-columns:repeat(13,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="14"]{grid-template-columns:repeat(14,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="15"]{grid-template-columns:repeat(15,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="16"]{grid-template-columns:repeat(16,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="17"]{grid-template-columns:repeat(17,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="18"]{grid-template-columns:repeat(18,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="19"]{grid-template-columns:repeat(19,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-n="20"]{grid-template-columns:repeat(20,minmax(min-content,auto))!important}
+#kt_content table[data-nd-a1][data-nd-a1="0"]:not([data-nd-a2]) > * > tr > :nth-child(1):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="0"][data-nd-a2] > * > tr > :nth-child(1):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="0"] > * > tr > :nth-child(1):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="1"]:not([data-nd-a2]) > * > tr > :nth-child(2):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="1"][data-nd-a2] > * > tr > :nth-child(2):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="1"] > * > tr > :nth-child(2):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="2"]:not([data-nd-a2]) > * > tr > :nth-child(3):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="2"][data-nd-a2] > * > tr > :nth-child(3):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="2"] > * > tr > :nth-child(3):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="3"]:not([data-nd-a2]) > * > tr > :nth-child(4):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="3"][data-nd-a2] > * > tr > :nth-child(4):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="3"] > * > tr > :nth-child(4):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="4"]:not([data-nd-a2]) > * > tr > :nth-child(5):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="4"][data-nd-a2] > * > tr > :nth-child(5):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="4"] > * > tr > :nth-child(5):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="5"]:not([data-nd-a2]) > * > tr > :nth-child(6):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="5"][data-nd-a2] > * > tr > :nth-child(6):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="5"] > * > tr > :nth-child(6):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="6"]:not([data-nd-a2]) > * > tr > :nth-child(7):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="6"][data-nd-a2] > * > tr > :nth-child(7):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="6"] > * > tr > :nth-child(7):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="7"]:not([data-nd-a2]) > * > tr > :nth-child(8):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="7"][data-nd-a2] > * > tr > :nth-child(8):not([colspan]){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="7"] > * > tr > :nth-child(8):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1] > * > tr > :is(th,td):last-child{}
+}
