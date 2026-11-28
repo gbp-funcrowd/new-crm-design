@@ -3654,4 +3654,14 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 .MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root svg{width:24px!important;height:24px!important;font-size:var(--nd-fs-2xl)!important}
 .MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-label{font-size:var(--nd-fs-base)!important;line-height:20px!important}
 .MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-root{gap:4px}
+
+/* ===== registration-perks: member sign-up preview (300px phone frame) – mock fields look like the real form: same height/radius as the select, buttons side by side ===== */
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"]{max-width:100%;border-radius:24px!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] :is(input[type="text"],input:not([type]),select)[disabled]{width:100%!important;height:40px!important;margin:4px 0 0!important;padding:0 12px!important;border:0!important;border-radius:12px!important;background-color:rgba(255,255,255,.85)!important;color:var(--nd-text)!important;font-size:var(--nd-fs-sm)!important;opacity:1!important;box-shadow:none!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] input[disabled]::placeholder{color:var(--nd-muted)!important;opacity:1}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="flex-direction: column"][style*="width: 100%"] > div:first-child{font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:16px!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary){gap:8px!important;width:100%}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn{flex:1 1 0;min-width:0!important;height:40px!important;margin:0!important;padding:0 12px!important;border-radius:12px!important;opacity:1!important;box-shadow:none!important;font-size:var(--nd-fs-sm)!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-secondary{background:rgba(255,255,255,.85)!important;border:0!important;color:var(--nd-text)!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-primary{background:var(--nd-grad)!important;border:0!important;color:#fff!important}
 }
