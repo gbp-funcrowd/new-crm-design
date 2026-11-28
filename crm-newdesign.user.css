@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.15.1
+@version        1.16.0
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2828,5 +2828,22 @@ body #nd-back.nd-inline{margin:0!important}
 /* ===== ปุ่มย้อนกลับของเว็บ: ไว้ขวามือ บรรทัดเดียวกับชื่อหน้า ===== */
 #kt_content#kt_content .card.card-custom > .card-header:has(> .card-toolbar .btn-light) > .card-toolbar{order:2!important;margin-left:auto!important}
 @media (min-width:768px){#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header > .card-toolbar:has(.btn-light){margin-right:152px!important}}
+
+/* ===== ทุกหน้าอยู่ในกล่องขาวแบบเดียวกัน: ระยะขอบ ความมน เงา เท่ากัน / กล่องด้านในไม่มีเงา ===== */
+:root{--nd-pad:24px}
+@media (max-width:767.98px){:root{--nd-pad:16px}}
+#kt_content#kt_content .card.card-custom:not(.card .card){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:visible!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-header{padding:20px var(--nd-pad) 8px!important;border-bottom:0!important;background:transparent!important;min-height:0!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-body{padding:12px var(--nd-pad) var(--nd-pad)!important}
+#kt_content#kt_content .card.card-custom:not(.card .card) > .card-footer{padding:16px var(--nd-pad)!important;background:transparent!important}
+#kt_content :where(div[style*="z-index: 2"] > div[class*="sc-"]) > div[class*="sc-"]:only-child:not(:has(.card)){padding:var(--nd-pad)!important}
+#kt_content#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> div > h1):has(table){margin:16px var(--nd-gutter) 28px!important;padding:var(--nd-pad)!important;width:auto!important}
+#kt_content .card.card-custom:not(.card .card) .card-body :is(div,section,.card,.MuiPaper-root),
+#kt_content :where(div[style*="z-index: 2"] > div[class*="sc-"]) > div[class*="sc-"]:only-child:not(:has(.card)) :is(div,section,.MuiPaper-root),
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> div > h1):has(table) :is(div,section,.MuiPaper-root){box-shadow:none!important}
+@media (min-width:768px){
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{top:20px!important;right:var(--nd-pad)!important}
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header > .card-toolbar:has(.btn-light){margin-right:156px!important}
+}
 
 }
