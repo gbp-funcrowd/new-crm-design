@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.19.1
+@version        1.19.2
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3363,5 +3363,12 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #nd-tabbar a{height:66px!important;justify-content:flex-start!important;padding-top:9px!important;gap:4px!important;font-size:11px!important;font-weight:500!important;color:var(--nd-muted,#6b6f93)!important}
 #nd-tabbar a.on{color:var(--nd-primary,#5254a3)!important;font-weight:700!important}
 #nd-tabbar a.on svg{width:min(58px,calc(100% - 8px))!important;height:30px!important;padding:4px 0!important;border-radius:999px!important;background:color-mix(in srgb,var(--nd-primary,#5254a3) 13%,transparent)!important}
+
+/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.19.2): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
+#kt_content#kt_content .card-body > form [class*="col-"] > div:has(> .d-flex > input){overflow:hidden;box-sizing:border-box}
+#kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex:has(> input){height:100%!important;min-height:0!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
+#kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex > input{flex:1;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 10px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
+#kt_content#kt_content div:has(> .package-search-input){overflow:hidden}
+#kt_content#kt_content .package-search-input{border:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
 
 }
