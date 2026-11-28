@@ -1888,7 +1888,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{max-width:none}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative{display:grid!important;grid-template-columns:128px minmax(0,1fr);align-items:center;text-align:left}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"]{width:128px!important;height:128px!important;aspect-ratio:auto!important;overflow:hidden}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] *{height:100%!important}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] :is(> div:has(.carousel),.carousel,.carousel-inner,.carousel-inner > *,img){height:100%!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] img{width:100%!important;object-fit:cover!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > .text-left{margin:0!important;padding:12px 14px!important}
 
@@ -2351,3 +2351,7 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 #kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap{margin-top:auto!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:6px;overflow:hidden;white-space:nowrap}
 #kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap > *{margin:0!important;white-space:nowrap}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] :is(.carousel,.carousel-inner,.carousel-inner > *,img){width:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
+
+/* ป้ายคะแนนบนรูป: เป็นป้ายเล็กมุมซ้ายบนเสมอ ไม่ดันรูป */
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode]{position:relative!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > :not(:has(.carousel)):not(.carousel), #kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > div:has(.carousel) > :not(.carousel){position:absolute!important;top:10px!important;left:10px!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 20px);z-index:2;margin:0!important}
