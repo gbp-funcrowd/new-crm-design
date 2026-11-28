@@ -1,12 +1,6 @@
-/* ===== แท็บแบบปุ่ม MUI (เช่น upload-file) เป็นแถบแคปซูล ===== */
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))){display:flex!important;flex-wrap:wrap;gap:4px;padding:4px;background:var(--nd-tint);border-radius:14px;border:0!important;overflow:visible!important;width:fit-content;max-width:100%;justify-content:flex-start!important;margin:12px 0 4px!important}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button{min-width:0!important;padding:8px 14px!important;border-radius:10px!important;border-top:0!important;border-left:0!important;border-right:0!important;border-bottom-color:transparent!important;background:transparent!important;box-shadow:none!important;text-transform:none!important;margin:0!important}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button > p{margin:0!important;font-family:inherit!important;font-size:14px!important;font-weight:500!important;color:var(--nd-muted)!important;border:0!important;white-space:nowrap}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button:hover > p{color:var(--nd-text)!important}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button[data-nd-active]{background:var(--nd-card)!important;box-shadow:0 2px 8px -3px rgba(30,30,70,.25)!important}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button[data-nd-active] > p{color:var(--nd-primary)!important;font-weight:700!important}
-#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) .MuiTouchRipple-root{display:none}
-@media (max-width:767.98px){
-  #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))){width:100%}
-  #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button{flex:1 1 auto}
-}
+/* ===== กลุ่มปุ่มแท็บย่อย MUI (ไม่มี <p>) เช่น หมวดหมู่/รายการ/คลังสินค้า ===== */
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))){display:inline-flex!important;flex-wrap:wrap;gap:4px;padding:4px;background:var(--nd-tint)!important;border:0!important;border-radius:14px;box-shadow:none!important;max-width:100%}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) > button{min-width:0!important;padding:8px 16px!important;border:0!important;border-radius:10px!important;background-image:linear-gradient(var(--nd-tint),var(--nd-tint))!important;color:var(--nd-muted)!important;font-family:inherit!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important;text-transform:none!important;margin:0!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) > button:hover{color:var(--nd-text)!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) > button[data-nd-active]{background-image:linear-gradient(var(--nd-card),var(--nd-card))!important;color:var(--nd-primary)!important;font-weight:700!important;box-shadow:0 2px 8px -3px rgba(30,30,70,.25)!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) .MuiTouchRipple-root{display:none}
