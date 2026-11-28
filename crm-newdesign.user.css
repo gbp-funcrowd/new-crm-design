@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.7
+@version        1.16.8
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2941,5 +2941,9 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .
 #kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary){gap:8px}
 #kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm{display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;min-width:0!important;width:auto!important;padding:0 16px!important;margin:0!important;border-radius:999px!important;font-size:13.5px!important;line-height:1!important;flex:none!important}
 #kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm.btn-outline-secondary{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
+
+/* ===== line-oa style pages: back button inside the white card (top right) ===== */
+#kt_content:has(div[style*="z-index: 2"] > div[class*="sc-"] > form.MuiBox-root > .MuiPaper-root) > #nd-back:not(.nd-inline){position:relative!important;z-index:5;align-self:flex-end!important;margin:40px calc(var(--nd-gutter) + var(--nd-pad)) -76px auto!important}
+#kt_content:has(> #nd-back:not(.nd-inline)) div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root){padding-top:76px!important}
 
 }
