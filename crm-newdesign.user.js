@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.7.1
+// @version      1.7.2
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -125,9 +125,9 @@
   const COVER_CSS = COVER_SEL + '{position:relative!important;transition:height .25s ease}' +
     '#nd-cover-btn{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--nd-primary,#5254a3);font:600 13px/1 inherit;font-family:inherit;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '#nd-cover-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}' +
-    'html.nd-cover-collapsed ' + COVER_SEL + '{height:56px!important;min-height:0!important;aspect-ratio:auto!important;background-position:center 30%!important}' +
-    'html.nd-cover-collapsed ' + COVER_SEL + ' > :not(#nd-cover-btn){display:none!important}' +
-    'html.nd-cover-collapsed ' + COVER_SEL + '::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.05));border-radius:inherit;pointer-events:none}' +
+    'html.nd-cover-collapsed:root body:has(#kt_content) ' + COVER_SEL + '{height:56px!important;min-height:0!important;aspect-ratio:auto!important;background-position:center 30%!important}' +
+    'html.nd-cover-collapsed:root body:has(#kt_content) ' + COVER_SEL + ' > :not(#nd-cover-btn){display:none!important}' +
+    'html.nd-cover-collapsed:root body:has(#kt_content) ' + COVER_SEL + '::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.05));border-radius:inherit;pointer-events:none}' +
     'html.nd-cover-collapsed #nd-cover-btn{top:11px}' +
     'html.nd-cover-collapsed #nd-cover-btn svg{transform:rotate(180deg)}';
   const COVER_KEY = 'nd_cover_collapsed';

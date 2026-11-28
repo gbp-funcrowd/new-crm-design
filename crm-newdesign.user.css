@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.14.5
+@version        1.14.6
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2752,5 +2752,13 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_header #kt_quick_user_toggle .symbol, #kt_header #kt_quick_user_toggle .symbol-label{width:32px!important;height:32px!important;min-width:32px;border-radius:50%!important}
 #kt_header #kt_quick_user_toggle .symbol-label{background-size:cover!important;background-position:center!important;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 #kt_content#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:has(> button > p){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+
+/* ===== การ์ดสมาชิก: รูปบัตรสูงเท่าข้อมูลด้านขวา (จอ ≥600) ===== */
+@media (min-width:600px){
+#kt_content .d-flex.flex-row.w-100.position-relative > div{grid-template-columns:minmax(220px,36%) minmax(0,1fr) minmax(0,1fr)!important}
+#kt_content .d-flex.flex-row.w-100.position-relative > div > div:first-child{position:relative!important;align-self:stretch!important;height:auto!important;width:100%!important;aspect-ratio:auto!important;min-height:157px}
+#kt_content .d-flex.flex-row.w-100.position-relative > div > div:first-child > div[style*="aspect-ratio"]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+#kt_content .d-flex.flex-row.w-100.position-relative > div > div:first-child img{width:100%!important;height:100%!important;object-fit:cover!important}
+}
 
 }
