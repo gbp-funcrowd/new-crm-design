@@ -10,4 +10,3 @@
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) :is(.MuiFormControlLabel-root){margin-left:-6px!important;margin-right:0!important}
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) input:not([type="checkbox"]):not([type="radio"]){min-height:44px;border:1.5px solid var(--nd-line-2)!important;border-radius:12px!important;padding:0 12px!important;background:#fff;max-width:100%}
 #kt_content .card-body > div[class*="sc-"]:has(> form > div[class*="sc-"] > .MuiFormControlLabel-root) .btn{margin-left:0!important}
-#kt_content .MuiCardContent-root .MuiBox-root[class*="css-"]:not(:has(*)){padding-inline:10px!important;border-radius:999px}
