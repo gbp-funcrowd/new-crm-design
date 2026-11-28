@@ -1,5 +1,2 @@
-(()=>{const BACK_CSS = '#nd-back{display:inline-flex!important;align-self:flex-start;width:auto!important;flex:none;align-items:center;gap:6px;height:36px;margin:14px 0 2px var(--nd-gutter,16px);padding:0 14px 0 10px;border:1px solid var(--nd-line,rgba(0,0,0,.08));border-radius:999px;background:#fff;color:var(--nd-primary,#5254a3);font-family:inherit;font-size:14px!important;font-weight:600;line-height:1;box-shadow:0 2px 8px -4px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}' +
-    '#nd-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
-    '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
-    '@media (min-width:992px){#nd-back{margin-left:28px}}';
-  document.getElementById("nd-back-css").textContent=BACK_CSS;})()
+/* ===== หน้าแรก: ไม่มีช่องว่างเหนือภาพปก (บางภาษาเว็บใส่ margin-top ให้กล่องครอบ) ===== */
+#kt_content div:has(> div[style*="background-size: 100% auto"]){margin-top:0!important}
