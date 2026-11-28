@@ -2526,3 +2526,16 @@ body .MuiMenu-list .MuiMenuItem-root .MuiTypography-root{font-family:inherit!imp
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-mrt_row_select-size"][style*="--col-image-size"][style*="--col-receipt-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-mrt_row_select-size"][style*="--col-image-size"][style*="--col-receipt-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
+/* ===== edit-groups: กล่องหน้าแบบเดียวกับหน้าอื่น ===== */
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:hidden}
+#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header{background:transparent!important;border-bottom:0!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:is(.sc-krNlru, [class*="sc-"]):has(.MuiSwitch-root){background:var(--nd-tint)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div[style*="width: 85%"][style*="flex-direct"]{background:var(--nd-tint)!important;border:0!important;border-radius:14px!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div[style*="width: 85%"]:has(> form){margin:16px 0 12px!important}
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header{padding:20px 20px 4px!important}
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-body{padding:8px 20px 20px!important}
+#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-footer{padding:12px 20px!important}
+@media (min-width:768px){
+  #kt_content .card:has(table[style*="--col-group_name-size"]){position:relative}
+  #kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{position:absolute!important;top:20px;right:20px;margin:0!important}
+}
