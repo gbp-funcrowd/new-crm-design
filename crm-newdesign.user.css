@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.17.4
+@version        1.18.0
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3269,5 +3269,39 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 #kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root > fieldset{border-color:var(--nd-line)!important;border-radius:12px!important;top:0!important}
 #kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root > fieldset > legend{display:none}
 #kt_content div:has(> .contact-section:first-child + div + .contact-section.row) > .contact-section + div:not([class*="contact-section"]):empty{display:none!important}
+
+/* ===== ตาราง MUI ทุกหน้าบนมือถือ → การ์ดต่อแถว (loader 1.13.0 ติด data-nd-card / data-nd-label / data-nd-role) ===== */
+@media (max-width:767.98px){
+#kt_content .MuiTableContainer-root:has(> table[data-nd-card]){max-height:none!important;overflow:visible!important;border:0!important}
+#kt_content .MuiPaper-root:has(table[data-nd-card]){background:transparent!important;box-shadow:none!important;border:0!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card]{display:block!important;width:100%!important;min-width:0!important;border:0!important;table-layout:auto!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > thead{display:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px;padding:2px 0}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr, #kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:hover{display:flex!important;flex-wrap:wrap;align-items:center;width:auto!important;height:auto!important;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;padding:6px 14px 12px!important;overflow:hidden;opacity:1!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root{display:flex!important;flex:1 1 100%!important;align-items:center;justify-content:space-between;gap:12px;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;padding:8px 0!important;margin:0!important;border:0!important;border-top:1px dashed var(--nd-line)!important;background:transparent!important;box-shadow:none!important;position:static!important;left:auto!important;right:auto!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere;font-size:13.5px!important;color:var(--nd-text)!important;order:1}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root::after{content:none!important;display:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-label]::before{content:attr(data-nd-label);flex:0 1 auto;max-width:45%;text-align:left;font-size:12.5px;font-weight:500;color:var(--nd-muted);white-space:normal;line-height:1.35}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:empty{display:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root > *{min-width:0;max-width:100%}
+/* ช่องหลัก (ชื่อ) อยู่บนสุด ตัวหนา ไม่มีป้าย */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="main"]{order:0;justify-content:flex-start;text-align:left!important;border-top:0!important;padding:8px 0 10px!important;font-size:15.5px!important;font-weight:700!important;line-height:1.4}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="main"]::before{content:none!important;display:none!important}
+/* ปุ่มทำรายการรวมเป็นแถวล่างของการ์ด */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="act"]{order:9;flex:1 1 0!important;justify-content:center;gap:8px;border-top:1px solid var(--nd-line)!important;padding:10px 4px 0!important;margin-top:4px!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="act"]::before{content:none!important;display:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="act"] > :is(div,span){display:flex!important;width:100%;justify-content:center;gap:8px}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="act"] :is(button,a.btn,.MuiIconButton-root){flex:1 1 0;width:auto!important;max-width:none!important;height:38px!important;min-height:0!important;border:0!important;border-radius:10px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;margin:0!important;box-shadow:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root[data-nd-role="act"] svg{font-size:20px!important}
+/* แถวว่าง (ไม่มีข้อมูล) */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:has(> td[colspan]:not([colspan="1"])){padding:0!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td[colspan]:not([colspan="1"]){justify-content:center;text-align:center!important;border-top:0!important;padding:24px 12px!important}
+/* แถบเปลี่ยนหน้า */
+#kt_content .MuiTablePagination-toolbar{flex-wrap:wrap!important;justify-content:center!important;row-gap:2px;column-gap:4px;padding:6px 0 0!important;min-height:0!important}
+#kt_content .MuiTablePagination-spacer{display:none!important}
+#kt_content .MuiTablePagination-toolbar > .MuiInputBase-root{margin:0 8px 0 4px!important}
+#kt_content .MuiTablePagination-displayedRows{margin:0 6px!important}
+#kt_content .MuiTablePagination-actions{margin-left:0!important}
+#kt_content .MuiTablePagination-actions button{width:36px;height:36px}
+}
 
 }
