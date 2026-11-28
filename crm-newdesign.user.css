@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.20
+@version        1.13.21
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2574,5 +2574,6 @@ body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify
 body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button:last-child{background:var(--nd-grad)!important;color:#fff!important}
 body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button:last-child:disabled{opacity:.5}
 body .MuiDialog-paper > .MuiDialogContent-root > form input[type="file"] + div{width:100%!important;max-width:420px!important;height:auto!important;aspect-ratio:7 / 5;margin:0 auto!important;border-radius:14px!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;cursor:pointer}
+body .MuiDialog-paper > .MuiDialogContent-root > form .form-group > .form-group:has(input[type="file"]){margin-top:20px!important;margin-bottom:4px!important}
 
 }
