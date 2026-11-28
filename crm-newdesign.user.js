@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.8.1
+// @version      1.8.2
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -228,7 +228,7 @@
   const BACK_CSS = '#nd-back{display:inline-flex!important;align-self:flex-start;width:auto!important;flex:none;align-items:center;gap:6px;height:36px;margin:14px 0 2px var(--nd-gutter,16px);padding:0 14px 0 12px;border:1px solid var(--nd-line,rgba(0,0,0,.08));border-radius:999px;background:#fff;color:var(--nd-primary,#5254a3);font-family:inherit;font-size:14px!important;font-weight:600;line-height:1;box-shadow:0 2px 8px -4px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}' +
     '#nd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
     '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
-    '@media (min-width:992px){#nd-back{margin-left:20px}}';
+    '@media (min-width:992px){#nd-back{margin-left:20px;margin-top:28px}}';
   const NO_BACK = /^\/shop\/\d+\/(home|login)?\/?$/;
   const hasOwnBack = (root) => [...root.querySelectorAll('button, a, .btn')].some((el) => el.id !== 'nd-back' && el.offsetParent !== null && (/ย้อนกลับ|กลับ$/.test((el.textContent || '').trim()) || el.querySelector('.fa-arrow-left, .fa-chevron-left, [data-testid="ArrowBackIcon"], [data-testid="ArrowBackIosNewIcon"]')));
   const syncBack = () => {
