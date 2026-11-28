@@ -2869,3 +2869,24 @@ body #nd-back.nd-inline{margin:0!important}
 #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .form-control{font-size:14px;min-height:42px;border-radius:12px}
 #kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root :is(th,td).MuiTableCell-root{white-space:nowrap!important}
 #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root td .MuiChip-root{margin-left:6px;vertical-align:middle}
+
+/* ===== MUI text sizes (site html is 12px so rem-based MUI text came out tiny) ===== */
+#kt_content .MuiTypography-body1, #kt_content .MuiTypography-body{font-size:14px!important;line-height:1.55}
+#kt_content .MuiTypography-body2{font-size:13.5px!important;line-height:1.5}
+#kt_content .MuiCardHeader-title{font-size:15px!important;font-weight:700!important;color:var(--nd-text)}
+#kt_content .MuiCardHeader-subheader{font-size:13px!important}
+#kt_content .MuiTypography-caption{font-size:12px!important}
+#kt_content .MuiTypography-subtitle1{font-size:15px!important}
+#kt_content .MuiTypography-subtitle2{font-size:14px!important}
+#kt_content .MuiTypography-h6{font-size:18px!important;font-weight:700!important}
+#kt_content .MuiAlert-message{font-size:13.5px!important;line-height:1.55}
+#kt_content .MuiFormLabel-root, #kt_content .MuiInputLabel-root{font-size:14px!important}
+#kt_content .MuiInputLabel-shrink{font-size:13px!important}
+#kt_content .MuiFormHelperText-root{font-size:12.5px!important}
+#kt_content .MuiFormControlLabel-label{font-size:14px!important}
+#kt_content .MuiCardHeader-avatar svg{font-size:20px!important;width:20px;height:20px;color:var(--nd-primary)}
+/* line-oa style pages (form of MUI outlined cards) inside one white card */
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter) 28px!important;padding:var(--nd-pad)!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) :is(.MuiPaper-root,form > div){box-shadow:none!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) .MuiPaper-outlined{border:1px solid var(--nd-line)!important;border-radius:16px!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) form > div:first-child:not(.MuiPaper-root){border:1px solid var(--nd-line)!important;border-radius:16px!important;background:var(--nd-tint)!important}
