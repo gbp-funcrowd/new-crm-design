@@ -2976,3 +2976,11 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .
 #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked{transform:translateX(18px)!important}
 #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{background:var(--nd-primary)!important;opacity:1!important}
 #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track{opacity:.4!important}
+
+/* ===== sidebar sub-items: hover/active pill sits inside the dark panel ===== */
+#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link{margin:1px 8px!important;padding-left:46px!important;border-radius:10px!important}
+#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::before{left:25px!important}
+#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::after{left:22px!important}
+#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link:hover{background:rgba(255,255,255,.07)!important}
+#kt_aside#kt_aside .menu-nav > li.menu-item-active:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link{background:rgba(255,255,255,.14)!important;box-shadow:inset 3px 0 0 #fff!important}
+#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link .nd-pin{right:6px}
