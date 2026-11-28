@@ -3486,6 +3486,7 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 /* ===== mobile: a form's single submit button spans the full width ===== */
 @media (max-width:767.98px){
   #kt_content form > button.MuiButton-root[type="submit"]:last-child:only-of-type{width:100%!important;max-width:none!important}
+  #kt_content .setting-page .card-body > button.btn:last-child{width:100%!important;max-width:none!important}
 }
 /* searchable selects (react-select) use the same text size as native selects */
 #kt_content [class*="-singleValue"], #kt_content [class*="-placeholder"]{font-size:var(--nd-fs-base)!important}
