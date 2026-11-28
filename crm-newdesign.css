@@ -3232,3 +3232,7 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 #kt_header .dropdown-menu > ul.navi:has(> li > button > .symbol > img) > li.navi-item:not(:has(> button > .symbol > img)) .navi-text{color:var(--nd-primary)!important;font-weight:600}
 @media (min-width:992px){#kt_wrapper:has(#kt_content .card-body > ul.navi > li.navi-item > a.navi-link > span > img){padding-top:65px!important}}
 #kt_header .dropdown-menu > ul.navi:has(> li > button > .symbol > img) > li.navi-item:not(:has(> button > .symbol > img)){position:sticky;bottom:-8px;background:#fff;margin:0 -8px -8px;padding:0 8px 4px}
+
+/* ===== setting-line-oa: ชื่อหน้าในการ์ด (เว็บไม่มีหัวเรื่อง) ===== */
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root){position:relative!important}
+#kt_content:has(> #nd-back:not(.nd-inline)) div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root)::before{content:"ตั้งค่าข้อความไลน์";position:absolute;left:var(--nd-pad);right:180px;top:16px;height:44px;display:flex;align-items:center;font-size:20px;font-weight:800;color:var(--nd-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
