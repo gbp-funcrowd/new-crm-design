@@ -122,3 +122,6 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content form.form:has(input[name="numberOfUses"]) > input[name="order"]{margin-bottom:14px}
 #kt_content .card:has(form.form input[name="numberOfUses"]) .btn.btn-primary.ml-2{min-height:48px;min-width:160px;border-radius:14px!important}
 @media (max-width:575.98px){#kt_content .card:has(form.form input[name="numberOfUses"]) .btn.btn-primary.ml-2{width:100%;margin:0!important}}
+#kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > .MuiSwitch-root{flex:none!important;width:58px!important;max-width:58px!important;margin:0!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > span:not(.MuiSwitch-root){flex:1 1 calc(100% - 70px);display:block!important;width:auto!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[id="expire-none"]) > label.font-weight-bold{font-weight:700!important}
