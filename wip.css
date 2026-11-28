@@ -1,29 +1,16 @@
 
-/* ===== settings pages built from h1+hr sections (registration-perks, line-oa…) ===== */
-#kt_content div[style*="z-index: 2"] > div:has(> div > h1 + hr){font-size:14px}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:16px!important;box-shadow:none!important;padding:20px!important;margin:0 0 16px!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > br:first-child, #kt_content div[style*="z-index: 2"] > div:has(> div > h1 + hr) > br{display:none}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > h1{font-size:17px!important;font-weight:700!important;color:var(--nd-text)!important;margin:0 0 4px!important;line-height:1.4!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > hr{border:0!important;border-top:1px solid var(--nd-line)!important;margin:12px 0 16px!important;opacity:1}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) :is(span,label,p):not(.MuiSwitch-root *, .MuiSwitch-root, .MuiChip-label){font-size:14px}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .my-3:has(> .MuiSwitch-root){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .my-3:has(> .MuiSwitch-root) > .my-3{flex:1 1 100%;margin:0!important}
-/* tables */
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .MuiPaper-root:has(> table, > div > table){border:1px solid var(--nd-line)!important;border-radius:12px!important;box-shadow:none!important;overflow:auto!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root{font-size:14px}
-#kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root th.MuiTableCell-root{background:var(--nd-tint)!important;font-size:13px!important;font-weight:700!important;color:var(--nd-text)!important;padding:12px 14px!important;border-bottom:1px solid var(--nd-line)!important}
-#kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root td.MuiTableCell-root{font-size:14px!important;padding:10px 14px!important;border-bottom:1px solid var(--nd-line)!important;color:var(--nd-text);vertical-align:middle}
-#kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root tbody tr:last-child td.MuiTableCell-root{border-bottom:0!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .MuiChip-root{height:26px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--nd-tint);color:var(--nd-primary)}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .MuiChip-label{font-size:12.5px}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > div > hr, #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > hr ~ div > hr{display:none}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > .btn, #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) > div:last-child > .btn:only-child{margin-top:16px;min-width:140px;height:42px;border-radius:12px!important;font-size:14px!important;font-weight:600}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .nav-tabs{border-bottom:1px solid var(--nd-line)!important;gap:4px}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .nav-tabs .nav-link{font-size:14px;font-weight:600;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;color:var(--nd-muted);background:transparent!important;padding:10px 14px}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .nav-tabs .nav-link.active{color:var(--nd-primary)!important;border-bottom-color:var(--nd-primary)!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill{border-radius:12px;overflow:hidden;border:1px solid var(--nd-line)}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-toolbar, #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-container{border:0!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-toolbar{border-bottom:1px solid var(--nd-line)!important;background:var(--nd-tint)}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .form-control{font-size:14px;min-height:42px;border-radius:12px}
-#kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root :is(th,td).MuiTableCell-root{white-space:nowrap!important}
-#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root td .MuiChip-root{margin-left:6px;vertical-align:middle}
+/* ===== MUI text sizes (site html is 12px so rem-based MUI text came out tiny) ===== */
+#kt_content .MuiTypography-body1, #kt_content .MuiTypography-body{font-size:14px!important;line-height:1.55}
+#kt_content .MuiTypography-body2{font-size:13.5px!important;line-height:1.5}
+#kt_content .MuiCardHeader-title{font-size:15px!important;font-weight:700!important;color:var(--nd-text)}
+#kt_content .MuiCardHeader-subheader{font-size:13px!important}
+#kt_content .MuiTypography-caption{font-size:12px!important}
+#kt_content .MuiTypography-subtitle1{font-size:15px!important}
+#kt_content .MuiTypography-subtitle2{font-size:14px!important}
+#kt_content .MuiTypography-h6{font-size:18px!important;font-weight:700!important}
+#kt_content .MuiAlert-message{font-size:13.5px!important;line-height:1.55}
+#kt_content .MuiFormLabel-root, #kt_content .MuiInputLabel-root{font-size:14px!important}
+#kt_content .MuiInputLabel-shrink{font-size:13px!important}
+#kt_content .MuiFormHelperText-root{font-size:12.5px!important}
+#kt_content .MuiFormControlLabel-label{font-size:14px!important}
+#kt_content .MuiCardHeader-avatar svg{font-size:20px!important;width:20px;height:20px;color:var(--nd-primary)}
