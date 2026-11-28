@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.4
+@version        1.16.5
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2910,5 +2910,23 @@ body #nd-back.nd-inline{margin:0!important}
 #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::after{background:color-mix(in srgb, var(--nd-primary), #000 16%)!important}
 #kt_aside .menu-nav > li:not(:has(> a.menu-link > .menu-text:first-child)) + li.menu-item:has(> a.menu-link > .menu-text:first-child) > a.menu-link::before{top:50%!important}
 #kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child):not(:has(+ li.menu-item > a.menu-link > .menu-text:first-child)) > a.menu-link::before{bottom:50%!important}
+
+/* ===== small MUI form dialogs (conversion-rate edit etc) ===== */
+body .MuiDialog-paper:has(> .p-5 > h3 + form){border-radius:var(--nd-radius)!important;box-shadow:0 24px 60px -20px rgba(20,20,60,.35)!important;max-width:440px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5{padding:28px 28px 24px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > h3{font-size:18px!important;font-weight:700!important;color:var(--nd-text);text-align:center;margin:0 0 20px!important;line-height:1.4}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form{align-items:stretch!important;gap:14px}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > .form-group{width:100%!important;margin:0!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form .MuiTextField-root{width:100%!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .MuiInputBase-root{border-radius:12px!important;background:var(--nd-card)!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .MuiInputBase-input{font-size:16px!important;font-weight:600;height:auto!important;padding:14px 14px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .MuiInputLabel-root{font-size:14px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .MuiInputLabel-shrink{font-size:13px!important;transform:translate(14px,-9px) scale(1)!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) legend{font-size:13px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .MuiOutlinedInput-notchedOutline{border-color:var(--nd-line)!important;border-radius:12px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) .Mui-focused .MuiOutlinedInput-notchedOutline{border-color:var(--nd-primary)!important;border-width:2px!important}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > .form-group + .form-group{position:relative}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child{display:flex!important;gap:10px;margin-top:8px;width:100%}
+body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .btn{flex:1 1 0;margin:0!important;height:44px;border-radius:12px!important;font-size:15px!important;font-weight:600}
 
 }
