@@ -3434,14 +3434,13 @@ body#kt_body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
 /* ===== the site's fixed wave images peek out beside the cards: hide them ===== */
 #kt_content > .d-flex > img[style*="position: fixed"]{display:none!important}
 
-/* ===== admin/ai on mobile: stack the header (back above the card, title full width, settings button below) ===== */
+/* ===== admin/ai on mobile: stack the header (back button stays top-right like other pages, settings button below) ===== */
 @media (max-width:767.98px){
-  #kt_content:has(.MuiPaper-root > .MuiCardContent-root > div > div > h4.MuiTypography-h4) > #nd-back.nd-inline{position:relative!important;top:auto!important;left:auto!important;margin:12px 0 0 var(--nd-gutter,16px)!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div{width:100%!important;max-width:none!important;flex:none!important;margin:0!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child{display:flex!important;flex-direction:column!important;gap:4px}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child > div:has(> button){order:3;margin:0!important;justify-content:stretch!important}
-  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4{padding-right:0!important;font-size:var(--nd-fs-xl)!important;line-height:28px!important;min-height:40px;align-items:center!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4{text-wrap:balance;font-size:var(--nd-fs-xl)!important;line-height:28px!important;min-height:40px;align-items:center!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4 + p{margin:0!important;line-height:20px!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button:not([style*="display: none"]){width:100%!important;margin:12px 0 0!important;justify-content:center!important;gap:8px;height:44px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;border:1px solid var(--nd-line)!important;box-shadow:none!important;white-space:nowrap!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button :is(svg,span){color:inherit!important;fill:currentColor}
