@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.24
+@version        1.13.25
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2633,5 +2633,6 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
   #kt_content div:has(> .qr-container) > div[style*="justify-content: center"] > button{max-width:360px}
   #kt_content div:has(> .qr-container) > div.d-flex{justify-content:flex-start!important;text-align:left}
 }
+#kt_content#kt_content .setting-page{max-width:none!important;width:100%!important}
 
 }

@@ -2621,3 +2621,4 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
   #kt_content div:has(> .qr-container) > div[style*="justify-content: center"] > button{max-width:360px}
   #kt_content div:has(> .qr-container) > div.d-flex{justify-content:flex-start!important;text-align:left}
 }
+#kt_content#kt_content .setting-page{max-width:none!important;width:100%!important}
