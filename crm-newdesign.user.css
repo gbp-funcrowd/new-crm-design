@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.5
+@version        1.16.6
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2928,5 +2928,11 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) .Mui-focused .MuiOutlinedInput-not
 body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > .form-group + .form-group{position:relative}
 body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child{display:flex!important;gap:10px;margin-top:8px;width:100%}
 body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .btn{flex:1 1 0;margin:0!important;height:44px;border-radius:12px!important;font-size:15px!important;font-weight:600}
+
+/* ===== notification/setting: channel logos + button spacing ===== */
+#kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:nth-child(2) > div > span::before, #kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:nth-child(3) > div > span::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-6px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%2306C755%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M12%204.8c-4.4%200-8%202.9-8%206.5%200%203.2%202.9%205.9%206.7%206.4.3.1.6.2.7.4.1.2.1.5%200%20.8l-.1.7c0%20.2-.2.8.7.4.9-.4%204.8-2.8%206.5-4.8%201.2-1.3%201.6-2.6%201.6-3.9%200-3.6-3.6-6.5-8-6.5z%22/%3E%3Cpath%20fill%3D%22%2306C755%22%20d%3D%22M7.4%209.4h.7v3.1h1.6v.7H7.4zm3.1%200h.7v3.8h-.7zm1.6%200h.6l1.7%202.4V9.4h.7v3.8h-.6l-1.7-2.4v2.4h-.7zm4.1%200h2.3v.7h-1.6v.9h1.6v.7h-1.6v.8h1.6v.7h-2.3z%22/%3E%3C/svg%3E") center/contain no-repeat;border-radius:6px}
+#kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:nth-child(3) > div > span::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%2329A9EB%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M5.4%2011.7l11.3-4.4c.5-.2%201%20.1.8.9l-1.9%209c-.1.6-.5.8-1%20.5l-2.9-2.1-1.4%201.3c-.2.2-.3.3-.6.3l.2-3%205.4-4.9c.2-.2%200-.3-.3-.1l-6.7%204.2-2.9-.9c-.6-.2-.6-.6.1-.9z%22/%3E%3C/svg%3E");border-radius:50%}
+#kt_content table:has(thead th:nth-child(2) > div > input[type="checkbox"]):has(thead th:nth-child(3) > div > input[type="checkbox"]) thead th:is(:nth-child(2),:nth-child(3)) > div > span{display:inline-flex;align-items:center;font-weight:700}
+#kt_content .card-body > .d-flex.justify-content-between.mt-8:has(> .btn-light + .btn-primary){gap:12px}
 
 }
