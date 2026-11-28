@@ -4,24 +4,29 @@
 
 | ไฟล์ | ใช้ทำอะไร |
 |---|---|
-| `crm-newdesign.embed.html` | `<style>` + `<script>` ครบในก้อนเดียว พร้อมวาง |
-| `crm-newdesign.web.js` | เฉพาะสคริปต์ (ถ้าอยากเก็บเป็นไฟล์ .js แยก) |
-| `crm-newdesign.css` | เฉพาะ CSS (ไฟล์เดียวกับที่อยู่ใน `<style>`) |
+| `crm-newdesign.link.html` | **แนะนำ** โค้ดแบบลิงก์ 2 บรรทัด (+ บรรทัดสีร้าน) ดีไซน์อัปเดตตาม GitHub อัตโนมัติ |
+| `crm-newdesign.embed.html` | `<style>` + `<script>` ครบในก้อนเดียว (ไม่พึ่งภายนอก แต่ต้องวางใหม่ทุกครั้งที่ดีไซน์อัปเดต) |
+| `crm-newdesign.web.js` / `crm-newdesign.css` | สคริปต์ / CSS แยกไฟล์ ถ้าอยากโฮสต์เอง |
 
 ## วิธีติดตั้ง (เลือกแบบเดียว)
 
-**แบบ A: วางโค้ดตรง ๆ**
-คัดลอกเนื้อหาทั้งหมดของ `crm-newdesign.embed.html` ไปวางไว้ **ท้าย `<head>`** ของ `index.html` (หลัง CSS เดิมของเว็บทั้งหมด)
-
-**แบบ B: แยกไฟล์**
-อัปโหลด `crm-newdesign.css` และ `crm-newdesign.web.js` ขึ้นเซิร์ฟเวอร์ของเว็บ แล้วใส่ท้าย `<head>`:
+**แบบ A: ลิงก์ (แนะนำ)** วางไว้ **ท้าย `<head>`** ของ `index.html` (หลัง CSS เดิมของเว็บทั้งหมด)
 
 ```html
-<link rel="stylesheet" id="nd-newdesign" href="/crm-newdesign.css">
-<script src="/crm-newdesign.web.js"></script>
+<link rel="stylesheet" id="nd-newdesign" href="https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.css">
+<script src="https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.web.js"></script>
+<style id="nd-brand">:root{--nd-brand:#5254a3}</style>
 ```
 
-ต้องใช้ `id="nd-newdesign"` เหมือนเดิม เพราะสคริปต์ใช้ id นี้ปิดดีไซน์ในหน้า mini POS และย้ายไฟล์ดีไซน์ไว้ท้ายสุดของ `<head>` เสมอ
+- เมื่อทีมออกแบบอัปเดตไฟล์บน GitHub เว็บจะได้ดีไซน์ใหม่เองภายในราว 10 นาที (แคชของ GitHub Pages) ไม่ต้องแก้โค้ดเว็บอีก
+- บรรทัด `<style id="nd-brand">` ไม่บังคับ ใช้ใส่สีธีมของแต่ละร้าน (ถ้าไม่ใส่จะใช้ `#5254a3`)
+- สคริปต์ไม่โหลด CSS ซ้ำ มันแค่ใช้ `<link id="nd-newdesign">` ตัวนี้
+
+**แบบ B: ฝังโค้ดตรง ๆ** คัดลอกเนื้อหาทั้งหมดของ `crm-newdesign.embed.html` ไปวางท้าย `<head>`
+
+**แบบ C: โฮสต์เอง** อัปโหลด `crm-newdesign.css` และ `crm-newdesign.web.js` ขึ้นเซิร์ฟเวอร์ของเว็บ แล้วใช้โค้ดแบบ A โดยเปลี่ยน URL
+
+ทุกแบบต้องใช้ `id="nd-newdesign"` (และ `id="nd-brand"` ถ้าใส่สี) เพราะสคริปต์ใช้ id นี้ปิดดีไซน์ในหน้า mini POS และจัดให้ไฟล์ดีไซน์กับสีร้านอยู่ท้ายสุดของ `<head>` เสมอ
 
 ## สิ่งที่สคริปต์ทำ
 
@@ -35,7 +40,7 @@
 ทุกสีคำนวณจากตัวแปรเดียว `--nd-brand` (ค่าตั้งต้น `#5254a3`)
 
 - ทั้งระบบ: แก้บรรทัด `--nd-brand: #5254a3;` ใน `:root` ต้น CSS
-- ต่อร้าน (แนะนำ ให้ตรงกับ "เปลี่ยนธีมสี" ของแต่ละร้าน): หลังรู้สีธีมของร้านแล้วเรียก
+- ต่อร้าน (แนะนำ ให้ตรงกับ "เปลี่ยนธีมสี" ของแต่ละร้าน): ใส่สีใน `<style id="nd-brand">` ตอน render หน้า หรือหลังรู้สีธีมของร้านแล้วเรียก
   ```js
   document.documentElement.style.setProperty('--nd-brand', '#55559D');
   ```
@@ -45,4 +50,4 @@
 - CSS ใช้ `oklch(from …)` และ `color-mix()` ต้องใช้เบราว์เซอร์รุ่นใหม่ (Chrome/Edge 119+, Safari 16.4+/iOS 16.4+)
 - ฟอนต์ Bai Jamjuree โหลดจาก Google Fonts ด้วย `@import` บรรทัดแรกของ CSS ถ้าต้องการโฮสต์ฟอนต์เองให้ลบบรรทัดนั้นแล้วใส่ฟอนต์แทน
 - CSS ใช้ `!important` เยอะเพราะต้องทับ inline style ของระบบ และเลี่ยงคลาสสุ่ม (`sc-*`, `css-*`) เพื่อให้ยังใช้ได้เมื่อเว็บอัปเดต
-- ไฟล์ในโฟลเดอร์นี้สร้างอัตโนมัติด้วย `python3 tools/build-embed.py` จาก `crm-newdesign.css` + `crm-newdesign.user.js` อย่าแก้ตรง ๆ
+- ไฟล์ในโฟลเดอร์นี้ (และ `crm-newdesign.web.js` ที่ root ของ repo ซึ่ง GitHub Pages เสิร์ฟ) สร้างอัตโนมัติด้วย `python3 tools/build-embed.py` จาก `crm-newdesign.css` + `crm-newdesign.user.js` อย่าแก้ตรง ๆ

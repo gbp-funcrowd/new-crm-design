@@ -76,4 +76,14 @@ os.makedirs('embed', exist_ok=True)
 open('embed/crm-newdesign.css', 'w', encoding='utf-8').write(css)
 open('embed/crm-newdesign.web.js', 'w', encoding='utf-8').write(web_js)
 open('embed/crm-newdesign.embed.html', 'w', encoding='utf-8').write(embed)
+open('crm-newdesign.web.js', 'w', encoding='utf-8').write(web_js)  # เสิร์ฟผ่าน GitHub Pages
+PAGES = 'https://gbp-funcrowd.github.io/new-crm-design/'
+link = f'''<!-- CRM Thailand – New Design: แบบลิงก์ (อัปเดตตามไฟล์บน GitHub อัตโนมัติ, แคช ~10 นาที)
+     วางไว้ท้าย <head> ของ index.html หลัง CSS เดิมของเว็บทั้งหมด -->
+<link rel="stylesheet" id="nd-newdesign" href="{PAGES}crm-newdesign.css">
+<script src="{PAGES}crm-newdesign.web.js"></script>
+<!-- (ไม่บังคับ) สีหลักของร้าน: ใส่สีธีมของแต่ละร้านแทน #5254a3 -->
+<style id="nd-brand">:root{{--nd-brand:#5254a3}}</style>
+'''
+open('embed/crm-newdesign.link.html', 'w', encoding='utf-8').write(link)
 print(f'CSS {ver} ({len(css):,} bytes)  JS {jsver}  -> embed/crm-newdesign.embed.html ({len(embed.encode()):,} bytes), embed/crm-newdesign.web.js ({len(web_js.encode()):,} bytes)')
