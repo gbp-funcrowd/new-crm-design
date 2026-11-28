@@ -181,3 +181,7 @@
 .MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-group_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-group_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2){width:auto!important;margin:0 0 12px!important;padding:14px!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;background:#fff!important;box-shadow:none!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2) h2{font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important;margin-bottom:4px!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2) span{font-size:13px;color:var(--nd-muted)}
+#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{font-size:14.5px!important}
