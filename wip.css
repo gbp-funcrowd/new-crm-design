@@ -1,11 +1,11 @@
 /* ===== mgm/report ===== */
-#kt_content .apexcharts-canvas:has(.apexcharts-bar-series) .apexcharts-legend-marker{background:color-mix(in oklab, var(--nd-primary) 55%, #fff)!important;border-radius:4px!important}
+#kt_content .apexcharts-canvas:has(.apexcharts-bar-series) .apexcharts-legend-marker path{fill:color-mix(in oklab, var(--nd-primary) 55%, #fff)!important;stroke:none!important}
+#kt_content .apexcharts-legend-marker{margin-right:6px!important}
 #kt_content div:has(> #mgm-chart){display:flex;flex-direction:column;gap:14px}
 #kt_content #mgm-chart{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;padding:18px 16px 10px!important;margin:0!important}
 #kt_content #mgm-chart > .d-flex > h3{font-size:18px;font-weight:700;color:var(--nd-ink);margin:0}
 #kt_content div:has(> #mgm-chart) > div:has(> h1){margin-top:10px}
 #kt_content div:has(> #mgm-chart) > div > h1{font-size:18px!important;font-weight:700;color:var(--nd-ink);margin:0!important}
-#kt_content div:has(> #mgm-chart) > div > h1::after{content:" · กิจกรรม";font-weight:500;color:var(--nd-muted);font-size:15px}
 #kt_content div:has(> #mgm-chart) > .MuiInputBase-root{width:100%;min-height:46px;border-radius:12px!important;background:var(--nd-card)}
 #kt_content div:has(> #mgm-chart) > div:has(> .btn-report){display:flex;flex-direction:column;gap:12px;background:var(--nd-tint);border-radius:var(--nd-radius);padding:16px}
 #kt_content div:has(> #mgm-chart) > div > .ml-6{margin:0!important;display:flex;flex-direction:column;gap:6px}
