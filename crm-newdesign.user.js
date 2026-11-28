@@ -4,7 +4,9 @@
 // @version      1.14.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
+// @match        https://crm-thailand-dev.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
+// @exclude      https://crm-thailand-dev.getcode.dev/shop/*/mini-pos*
 // @homepageURL  https://github.com/gbp-funcrowd/new-crm-design
 // @updateURL    https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.js
 // @downloadURL  https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.js

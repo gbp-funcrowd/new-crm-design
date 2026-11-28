@@ -9,7 +9,7 @@
 @var color brand "สีหลักของร้าน" #5254a3
 ==/UserStyle== */
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
-@-moz-document regexp("https://crm-thailand\\.getcode\\.dev/shop/(?!\\d+/mini-pos).*") {
+@-moz-document regexp("https://crm-thailand(-dev)?\\.getcode\\.dev/shop/(?!\\d+/mini-pos).*") {
 /* ==========================================================================
    CRM Thailand – หน้า Home ดีไซน์ใหม่ (CSS ครอบทับ)
    ใช้กับ: https://crm-thailand.getcode.dev/shop/ ทุกหน้า
