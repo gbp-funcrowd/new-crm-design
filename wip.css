@@ -32,6 +32,5 @@
 @media (min-width:768px){
 :is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"]{width:100%!important;min-width:0!important;table-layout:auto!important}
 :is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > :is(thead,tbody,tfoot) > tr > :is(th,td).MuiTableCell-root{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}
-:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root{white-space:nowrap}
-:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root .Mui-TableHeadCell-Content-Wrapper{white-space:nowrap!important;overflow:visible!important;min-width:0!important}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root .Mui-TableHeadCell-Content-Wrapper{white-space:normal!important;overflow:visible!important;min-width:0!important;text-overflow:clip!important}
 }
