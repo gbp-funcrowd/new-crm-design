@@ -3,3 +3,12 @@
 #kt_content#kt_content div:has(> div > div > div > div > div > div:first-child > div > img.main-page-icon):has(.MuiSwitch-root){padding:0 var(--nd-gutter)!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > div > div > div:first-child > div > img.main-page-icon):has(.MuiSwitch-root){padding:16px 0 28px!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > div:first-child > div > img.main-page-icon):has(.MuiSwitch-root){padding:var(--nd-pad)!important;margin:16px 0 0!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
+
+/* ===== MUI switches: one consistent toggle everywhere (off = soft gray track, on = theme color) ===== */
+#kt_content .MuiSwitch-root{width:58px!important;height:38px!important;padding:9px 10px!important;overflow:visible!important}
+#kt_content .MuiSwitch-root .MuiSwitch-track{border-radius:999px!important;opacity:1!important;background:#cfd2de!important;transition:background .2s}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase{padding:11px 12px!important;color:#fff!important}
+#kt_content .MuiSwitch-root .MuiSwitch-thumb{width:16px!important;height:16px!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked{transform:translateX(18px)!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{background:var(--nd-primary)!important;opacity:1!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track{opacity:.4!important}
