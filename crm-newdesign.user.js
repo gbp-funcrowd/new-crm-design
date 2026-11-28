@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.2.0
+// @version      1.3.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -119,6 +119,45 @@
   };
   const startBar = () => { syncBar(); setInterval(syncBar, 400); };
   if (document.body) startBar(); else document.addEventListener('DOMContentLoaded', startBar, { once: true });
+
+  // ปุ่มย่อ/ขยายภาพปกหน้าแรก (จำค่าไว้ในเครื่อง)
+  const COVER_SEL = '#kt_content div[style*="background-size: 100% auto"]';
+  const COVER_CSS = COVER_SEL + '{position:relative!important;transition:height .25s ease}' +
+    '#nd-cover-btn{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--nd-primary,#5254a3);font:600 13px/1 inherit;font-family:inherit;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#nd-cover-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}' +
+    'html.nd-cover-collapsed ' + COVER_SEL + '{height:56px!important;min-height:0!important;aspect-ratio:auto!important;background-position:center 30%!important}' +
+    'html.nd-cover-collapsed ' + COVER_SEL + ' > :not(#nd-cover-btn){display:none!important}' +
+    'html.nd-cover-collapsed ' + COVER_SEL + '::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.05));border-radius:inherit;pointer-events:none}' +
+    'html.nd-cover-collapsed #nd-cover-btn{top:11px}' +
+    'html.nd-cover-collapsed #nd-cover-btn svg{transform:rotate(180deg)}';
+  const COVER_KEY = 'nd_cover_collapsed';
+  const readCollapsed = () => { try { return localStorage.getItem(COVER_KEY) === '1'; } catch (e) { return false; } };
+  const syncCover = () => {
+    const cover = document.querySelector(COVER_SEL);
+    document.documentElement.classList.toggle('nd-cover-collapsed', !!cover && readCollapsed());
+    if (!cover || cover.querySelector('#nd-cover-btn')) return;
+    if (!document.getElementById('nd-cover-css')) {
+      const st = document.createElement('style'); st.id = 'nd-cover-css'; st.textContent = COVER_CSS; document.head.appendChild(st);
+    }
+    const b = document.createElement('button');
+    b.id = 'nd-cover-btn'; b.type = 'button';
+    const paint = () => {
+      const c = readCollapsed();
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg><span>' + (c ? 'แสดงภาพปก' : 'ย่อภาพปก') + '</span>';
+      b.setAttribute('aria-expanded', String(!c));
+    };
+    paint();
+    b.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const next = !readCollapsed();
+      try { localStorage.setItem(COVER_KEY, next ? '1' : '0'); } catch (err) {}
+      document.documentElement.classList.toggle('nd-cover-collapsed', next);
+      paint();
+    });
+    cover.appendChild(b);
+  };
+  const startCover = () => { syncCover(); setInterval(syncCover, 500); };
+  if (document.body) startCover(); else document.addEventListener('DOMContentLoaded', startCover, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
