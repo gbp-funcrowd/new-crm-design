@@ -2707,3 +2707,36 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_aside .menu-nav > .menu-item > .menu-link{min-height:38px!important;padding-top:5px!important;padding-bottom:5px!important;margin:0!important}
 #kt_aside .menu-nav > .menu-item + .menu-item{margin-top:0!important}
 #kt_aside .menu-nav .menu-submenu .menu-item > .menu-link{min-height:36px!important;padding-top:4px!important;padding-bottom:4px!important}
+/* ===== upload-file: จัดโครงหน้าให้อ่านง่าย ===== */
+#kt_content div[style*="margin-bottom: 16px"]:has(> .MuiBox-root > button.MuiButton-textPrimary){display:flex;flex-direction:column;gap:10px;margin-bottom:16px!important}
+#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:has(> button > p){width:100%!important;margin:12px 0 0!important}
+#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:has(> button > p) > button{flex:1 1 auto!important}
+#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:not(:has(> button > p)){align-self:flex-start}
+#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:not(:has(> button > p)) > button{padding:6px 14px!important;font-size:13px!important}
+#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:not(:has(> button > p))::before{content:"ประเภทข้อมูล";align-self:center;padding:0 6px 0 10px;font-size:12.5px;color:var(--nd-muted)}
+#kt_content div[style*="dashed"][style*="padding: 80px"]{width:100%!important;margin:0!important;padding:36px 20px!important;border:2px dashed color-mix(in oklab, var(--nd-primary) 30%, #fff)!important;border-radius:var(--nd-radius)!important;background:var(--nd-card)!important;transition:background-color .15s, border-color .15s;cursor:pointer}
+#kt_content div[style*="dashed"][style*="padding: 80px"]:hover{background:var(--nd-tint)!important;border-color:var(--nd-primary)!important}
+#kt_content div[style*="dashed"][style*="padding: 80px"] .MuiIconButton-root{width:64px;height:64px;margin:0 auto 6px;display:flex;background:color-mix(in oklab, var(--nd-primary) 10%, #fff)!important;color:var(--nd-primary)!important}
+#kt_content div[style*="dashed"][style*="padding: 80px"] .MuiIconButton-root svg{font-size:32px}
+#kt_content div[style*="dashed"][style*="padding: 80px"] > p{margin:0!important;font-size:14px;color:var(--nd-text)}
+#kt_content div[style*="dashed"][style*="padding: 80px"] > p::after{content:"รองรับไฟล์ตามตัวอย่างด้านล่าง";display:block;margin-top:4px;font-size:12.5px;color:var(--nd-muted)}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn){margin-top:4px!important;padding:16px!important;border:1px solid var(--nd-line);border-radius:var(--nd-radius);background:var(--nd-card)}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) > div > h3{font-size:16px!important;font-weight:700;color:var(--nd-ink)}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) > div > h3::after{content:"คอลัมน์ที่ไฟล์ต้องมี";display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--nd-muted)}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) .btn{height:40px;padding:0 16px!important;border-radius:12px!important}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) > div[style*="overflow-x"]{scrollbar-width:thin;scrollbar-color:var(--nd-line) transparent}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) .MuiPaper-root{box-shadow:none!important;border:1px solid var(--nd-line);border-radius:12px!important;overflow:hidden}
+#kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) .MuiTableContainer-root{scrollbar-width:thin;scrollbar-color:var(--nd-line) transparent}
+@media (max-width:767.98px){
+  #kt_content div[style*="dashed"][style*="padding: 80px"]{padding:28px 16px!important}
+  #kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) > div:has(> h3){flex-wrap:wrap;gap:10px}
+}
+/* ===== ปุ่ม "Hi, ชื่อ" แถบบน ===== */
+#kt_header #kt_quick_user_toggle{height:42px!important;padding:4px 4px 4px 16px!important;gap:0;border-radius:999px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.22)!important;transition:background-color .15s}
+#kt_header #kt_quick_user_toggle:hover{background:rgba(255,255,255,.26)!important}
+#kt_header #kt_quick_user_toggle > span.font-size-base{font-size:13.5px!important;line-height:1}
+#kt_header #kt_quick_user_toggle > span.font-weight-bold{font-weight:500!important;opacity:.85;margin-right:4px!important}
+#kt_header #kt_quick_user_toggle > span.mr-3{margin-right:10px!important;font-weight:600!important}
+#kt_header #kt_quick_user_toggle .symbol, #kt_header #kt_quick_user_toggle .symbol-label{width:32px!important;height:32px!important;min-width:32px;border-radius:50%!important}
+#kt_header #kt_quick_user_toggle .symbol-label{background-size:cover!important;background-position:center!important;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#kt_content#kt_content div[style*="margin-bottom: 16px"] > .MuiBox-root:has(> button > p){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
