@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.14.3
+@version        1.14.4
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2712,5 +2712,12 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) > button:hover{color:var(--nd-text)!important}
 #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) > button[data-nd-active]{background-image:linear-gradient(var(--nd-card),var(--nd-card))!important;color:var(--nd-primary)!important;font-weight:700!important;box-shadow:0 2px 8px -3px rgba(30,30,70,.25)!important}
 #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary + button.MuiButton-textPrimary):not(:has(> button > p)):not(:has(> :not(button))) .MuiTouchRipple-root{display:none}
+/* ===== ระยะไอคอนแถบบน (คอม) + ความถี่เมนูข้าง ===== */
+#kt_header .col-sm.d-flex.justify-content-end:has(#kt_quick_user_toggle){gap:14px!important;align-items:center}
+#kt_header .col-sm.d-flex.justify-content-end:has(#kt_quick_user_toggle) > #kt_quick_user_toggle{margin-left:4px!important}
+#kt_aside .menu-nav > .menu-item{margin:0!important;padding:0!important}
+#kt_aside .menu-nav > .menu-item > .menu-link{min-height:38px!important;padding-top:5px!important;padding-bottom:5px!important;margin:0!important}
+#kt_aside .menu-nav > .menu-item + .menu-item{margin-top:0!important}
+#kt_aside .menu-nav .menu-submenu .menu-item > .menu-link{min-height:36px!important;padding-top:4px!important;padding-bottom:4px!important}
 
 }
