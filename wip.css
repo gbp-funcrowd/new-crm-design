@@ -14,3 +14,8 @@
 #kt_content .MuiFormHelperText-root{font-size:12.5px!important}
 #kt_content .MuiFormControlLabel-label{font-size:14px!important}
 #kt_content .MuiCardHeader-avatar svg{font-size:20px!important;width:20px;height:20px;color:var(--nd-primary)}
+/* line-oa style pages (form of MUI outlined cards) inside one white card */
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter) 28px!important;padding:var(--nd-pad)!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) :is(.MuiPaper-root,form > div){box-shadow:none!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) .MuiPaper-outlined{border:1px solid var(--nd-line)!important;border-radius:16px!important}
+#kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) form > div:first-child:not(.MuiPaper-root){border:1px solid var(--nd-line)!important;border-radius:16px!important;background:var(--nd-tint)!important}
