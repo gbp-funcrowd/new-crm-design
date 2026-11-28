@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.17.2
+@version        1.17.3
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3248,5 +3248,11 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 /* ===== setting-line-oa: ชื่อหน้าในการ์ด (เว็บไม่มีหัวเรื่อง) ===== */
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root){position:relative!important}
 #kt_content:has(> #nd-back:not(.nd-inline)) div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root)::before{content:"ตั้งค่าข้อความไลน์";position:absolute;left:var(--nd-pad);right:180px;top:16px;height:44px;display:flex;align-items:center;font-size:20px;font-weight:800;color:var(--nd-text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== contact: รูปตัวอย่างโลโก้ / ภาพปก ให้ใหญ่ขึ้น ===== */
+#kt_content .form-group > div > img:is([alt="logo"],[alt="cover"]){display:block;height:auto!important;max-width:100%;border-radius:14px;border:1px solid var(--nd-line);background:var(--nd-tint);padding:6px;object-fit:contain}
+#kt_content .form-group > div > img[alt="logo"]{width:140px!important;height:140px!important}
+#kt_content .form-group > div > img[alt="cover"]{width:420px!important;max-height:240px;object-fit:cover;padding:0}
+#kt_content .d-flex.flex-wrap.mb-5 > img.img-fluid.rounded-lg[alt="Logo"]{max-height:180px!important;width:auto!important;height:180px!important;margin-bottom:0!important}
 
 }
