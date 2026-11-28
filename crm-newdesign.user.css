@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.20.5
+@version        1.20.6
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3491,7 +3491,18 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 /* searchable selects (react-select) use the same text size as native selects */
 #kt_content [class*="-singleValue"], #kt_content [class*="-placeholder"]{font-size:var(--nd-fs-base)!important}
 
-/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.5): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
+/* ===== boxes inside a card stay flat: no shadow on table rows shown as cards ===== */
+#kt_content#kt_content table > tbody > tr, #kt_content#kt_content table > tbody > tr:hover{box-shadow:none!important}
+
+/* ===== report: download is the main action (full width, own row); email box holds the input + "send to email" ===== */
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report{display:contents!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > button{order:2;flex:none!important;width:100%!important;height:48px!important;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report + span{order:3;margin-top:-4px;text-align:center}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6{order:4;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn{order:5;flex:none!important;margin:-12px 0 0!important;padding:24px 16px 16px;background:var(--nd-tint);border-radius:0 0 14px 14px}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn button{width:100%!important;height:46px!important}
+
+/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.6): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
 #kt_content#kt_content .card-body > form [class*="col-"] > div:has(> .d-flex > input){overflow:hidden;box-sizing:border-box}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex:has(> input){height:100%!important;min-height:0!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex > input{flex:1;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
