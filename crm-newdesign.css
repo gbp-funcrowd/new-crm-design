@@ -3242,3 +3242,18 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 #kt_content .form-group > div > img[alt="logo"]{width:140px!important;height:140px!important}
 #kt_content .form-group > div > img[alt="cover"]{width:420px!important;max-height:240px;object-fit:cover;padding:0}
 #kt_content .d-flex.flex-wrap.mb-5 > img.img-fluid.rounded-lg[alt="Logo"]{max-height:180px!important;width:auto!important;height:180px!important;margin-bottom:0!important}
+
+/* ===== customer-contact: หัวการ์ด / ปุ่มเพิ่ม / แถวตัวกรอง ===== */
+#kt_content#kt_content .contact-section:has(> h1 + button){padding:0 0 16px!important;margin:0!important;gap:12px;flex-wrap:wrap}
+#kt_content#kt_content .contact-section:has(> h1) > button[class*="sc-"]{width:auto!important;height:44px!important;padding:0 20px!important;border:0!important;border-radius:12px!important;background:var(--nd-grad,var(--nd-primary))!important;color:#fff!important;font-size:14px!important;font-weight:600!important;box-shadow:0 6px 16px color-mix(in srgb,var(--nd-primary) 28%,transparent)!important;white-space:nowrap}
+#kt_content#kt_content .contact-section:has(> h1) > button[class*="sc-"]:hover{filter:brightness(1.06)}
+#kt_content#kt_content .contact-section.row:has(> [class*="col-"] > small){display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px!important;margin:0!important;padding:0 0 16px!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"]:has(> small){display:flex!important;flex-direction:column-reverse;gap:6px;padding:0!important;max-width:none!important;flex:0 0 200px!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"]:has(> input[placeholder*="ค้นหา"]){flex:1 1 280px!important;max-width:360px!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > small{display:block;margin:0!important;font-size:12.5px!important;font-weight:600;color:var(--nd-muted)!important;line-height:1.2}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > input.form-control{height:44px!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root{height:44px!important;border-radius:12px!important;background:#fff;font-size:14px!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root .MuiSelect-select{padding-top:0!important;padding-bottom:0!important;line-height:44px!important;min-height:0!important;height:44px!important;box-sizing:border-box}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root > fieldset{border-color:var(--nd-line)!important;border-radius:12px!important;top:0!important}
+#kt_content#kt_content .contact-section.row > [class*="col-"] > .MuiInputBase-root > fieldset > legend{display:none}
+#kt_content div:has(> .contact-section:first-child + div + .contact-section.row) > .contact-section + div:not([class*="contact-section"]):empty{display:none!important}
