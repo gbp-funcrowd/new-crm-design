@@ -457,7 +457,7 @@
     });
     if (changed) setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
   };
-  const startApexW = () => setInterval(fixApexWidth, 1000);
+  const startApexW = () => setInterval(fixApexWidth, 400);
   if (document.body) startApexW(); else document.addEventListener('DOMContentLoaded', startApexW, { once: true });
 
 
