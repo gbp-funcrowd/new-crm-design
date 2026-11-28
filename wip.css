@@ -1,3 +1,37 @@
-/* ===== ทุกหน้าเต็มความกว้าง (ผู้ใช้ขอ 2026-11-28) ===== */
-:root, :root:root, body, body:has(#kt_content img.main-page-icon){--nd-col:100%!important}
-#kt_content#kt_content div:has(> .center-content + .ql-editor.my-4) > *{max-width:none!important}
+
+/* ===== admin/report ===== */
+#kt_content div.position-relative:has(> h4.select-datetime){display:flex;flex-direction:column;gap:12px}
+#kt_content div.position-relative:has(> h4.select-datetime) > h3{font-size:22px!important;font-weight:700;color:var(--nd-ink);margin:0 0 4px!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiInputBase-root{width:100%;min-height:46px;border-radius:12px!important;background:var(--nd-card)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .my-2{display:none}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root{border:1px solid var(--nd-line)!important;border-radius:14px!important;box-shadow:none!important;background:var(--nd-card)!important;overflow:hidden}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root::before{display:none!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root .MuiAccordionSummary-root{min-height:56px!important;padding:0 16px!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root h6{font-family:inherit!important;font-size:15px!important;font-weight:700!important;color:var(--nd-text)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root p.MuiTypography-body2{font-family:inherit!important;font-size:12.5px!important;color:var(--nd-muted)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root .MuiAccordionDetails-root{border-top:1px solid var(--nd-line);padding:12px 16px 16px!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root .MuiAccordionDetails-root > .MuiBox-root:has(> label){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 12px}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root .MuiFormControlLabel-label{font-family:inherit!important;font-size:14px!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .MuiAccordion-root .MuiCheckbox-root.Mui-checked{color:var(--nd-primary)!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > h4.select-datetime{font-size:16px!important;font-weight:700!important;color:var(--nd-ink);margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month{display:flex!important;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0!important;padding:8px 14px 8px 8px;min-height:56px;border:1.5px solid var(--nd-line);border-radius:12px;background:var(--nd-card);font-size:14.5px;color:var(--nd-text);transition:border-color .15s, background-color .15s}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month > .MuiRadio-root{order:-1;padding:4px!important;color:var(--nd-line-2,#c3c3d3)!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month > .MuiRadio-root.Mui-checked{color:var(--nd-primary)!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month:has(> .MuiRadio-root.Mui-checked){border-color:var(--nd-primary);background:color-mix(in oklab, var(--nd-primary) 7%, #fff)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month > .mr-3{margin:0!important;flex:1 1 auto}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month .MuiInputBase-root{min-width:170px;height:40px;border-radius:10px!important;background:var(--nd-card)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px 14px!important;margin:-6px 0 0!important;border:1.5px solid var(--nd-line);border-top:0;border-radius:0 0 12px 12px;background:var(--nd-tint)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month:has(+ .pl-6){border-radius:12px 12px 0 0}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month:has(> .MuiRadio-root.Mui-checked) + .pl-6{border-color:var(--nd-primary)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > .mb-2{grid-row:1;margin:0!important;font-size:13px;font-weight:600;color:var(--nd-text)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > .form-control{grid-row:2;margin:0!important;padding:0!important;border:0!important;height:auto!important;background:transparent!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 .MuiInputBase-root{height:46px;border-radius:12px!important;background:var(--nd-card)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6{margin:8px 0 0!important;display:flex;flex-direction:column;gap:6px;padding:16px 16px 0;background:var(--nd-tint);border-radius:14px 14px 0 0}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6 > label{margin:0;font-weight:600;font-size:14px;color:var(--nd-text)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6 > input{height:46px;border-radius:12px;background:var(--nd-card)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report{display:flex!important;flex-wrap:wrap;gap:10px;margin:-12px 0 0!important;padding:12px 16px 16px;background:var(--nd-tint);border-radius:0 0 14px 14px}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > *{flex:1 1 160px;margin:0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report button{width:100%;height:46px;border-radius:12px!important;box-shadow:none!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report .email-btn button{background:var(--nd-card)!important;color:var(--nd-primary)!important;border:1.5px solid var(--nd-primary)!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > :is(span,div)[style*="color: red"], #kt_content div.position-relative:has(> h4.select-datetime) > .btn-report + span{font-size:12.5px;color:var(--nd-muted)!important}
+@media (max-width:767.98px){ #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6{grid-template-columns:1fr} #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > *{grid-row:auto!important} }
