@@ -2,3 +2,4 @@
 /* ===== broadcast: "create LINE broadcast" button joins the header button row ===== */
 #kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child:has(> .btn-primary.mr-3:only-child){height:0;margin:0!important}
 #kt_content#kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child{position:absolute!important;top:20px;right:calc(var(--nd-pad) + var(--nd-toolbar-w, 142px) + 12px);margin:0!important;z-index:2}
+#kt_content:has(.card.card-custom > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child) > #nd-back.nd-inline{transform:translateX(-180px)}
