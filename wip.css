@@ -27,6 +27,9 @@
 @media (max-width:767.98px){
 #kt_content#kt_content table[style*="--col-orderId-size"] > tbody > tr > td.MuiTableCell-root{border-bottom:0!important;border-top:0!important}
 }
+@media (max-width:767.98px){
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"],[data-index="6"],[data-index="7"],[data-index="8"],[data-index="9"]){align-self:stretch!important;justify-content:flex-start!important}
+}
 
 /* ===== rolesManage: การ์ดในมือถือ ===== */
 @media (max-width:767.98px){
