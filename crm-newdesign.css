@@ -3478,3 +3478,14 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 }
 /* searchable selects (react-select) use the same text size as native selects */
 #kt_content [class*="-singleValue"], #kt_content [class*="-placeholder"]{font-size:var(--nd-fs-base)!important}
+
+/* ===== boxes inside a card stay flat: no shadow on table rows shown as cards ===== */
+#kt_content#kt_content table > tbody > tr, #kt_content#kt_content table > tbody > tr:hover{box-shadow:none!important}
+
+/* ===== report: download is the main action (full width, own row); email box holds the input + "send to email" ===== */
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report{display:contents!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > button{order:2;flex:none!important;width:100%!important;height:48px!important;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report + span{order:3;margin-top:-4px;text-align:center}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6{order:4;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn{order:5;flex:none!important;margin:-12px 0 0!important;padding:24px 16px 16px;background:var(--nd-tint);border-radius:0 0 14px 14px}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn button{width:100%!important;height:46px!important}
