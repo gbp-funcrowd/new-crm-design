@@ -2748,3 +2748,6 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_content .d-flex.flex-row.w-100.position-relative > div > div:first-child > div[style*="aspect-ratio"]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
 #kt_content .d-flex.flex-row.w-100.position-relative > div > div:first-child img{width:100%!important;height:100%!important;object-fit:cover!important}
 }
+
+/* ===== ภาพปก (จอ ≥992): ระยะห่างจากแถบบนเท่ากับด้านข้าง ===== */
+@media (min-width:992px){#kt_content#kt_content div[style*="background-size: 100% auto"]{margin-top:51px!important}}
