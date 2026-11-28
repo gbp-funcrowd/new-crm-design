@@ -3079,3 +3079,47 @@ body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body
 /* ===== search boxes: wider, with icon ===== */
 #kt_content#kt_content .row > [class*="col-"]:has(> input.form-control[placeholder*="ค้นหา"]){flex:1 1 280px!important;max-width:360px!important;width:100%!important}
 #kt_content#kt_content .row > [class*="col-"] > input.form-control[placeholder*="ค้นหา"]{height:44px!important;padding-left:42px!important;background:var(--nd-card) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8fa8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M20%2020l-3.5-3.5%22/%3E%3C/svg%3E") no-repeat 14px center/18px!important}
+
+/* ===== header/toolbar buttons that were black → theme ===== */
+#kt_content .card-toolbar .btn-dark, #kt_content .card-header .btn-dark{background:var(--nd-grad)!important;border:0!important;color:#fff!important;border-radius:12px!important;min-height:44px;padding:10px 22px!important;font-weight:600!important}
+#kt_content .MuiButton-contained:not(.MuiButton-containedError, .MuiButton-containedSuccess, .MuiButton-containedWarning){background:var(--nd-grad)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important;text-transform:none!important;font-weight:600!important}
+#kt_content .MuiButton-outlined{border-radius:12px!important;text-transform:none!important}
+
+/* ===== inventory: no extra top gap; status select + search on one row ===== */
+#kt_content .card.card-custom:has(> .card-header .btn-dark){padding-top:0!important}
+#kt_content .card-body > div:has(> .MuiBox-root > .MuiTextField-root):has(.package-search-input){display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:0!important;margin-bottom:16px}
+#kt_content .card-body > div:has(.package-search-input) > .MuiBox-root{margin:0!important}
+#kt_content .card-body > div:has(.package-search-input) > div:has(.package-search-input){flex:1 1 320px;margin:0!important;padding:0!important;gap:8px;align-items:center}
+#kt_content .card-body > div:has(.package-search-input) > div:has(.package-search-input) > .d-flex{height:44px;flex:1}
+#kt_content .card-body > div:has(.package-search-input) > div:has(.package-search-input) > .MuiIconButton-root{width:44px;height:44px;border:1px solid var(--nd-line);border-radius:12px}
+/* MUI select with helper text under it → label above */
+#kt_content .MuiTextField-root:has(> .MuiInputBase-root + .MuiFormHelperText-root){flex-direction:column-reverse!important}
+#kt_content .MuiTextField-root > .MuiInputBase-root + .MuiFormHelperText-root{margin:0 0 6px!important;font-size:13px!important;font-weight:600!important;color:var(--nd-muted)!important}
+
+/* ===== category / option groups: sort button sits on the filter row (right) ===== */
+#kt_content .card-body > .mb-4:has(> .MuiTextField-root) > .MuiTextField-root{width:320px;max-width:100%}
+#kt_content .card-body > .mb-4:has(> .MuiTextField-root) + .d-flex.justify-content-end{margin:-56px 0 16px auto!important;width:max-content;position:relative}
+#kt_content .card-body > .mb-4:has(> .MuiTextField-root) + .d-flex.justify-content-end > .btn{height:44px;margin:0!important;border-radius:12px!important;padding:0 18px!important;font-weight:600!important}
+#kt_content .card-body > .row:has(> [class*="col-"] > select.form-control) + div > .d-flex.justify-content-end:first-child{margin:-44px 0 16px auto!important;width:max-content;position:relative}
+#kt_content .card-body > .row:has(> [class*="col-"] > select.form-control):has(> [class*="col-"] > input.form-control) > [class*="col-"]{margin-right:0!important}
+
+/* ===== recurring broadcast filter row ===== */
+#kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root){align-items:center!important;gap:12px 16px!important}
+#kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiTextField-root{flex:1 1 180px;min-width:0}
+#kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiButton-root{height:44px!important;padding:0 16px!important;font-size:14px!important}
+#kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiFormControlLabel-root{height:44px;margin:0!important}
+
+/* ===== all data tables (MRT): columns size to content and fill the width instead of fixed pixel sizes ===== */
+@media (min-width:768px){
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"]{width:100%!important;min-width:0!important;table-layout:auto!important}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > :is(thead,tbody,tfoot) > tr > :is(th,td).MuiTableCell-root{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root .Mui-TableHeadCell-Content-Wrapper{white-space:normal!important;overflow:visible!important;min-width:0!important;text-overflow:clip!important}
+}
+
+/* ===== every page keeps space under the last card ===== */
+@media (min-width:992px){#kt_content#kt_content{padding-bottom:32px!important}}
+
+/* ===== broadcast: "create LINE broadcast" button joins the header button row ===== */
+#kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child:has(> .btn-primary.mr-3:only-child){height:0;margin:0!important}
+#kt_content#kt_content .card.card-custom:has(> .card-header .card-toolbar > .btn-primary) > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child{position:absolute!important;top:20px;right:calc(var(--nd-pad) + var(--nd-toolbar-w, 142px) + 12px);margin:0!important;z-index:2}
+#kt_content:has(.card.card-custom > .card-body > .mb-2:first-child > .d-flex:first-child > .btn-primary.mr-3:only-child) > #nd-back.nd-inline{transform:translateX(-180px)}
