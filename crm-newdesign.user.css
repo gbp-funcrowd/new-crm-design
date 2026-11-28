@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.10.4
+@version        1.10.5
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
@@ -1660,5 +1660,11 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 @media (min-width:712px){#kt_content div[style*="z-index: 2"] > div[class*="sc-"].container:empty{margin:16px auto!important}}
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"].container:empty::before{content:"";width:96px;height:96px;margin-bottom:14px;background:var(--nd-primary)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z'/%3E%3Cpath d='M10 6v12' stroke-dasharray='2 2'/%3E%3C/svg%3E") center/44px no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z'/%3E%3Cpath d='M10 6v12' stroke-dasharray='2 2'/%3E%3C/svg%3E") center/44px no-repeat!important}
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"].container:empty::after{content:"ยังไม่มีคูปองในตอนนี้\Aเมื่อได้รับหรือแลกคูปอง จะแสดงที่หน้านี้";white-space:pre-line;font-size:14px;font-weight:500;line-height:1.8;color:var(--nd-muted)}
+
+/* ===== แถบเมนูลัดสถิติ: บังคับให้เมนูย่อยแสดง (iPhone เปิดหน้าใหม่ เมนูกลุ่มยังหุบ → ไอคอนหาย) ===== */
+@media (max-width:991.98px){
+body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"])):not(:has(#kt_aside.aside-on)) #kt_aside [class*="menu-sub"]:has(li > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"])){display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;transform:none!important}
+body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"])):not(:has(#kt_aside.aside-on)) #kt_aside li:has(> :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"])){display:block!important;visibility:visible!important;opacity:1!important}
+}
 
 }
