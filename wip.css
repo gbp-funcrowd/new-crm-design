@@ -1,20 +1,14 @@
 
-/* ===== MUI dialogs with title (AI history etc) ===== */
-body .MuiDialog-paper:has(> .MuiDialogTitle-root){border-radius:var(--nd-radius)!important;box-shadow:0 24px 60px -20px rgba(20,20,60,.35)!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) > .MuiDialogTitle-root{padding:18px 24px!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) > .MuiDialogTitle-root h6, body .MuiDialog-paper:has(> .MuiDialogTitle-root) > .MuiDialogTitle-root.MuiTypography-h6{font-size:18px!important;font-weight:700!important;color:var(--nd-text)}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) > hr.MuiDivider-root{border-color:var(--nd-line)!important;opacity:1}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) > .MuiDialogContent-root{padding:16px 24px!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiButton-root{height:40px!important;padding:0 16px!important;border-radius:12px!important;font-size:14px!important;font-weight:600!important;text-transform:none!important;box-shadow:none!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiButton-contained{background:var(--nd-primary)!important;color:#fff!important;min-width:96px}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiButton-outlined{border:1.5px solid var(--nd-primary)!important;color:var(--nd-primary)!important;background:var(--nd-card)!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiButton-outlined svg{color:var(--nd-primary)!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) > div:last-child:has(> .MuiButton-root){padding:14px 24px!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiDialogContent-root > .MuiPaper-root{box-shadow:none!important;border:1px solid var(--nd-line)!important;border-radius:14px!important;overflow:hidden!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTableContainer-root{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.2) transparent}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTableContainer-root::-webkit-scrollbar{height:6px;width:6px}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTableContainer-root::-webkit-scrollbar-thumb{background:rgba(0,0,0,.2);border-radius:99px}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTableContainer-root::-webkit-scrollbar-track{background:transparent}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) th.MuiTableCell-root{background:var(--nd-tint)!important;font-size:13px!important;font-weight:700!important;color:var(--nd-text)!important;padding:12px 16px!important;border-bottom:1px solid var(--nd-line)!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) td.MuiTableCell-root{font-size:14px!important;padding:12px 16px!important;border-bottom:1px solid var(--nd-line)!important}
-body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root p{font-size:13px!important}
+/* ===== primary buttons: icon + text centered, consistent size ===== */
+#kt_content .btn.btn-primary{min-height:44px;padding:10px 22px!important;min-width:120px;border-radius:12px!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
+#kt_content .btn.btn-primary:has(> svg, > i, > .svg-icon, > p > svg){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+#kt_content .btn.btn-primary > svg, #kt_content .btn.btn-primary > p > svg{width:20px!important;height:20px!important;margin:0!important;flex:none}
+#kt_content .btn.btn-primary > p{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;font-size:inherit!important;font-weight:inherit!important}
+#kt_content .btn.btn-primary.btn-sm, #kt_content .btn.btn-primary.btn-icon{min-width:0;min-height:0;padding:6px 12px!important}
+#kt_content .btn.btn-primary.btn-icon{padding:0!important}
+
+/* ===== thin scrollbars for tables / scroll areas ===== */
+#kt_content :is(.MuiTableContainer-root, .table-responsive, [style*="overflow: auto"], [style*="overflow-x: auto"]){scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent}
+#kt_content :is(.MuiTableContainer-root, .table-responsive, [style*="overflow: auto"], [style*="overflow-x: auto"])::-webkit-scrollbar{height:6px;width:6px}
+#kt_content :is(.MuiTableContainer-root, .table-responsive, [style*="overflow: auto"], [style*="overflow-x: auto"])::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:99px}
+#kt_content :is(.MuiTableContainer-root, .table-responsive, [style*="overflow: auto"], [style*="overflow-x: auto"])::-webkit-scrollbar-track{background:transparent}
