@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.14.10
+@version        1.14.11
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2793,5 +2793,10 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 }
 #kt_content .card-body > div:has(> div[style*="padding: 4px 8px"] .apexcharts-canvas){column-gap:16px!important}
 #kt_content .card-body > div:has(> div[style*="padding: 4px 8px"] .apexcharts-canvas) > div[style*="padding: 4px 8px"]{padding:8px 0!important}
+
+/* ===== ปุ่มรีเซ็ตข้างช่องวันที่: สูงเท่าช่องกรอก ===== */
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined{height:44px!important;min-height:44px!important;padding:0 22px!important;border-radius:12px!important;border:1px solid color-mix(in srgb,var(--nd-primary) 35%,transparent)!important;background:#fff!important;color:var(--nd-primary)!important;font-size:14px!important;font-weight:600!important;line-height:1!important;box-shadow:none!important;opacity:1!important;text-transform:none!important}
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined:hover{background:var(--nd-tint)!important}
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined.Mui-disabled{border-color:var(--nd-line)!important;color:var(--nd-muted)!important;background:#fff!important}
 
 }
