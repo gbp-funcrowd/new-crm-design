@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.3
+@version        1.16.4
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2902,5 +2902,13 @@ body #nd-back.nd-inline{margin:0!important}
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) :is(.MuiPaper-root,form > div){box-shadow:none!important}
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) .MuiPaper-outlined{border:1px solid var(--nd-line)!important;border-radius:16px!important}
 #kt_content div[style*="z-index: 2"] > div[class*="sc-"]:has(> form.MuiBox-root > .MuiPaper-root) form > div:first-child:not(.MuiPaper-root){border:1px solid var(--nd-line)!important;border-radius:16px!important;background:var(--nd-tint)!important}
+
+/* ===== sidebar: sub-items sit on a darker inset panel ===== */
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child){background:rgba(0,0,0,.16)!important}
+#kt_aside .menu-nav > li:not(:has(> a.menu-link > .menu-text:first-child)) + li.menu-item:has(> a.menu-link > .menu-text:first-child){border-top-left-radius:14px;border-top-right-radius:14px;padding-top:6px!important;margin-top:4px!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child):not(:has(+ li.menu-item > a.menu-link > .menu-text:first-child)){border-bottom-left-radius:14px;border-bottom-right-radius:14px;padding-bottom:6px!important;margin-bottom:6px!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::after{background:color-mix(in srgb, var(--nd-primary), #000 16%)!important}
+#kt_aside .menu-nav > li:not(:has(> a.menu-link > .menu-text:first-child)) + li.menu-item:has(> a.menu-link > .menu-text:first-child) > a.menu-link::before{top:50%!important}
+#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child):not(:has(+ li.menu-item > a.menu-link > .menu-text:first-child)) > a.menu-link::before{bottom:50%!important}
 
 }
