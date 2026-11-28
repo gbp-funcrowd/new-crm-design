@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.4.0
+// @version      1.5.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -200,6 +200,15 @@
   };
   const startBack = () => { syncBack(); setInterval(syncBack, 500); };
   if (document.body) startBack(); else document.addEventListener('DOMContentLoaded', startBack, { once: true });
+
+
+  // ตัวเลขแกน Y ของกราฟ: 2828586 -> 2.8M, 63238000 -> 63M, 8000 -> 8,000
+  const ndFmt = (n) => { const v = Math.abs(n); if (v >= 1e6) return +(n / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M'; if (v >= 1e4) return +(n / 1e3).toFixed(0) + 'K'; return n.toLocaleString('en-US'); };
+  const fmtAxis = () => document.querySelectorAll('#kt_content .apexcharts-yaxis-label tspan').forEach((t) => {
+    const s = t.textContent.trim(); if (/^-?\d{4,}(\.\d+)?$/.test(s)) t.textContent = ndFmt(+s);
+  });
+  const startFmt = () => setInterval(fmtAxis, 700);
+  if (document.body) startFmt(); else document.addEventListener('DOMContentLoaded', startFmt, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
