@@ -5,7 +5,7 @@
 #kt_content table[data-nd-a1] > :is(thead,tbody,tfoot), #kt_content table[data-nd-a1] > :is(thead,tbody,tfoot) > tr{display:contents!important}
 #kt_content table[data-nd-a1] > * > tr > :is(th,td){position:static!important;left:auto!important;right:auto!important;width:auto!important;min-width:0!important;max-width:none!important;display:flex!important;align-items:center;box-sizing:border-box}
 #kt_content table[data-nd-a1] > thead > tr > th{align-items:flex-end}
-#kt_content table[data-nd-a1] > * > tr > td[colspan]{grid-column:1 / -1!important}
+#kt_content table[data-nd-a1] > * > tr > td[colspan]:not([colspan="1"]){grid-column:1 / -1!important}
 #kt_content table[data-nd-a1][data-nd-n="3"]{grid-template-columns:repeat(3,minmax(min-content,auto))!important}
 #kt_content table[data-nd-a1][data-nd-n="4"]{grid-template-columns:repeat(4,minmax(min-content,auto))!important}
 #kt_content table[data-nd-a1][data-nd-n="5"]{grid-template-columns:repeat(5,minmax(min-content,auto))!important}
@@ -24,29 +24,29 @@
 #kt_content table[data-nd-a1][data-nd-n="18"]{grid-template-columns:repeat(18,minmax(min-content,auto))!important}
 #kt_content table[data-nd-a1][data-nd-n="19"]{grid-template-columns:repeat(19,minmax(min-content,auto))!important}
 #kt_content table[data-nd-a1][data-nd-n="20"]{grid-template-columns:repeat(20,minmax(min-content,auto))!important}
-#kt_content table[data-nd-a1][data-nd-a1="0"]:not([data-nd-a2]) > * > tr > :nth-child(1):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="0"][data-nd-a2] > * > tr > :nth-child(1):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="0"] > * > tr > :nth-child(1):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="1"]:not([data-nd-a2]) > * > tr > :nth-child(2):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="1"][data-nd-a2] > * > tr > :nth-child(2):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="1"] > * > tr > :nth-child(2):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="2"]:not([data-nd-a2]) > * > tr > :nth-child(3):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="2"][data-nd-a2] > * > tr > :nth-child(3):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="2"] > * > tr > :nth-child(3):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="3"]:not([data-nd-a2]) > * > tr > :nth-child(4):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="3"][data-nd-a2] > * > tr > :nth-child(4):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="3"] > * > tr > :nth-child(4):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="4"]:not([data-nd-a2]) > * > tr > :nth-child(5):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="4"][data-nd-a2] > * > tr > :nth-child(5):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="4"] > * > tr > :nth-child(5):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="5"]:not([data-nd-a2]) > * > tr > :nth-child(6):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="5"][data-nd-a2] > * > tr > :nth-child(6):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="5"] > * > tr > :nth-child(6):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="6"]:not([data-nd-a2]) > * > tr > :nth-child(7):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="6"][data-nd-a2] > * > tr > :nth-child(7):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="6"] > * > tr > :nth-child(7):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="7"]:not([data-nd-a2]) > * > tr > :nth-child(8):not([colspan]){grid-column:-2 / -1!important}
-#kt_content table[data-nd-a1][data-nd-a1="7"][data-nd-a2] > * > tr > :nth-child(8):not([colspan]){grid-column:-3 / -2!important}
-#kt_content table[data-nd-a1][data-nd-a2="7"] > * > tr > :nth-child(8):not([colspan]){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="0"]:not([data-nd-a2]) > * > tr > :nth-child(1):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="0"][data-nd-a2] > * > tr > :nth-child(1):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="0"] > * > tr > :nth-child(1):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="1"]:not([data-nd-a2]) > * > tr > :nth-child(2):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="1"][data-nd-a2] > * > tr > :nth-child(2):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="1"] > * > tr > :nth-child(2):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="2"]:not([data-nd-a2]) > * > tr > :nth-child(3):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="2"][data-nd-a2] > * > tr > :nth-child(3):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="2"] > * > tr > :nth-child(3):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="3"]:not([data-nd-a2]) > * > tr > :nth-child(4):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="3"][data-nd-a2] > * > tr > :nth-child(4):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="3"] > * > tr > :nth-child(4):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="4"]:not([data-nd-a2]) > * > tr > :nth-child(5):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="4"][data-nd-a2] > * > tr > :nth-child(5):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="4"] > * > tr > :nth-child(5):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="5"]:not([data-nd-a2]) > * > tr > :nth-child(6):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="5"][data-nd-a2] > * > tr > :nth-child(6):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="5"] > * > tr > :nth-child(6):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="6"]:not([data-nd-a2]) > * > tr > :nth-child(7):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="6"][data-nd-a2] > * > tr > :nth-child(7):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="6"] > * > tr > :nth-child(7):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="7"]:not([data-nd-a2]) > * > tr > :nth-child(8):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
+#kt_content table[data-nd-a1][data-nd-a1="7"][data-nd-a2] > * > tr > :nth-child(8):not([colspan]:not([colspan="1"])){grid-column:-3 / -2!important}
+#kt_content table[data-nd-a1][data-nd-a2="7"] > * > tr > :nth-child(8):not([colspan]:not([colspan="1"])){grid-column:-2 / -1!important}
 #kt_content table[data-nd-a1] > * > tr > :is(th,td):last-child{}
 }
