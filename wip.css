@@ -136,8 +136,9 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div[mode="default"].sc-dCFHLb:empty::after{content:"ยังไม่มีรายการในหมวดนี้";font-size:14px;color:var(--nd-muted);font-weight:500}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{width:100%!important;max-width:520px;justify-self:stretch}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{max-width:none;display:grid!important;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:0;text-align:left!important}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative{width:132px!important;height:132px;overflow:hidden}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > *{height:100%!important;aspect-ratio:auto!important}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative img{width:100%!important;height:100%!important;object-fit:cover}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .text-left{margin:0!important;padding:12px 14px!important}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{max-width:none}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative{display:grid!important;grid-template-columns:128px minmax(0,1fr);align-items:center;text-align:left}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"]{width:128px!important;height:128px!important;aspect-ratio:auto!important;overflow:hidden}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] *{height:100%!important}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] img{width:100%!important;object-fit:cover!important}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > .text-left{margin:0!important;padding:12px 14px!important}
