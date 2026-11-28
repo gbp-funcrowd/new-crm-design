@@ -78,7 +78,7 @@
 #kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .p2.fw-500.mb-2{color:var(--nd-muted)!important;font-size:12.5px!important;font-weight:500!important;margin-bottom:8px!important}
 /* การ์ดคำสั่งซื้อ */
 #kt_content div:has(> .order-line + .my-5) > .mb-3:first-child{margin-bottom:6px!important}
-#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .MuiBox-root{display:flex;flex-direction:column}
+#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .MuiBox-root{display:flex;flex-direction:column;align-items:flex-start!important;text-align:left}
 #kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .MuiBox-root::before{content:"เลขที่คำสั่งซื้อ";font-size:12px;color:var(--nd-muted);font-weight:500}
 #kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .h6{font-size:18px!important;font-weight:700!important;color:var(--nd-text)!important;letter-spacing:.2px}
 #kt_content div:has(> .order-line + .my-5) > .order-line{height:1px!important;background:var(--nd-line)!important;border:0!important;margin:0!important}
@@ -106,11 +106,11 @@
 #kt_content table[style*="--col-unitPrice-size"] > thead{display:none!important}
 #kt_content table[style*="--col-unitPrice-size"] > tbody{display:grid!important;gap:8px}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr, #kt_content table[style*="--col-unitPrice-size"] > tbody > tr:hover{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"p price" "p qty";align-items:center;gap:2px 12px;padding:10px!important;background:var(--nd-tint)!important;border-radius:14px!important;border:0!important;height:auto!important}
-#kt_content#kt_content #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td.MuiTableCell-root{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;height:auto!important;background:transparent!important;text-align:left!important;font-size:13.5px!important;position:static!important}
+#kt_content#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td.MuiTableCell-root{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;height:auto!important;background:transparent!important;text-align:left!important;font-size:13.5px!important;position:static!important}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td::after{content:none!important}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="0"]{display:none!important}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"]{grid-area:p}
-#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div{display:flex!important;align-items:center;gap:12px;justify-content:flex-start!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div{width:100%!important;max-width:none!important;display:flex!important;align-items:center;gap:12px;justify-content:flex-start!important}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] img{width:52px!important;height:52px!important;border-radius:12px!important;object-fit:cover;background:#fff;margin:0!important;flex:none}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div > div:first-child{font-weight:700;color:var(--nd-text);font-size:14.5px;line-height:1.35}
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div > div + div{font-size:12px;color:var(--nd-muted)!important}
@@ -134,3 +134,4 @@
 #kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button:first-child{border-color:color-mix(in oklab,#e5484d 40%,#fff)!important}
 #kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button:first-child > div{color:#d93036!important}
 @media (max-width:767.98px){ #kt_content div:has(> div > .order-line + .my-5){padding:0 var(--nd-gutter)!important} }
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div{flex:1 1 auto;min-width:0;width:auto!important;max-width:none!important;white-space:normal!important}
