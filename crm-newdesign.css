@@ -3428,7 +3428,28 @@ body#kt_body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
 #kt_content :is(.pt-5,.py-5){padding-top:40px!important} #kt_content :is(.pb-5,.py-5){padding-bottom:40px!important}
 #kt_content .row:not(.no-gutters) { --bs-gutter-x: 16px; }
 
-/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.1): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
+/* ===== mobile header: shop name always white on the brand bar (site sets a grey inline color) ===== */
+#kt_header_mobile > a span{color:#fff!important}
+
+/* ===== the site's fixed wave images peek out beside the cards: hide them ===== */
+#kt_content > .d-flex > img[style*="position: fixed"]{display:none!important}
+
+/* ===== admin/ai on mobile: stack the header (back above the card, title full width, settings button below) ===== */
+@media (max-width:767.98px){
+  #kt_content:has(.MuiPaper-root > .MuiCardContent-root > div > div > h4.MuiTypography-h4) > #nd-back.nd-inline{position:relative!important;top:auto!important;left:auto!important;margin:12px 0 0 var(--nd-gutter,16px)!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div{width:100%!important;max-width:none!important;flex:none!important;margin:0!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child{display:flex!important;flex-direction:column!important;gap:4px}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child > div:has(> button){order:3;margin:0!important;justify-content:stretch!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4{padding-right:0!important;font-size:var(--nd-fs-xl)!important;line-height:28px!important;min-height:40px;align-items:center!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4 + p{margin:0!important;line-height:20px!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button:not([style*="display: none"]){width:100%!important;margin:12px 0 0!important;justify-content:center!important;gap:8px;height:44px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;border:1px solid var(--nd-line)!important;box-shadow:none!important;white-space:nowrap!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button :is(svg,span){color:inherit!important;fill:currentColor}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button span.MuiTypography-root{font-size:var(--nd-fs-base)!important;font-weight:600!important;line-height:20px!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button .MuiButton-startIcon{margin:0!important}
+}
+
+/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.2): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
 #kt_content#kt_content .card-body > form [class*="col-"] > div:has(> .d-flex > input){overflow:hidden;box-sizing:border-box}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex:has(> input){height:100%!important;min-height:0!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex > input{flex:1;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
