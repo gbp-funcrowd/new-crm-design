@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.13.0
+// @version      1.14.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -480,6 +480,28 @@
   });
   const startCards = () => { tagCards(); setInterval(tagCards, 400); };
   if (document.body) startCards(); else document.addEventListener('DOMContentLoaded', startCards, { once: true });
+
+  // แถบโหลดด้านบน: นับคำขอ fetch / XHR ที่ค้างอยู่ แล้วติด html.nd-busy ให้ CSS แสดงแถบ
+  let ndPending = 0, ndBusyT = 0;
+  const ndBusy = (d) => {
+    ndPending = Math.max(0, ndPending + d);
+    clearTimeout(ndBusyT);
+    if (ndPending > 0) document.documentElement.classList.add('nd-busy');
+    else ndBusyT = setTimeout(() => { if (!ndPending) document.documentElement.classList.remove('nd-busy'); }, 120);
+  };
+  if (window.fetch && !window.fetch.__nd) {
+    const of = window.fetch;
+    const nf = function () { ndBusy(1); let p; try { p = of.apply(this, arguments); } catch (e) { ndBusy(-1); throw e; } p.then(() => ndBusy(-1), () => ndBusy(-1)); return p; };
+    nf.__nd = 1; window.fetch = nf;
+  }
+  if (window.XMLHttpRequest && !XMLHttpRequest.prototype.send.__nd) {
+    const os = XMLHttpRequest.prototype.send;
+    const ns = function () { ndBusy(1); let done = false; this.addEventListener('loadend', () => { if (!done) { done = true; ndBusy(-1); } }); try { return os.apply(this, arguments); } catch (e) { if (!done) { done = true; ndBusy(-1); } throw e; } };
+    ns.__nd = 1; XMLHttpRequest.prototype.send = ns;
+  }
+  const addBar = () => { if (!document.getElementById('nd-bar')) { const b = document.createElement('div'); b.id = 'nd-bar'; document.body.appendChild(b); } };
+  if (document.body) addBar(); else document.addEventListener('DOMContentLoaded', addBar, { once: true });
+  setInterval(() => { if (document.body && !document.getElementById('nd-bar')) addBar(); }, 2000);
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
