@@ -125,3 +125,14 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > .MuiSwitch-root{flex:none!important;width:58px!important;max-width:58px!important;margin:0!important}
 #kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > span:not(.MuiSwitch-root){flex:1 1 calc(100% - 70px);display:block!important;width:auto!important}
 #kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[id="expire-none"]) > label.font-weight-bold{font-weight:700!important}
+
+/* ===== shop-reward: แถบแบ่งหน้า + กริดว่าง + การ์ดใบเดียว ===== */
+#kt_content div[mode="default"]:has(> .text-center) + .d-flex.py-3:has(> select),#kt_content div[mode="default"]:empty + .d-flex.py-3:has(> select){display:flex!important;justify-content:space-between!important;align-items:center;gap:10px;width:auto;max-width:1100px;margin:6px var(--nd-gutter,16px) 0!important;padding:10px 12px 10px 14px!important;background:#fff;border:1px solid var(--nd-line);border-radius:14px;flex-direction:row-reverse}
+#kt_content div[mode="default"] + .d-flex.py-3:has(> select) > select{width:auto!important;min-width:70px;height:36px!important;margin:0!important;border-radius:10px!important;background:var(--nd-tint-2)!important;color:var(--nd-primary)!important;font-weight:600!important;padding:0 26px 0 12px!important}
+#kt_content div[mode="default"] + .d-flex.py-3:has(> select) > span{font-size:12.5px;color:var(--nd-muted);white-space:normal}
+#kt_content div[mode="default"]:empty + .d-flex.py-3:has(> select),#kt_content div[mode="default"] + .d-flex.py-3:has(> select[disabled]){display:none!important}
+#kt_content div[mode="default"].sc-dCFHLb:empty{display:block!important;min-height:0;margin:0 var(--nd-gutter,16px)!important;padding:22px 16px 22px 64px!important;border:1.5px dashed var(--nd-line-2);border-radius:var(--nd-radius);background:#fff;position:relative;max-width:1100px}
+#kt_content div[mode="default"].sc-dCFHLb:empty::before{content:"";position:absolute;left:16px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:12px;background:var(--nd-tint)}
+#kt_content div[mode="default"].sc-dCFHLb:empty::after{content:"ยังไม่มีรายการในหมวดนี้";font-size:14px;color:var(--nd-muted);font-weight:500}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
+#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{width:100%!important;max-width:520px;justify-self:stretch}
