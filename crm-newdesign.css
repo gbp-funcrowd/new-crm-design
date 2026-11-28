@@ -2993,3 +2993,28 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .
 
 /* ===== minimized sidebar: hide sub-items (old rule used nested :has and never matched) ===== */
 body.aside-minimize:not(.aside-minimize-hover) #kt_aside .menu-nav > li.menu-item:has(> a.menu-link > .menu-text:first-child), body.aside-minimize:not(.aside-minimize-hover) #kt_aside .menu-nav > :is(#nd-pins-head, li.nd-pin-item, #nd-pins-sep){display:none!important}
+
+/* ===== admin/ai ===== */
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4){border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:visible!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root{padding:var(--nd-pad)!important;display:flex;flex-direction:column;gap:16px}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > *{margin:0!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child{align-items:flex-start!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4{font-size:22px!important;font-weight:700!important;line-height:40px!important;margin:0!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4 + p{padding-left:52px;margin:0!important;font-size:14px!important;color:var(--nd-muted)!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button{height:40px!important;border-radius:12px!important}
+/* plan box */
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:nth-child(2){border:1px solid var(--nd-line)!important;border-radius:16px!important;background:var(--nd-tint)!important;padding:18px 20px!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:nth-child(2) button{height:36px!important;padding:0 14px!important;font-size:13.5px!important;border-radius:10px!important;box-shadow:none!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiLinearProgress-root{height:8px!important;border-radius:999px!important;background:rgba(0,0,0,.08)!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiLinearProgress-bar{border-radius:999px!important;background:var(--nd-primary)!important}
+/* two action cards: equal height, same buttons */
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiGrid2-container:has(> div > .MuiStack-root button){align-items:stretch!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiGrid2-container > div:has(> .MuiStack-root button){display:flex!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiStack-root:has(> div + button){flex:1;height:auto!important;border:1px solid var(--nd-line)!important;border-radius:16px!important;box-shadow:none!important;padding:20px!important;justify-content:space-between!important;gap:16px!important;background:var(--nd-card)!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiStack-root:has(> div + button) > button{height:44px!important;min-height:44px!important;font-size:14px!important;font-weight:600!important;border-radius:12px!important;margin:0!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiStack-root:has(> div + button) > button.MuiButton-outlined{border:1.5px solid var(--nd-primary)!important;color:var(--nd-primary)!important;background:var(--nd-card)!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) .MuiStack-root:has(> div + button) .MuiTypography-root:first-of-type{font-weight:700}
+/* tips box */
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:last-child{border-radius:16px!important;border:1px solid var(--nd-line)!important;background:var(--nd-tint)!important;padding:18px 20px!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:last-child .MuiListItem-root{padding:4px 0 4px 16px!important}
+#kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:last-child .MuiListItemText-root .MuiTypography-root{font-size:13.5px!important;color:var(--nd-text)}
