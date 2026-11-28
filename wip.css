@@ -1,27 +1,7 @@
-/* ===== Sidebar ย่อ (desktop): เหลือเฉพาะไอคอน ===== */
+/* ===== หน้าแรก (desktop): ขยายเต็มความกว้าง ===== */
 @media (min-width:992px){
-body.aside-minimize #kt_aside, body.aside-minimize.aside-minimize-hover #kt_aside{width:76px!important;min-width:76px!important;overflow:hidden}
-body.aside-minimize #kt_wrapper{padding-left:76px!important}
-body.aside-minimize #kt_header{left:76px!important}
-body.aside-minimize #kt_aside > .d-flex.flex-wrap{display:none!important}
-body.aside-minimize #kt_aside > #kt_brand{grid-column:1 / -1!important;justify-content:center!important;padding:14px 0!important}
-body.aside-minimize #kt_aside > #kt_brand > div:not(:has(#kt_aside_toggle)), body.aside-minimize #kt_aside > #kt_brand .brand-logo{display:none!important}
-body.aside-minimize #kt_aside #kt_brand > #kt_aside_toggle{margin:0 auto!important}
-body.aside-minimize #kt_aside #kt_brand > #kt_aside_toggle svg{transform:rotate(180deg)}
-body.aside-minimize #kt_aside .aside-menu-wrapper{grid-column:1 / -1!important;width:100%!important}
-body.aside-minimize #kt_aside .menu-nav{padding:4px 0!important}
-body.aside-minimize #kt_aside .menu-nav > li.menu-item:has(> a.menu-link:not(:has(svg, img, .menu-icon, i))){display:none!important}
-body.aside-minimize #kt_aside .menu-nav li li, body.aside-minimize #kt_aside .menu-submenu{display:none!important}
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link{padding:0!important;margin:2px 10px!important;height:44px;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:12px!important}
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link > .menu-text{font-size:0!important;line-height:0!important;gap:0!important;justify-content:center!important;width:auto!important;flex:none!important}
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link > .menu-text > :is(svg,img,i){width:20px!important;height:20px!important;flex:none;margin:0!important;font-size:18px}
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link > :not(.menu-text), body.aside-minimize #kt_aside .menu-nav > li > .menu-link::after{display:none!important}
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link:hover{background:rgba(255,255,255,.12)!important}
+body:has(#kt_content img.main-page-icon){--nd-col:1600px}
+body:has(#kt_content img.main-page-icon) #kt_content > .d-flex > div[style*="z-index: 2"]{padding:0 28px!important}
+body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size: 100% auto"]{aspect-ratio:auto!important;height:clamp(260px, 26vw, 420px)!important;background-position:center!important}
+#kt_content ul:has(> li img.main-page-icon){grid-template-columns:repeat(auto-fill, minmax(170px, 1fr))!important}
 }
-@media (min-width:992px){
-body.aside-minimize #kt_aside .menu-nav > li > .menu-link > .menu-text > :is(svg,img,i) ~ :is(svg,img,i){display:none!important}
-}
-/* ===== ปุ่มผู้ใช้บนแถบบน: ตอนชี้ไม่ให้พื้นขาวกลืนตัวอักษร ===== */
-#kt_header #kt_quick_user_toggle, #kt_header #kt_quick_user_toggle:hover, #kt_header #kt_quick_user_toggle:focus, #kt_header #kt_quick_user_toggle:active{background:rgba(255,255,255,.14)!important;border-radius:999px!important}
-#kt_header #kt_quick_user_toggle:hover{background:rgba(255,255,255,.24)!important}
-#kt_header #kt_quick_user_toggle > span:not(.symbol){color:#fff!important}
