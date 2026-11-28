@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.7.0
+// @version      1.7.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -222,8 +222,9 @@
 
   // แท็บแบบปุ่ม MUI (เช่น upload-file): ติด data-nd-active ให้ปุ่มที่เลือกอยู่ (เว็บบอกด้วยเส้นใต้ 2px)
   const tagTabs = () => document.querySelectorAll('#kt_content .MuiBox-root > button.MuiButton-textPrimary').forEach((b) => {
-    if (!b.querySelector(':scope > p')) return;
-    const on = parseFloat(getComputedStyle(b).borderBottomWidth) > 0;
+    const cs = getComputedStyle(b);
+    // แท็บมี <p>: เว็บบอกด้วยเส้นใต้ 2px / แท็บย่อยไม่มี <p>: เว็บบอกด้วยสีพื้นปุ่ม
+    const on = b.querySelector(':scope > p') ? parseFloat(cs.borderBottomWidth) > 0 : !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
     if (on && !b.hasAttribute('data-nd-active')) b.setAttribute('data-nd-active', '');
     else if (!on && b.hasAttribute('data-nd-active')) b.removeAttribute('data-nd-active');
   });
