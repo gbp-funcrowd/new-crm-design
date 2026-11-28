@@ -28,4 +28,11 @@
 #kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="12"]::before{content:"สิ้นสุด"}
 #kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="13"]::before{content:"รูปภาพ"}
 #kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="15"]::before{content:"ลูกค้า"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="2"],[data-index="3"],[data-index="5"],[data-index="6"],[data-index="7"],[data-index="8"],[data-index="9"],[data-index="10"],[data-index="11"],[data-index="12"]){flex:0 0 calc(50% - 5px)!important;width:calc(50% - 5px)!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;text-align:left!important;font-weight:600;color:var(--nd-text)}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="10"]{color:var(--nd-primary)!important;font-size:15px!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="9"]{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--nd-muted) 60%,transparent);color:var(--nd-muted)!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="9"]::before{display:inline-block;text-decoration:none}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="2"]{display:none!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-packLimit-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-packLimit-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
