@@ -1,12 +1,15 @@
-(()=>{
+(()=>{clearInterval(window.__pinI);document.getElementById('nd-pin-css')?.remove();document.querySelectorAll('.nd-pin').forEach(x=>x.remove());
   // ปักหมุดเมนูในแถบข้าง (จำไว้ในเครื่อง)
   const PIN_KEY = 'nd_pins';
-  const PIN_SVG = '<svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z"/></svg>';
+  const PIN_SVG = '';
+  const PIN_MASK = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z%27/%3E%3C/svg%3E")';
+  const PIN_MASK_ON = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z%27/%3E%3C/svg%3E")';
   const PIN_CSS = '#kt_aside a.menu-link{position:relative}' +
     '.nd-pin{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#fff;opacity:0;cursor:pointer;transition:opacity .15s,background .15s;padding:0}' +
-    '.nd-pin svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}' +
+    '.nd-pin::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:' + PIN_MASK + ' center/contain no-repeat;mask:' + PIN_MASK + ' center/contain no-repeat}' +
+    '.nd-pin.on::before{-webkit-mask-image:' + PIN_MASK_ON + ';mask-image:' + PIN_MASK_ON + '}' +
     '.nd-pin:hover{background:rgba(255,255,255,.16)}' +
-    '#kt_aside a.menu-link:hover .nd-pin,.nd-pin.on{opacity:.9}.nd-pin.on svg{fill:currentColor}' +
+    '#kt_aside a.menu-link:hover .nd-pin,.nd-pin.on{opacity:.9}' +
     '@media (hover:none){.nd-pin{opacity:.45}}' +
     '#nd-pins-head .menu-section-text,#nd-pins-head{color:rgba(255,255,255,.6);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px 4px;list-style:none}' +
     'li.nd-pin-item > a.menu-link{display:flex!important;align-items:center;gap:10px;padding:8px 40px 8px 16px!important;border-radius:12px;color:#fff;text-decoration:none}' +
