@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.14.1
+// @version      1.15.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -425,6 +425,40 @@
   });
   const startFmt = () => setInterval(fmtAxis, 700);
   if (document.body) startFmt(); else document.addEventListener('DOMContentLoaded', startFmt, { once: true });
+
+
+  // กราฟ ApexCharts ที่เว็บกำหนดความกว้างตายตัว (เช่น 300px บนมือถือ) → ให้ขยายเต็มกล่อง
+  const apexOf = (el) => {
+    const k = Object.keys(el).find((x) => x.startsWith('__reactFiber'));
+    let f = k && el[k] ? el[k].return : null;
+    for (let i = 0; i < 3 && f; i++, f = f.return) {
+      for (let s = f.memoizedState; s; s = s.next) {
+        const v = s.memoizedState;
+        if (v && v.current && typeof v.current.updateOptions === 'function' && v.current.el === el) return v.current;
+      }
+    }
+    return null;
+  };
+  const fixApexWidth = () => {
+    let changed = false;
+    document.querySelectorAll('#kt_content .apexcharts-canvas').forEach((c) => {
+      const ch = c.parentElement && apexOf(c.parentElement);
+      if (!ch || !ch.w || !ch.w.config) return;
+      const cfg = ch.w.config;
+      const resp = Array.isArray(cfg.responsive) ? cfg.responsive : [];
+      const respW = resp.some((r) => r && r.options && r.options.chart && r.options.chart.width != null);
+      if (typeof cfg.chart.width !== 'number' && !respW) return;
+      const clean = resp.map((r) => {
+        if (!r || !r.options || !r.options.chart || r.options.chart.width == null) return r;
+        const chart = Object.assign({}, r.options.chart); delete chart.width;
+        return Object.assign({}, r, { options: Object.assign({}, r.options, { chart }) });
+      });
+      try { ch.updateOptions({ chart: { width: '100%' }, responsive: clean }, false, false); changed = true; } catch (e) {}
+    });
+    if (changed) setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+  };
+  const startApexW = () => setInterval(fixApexWidth, 1000);
+  if (document.body) startApexW(); else document.addEventListener('DOMContentLoaded', startApexW, { once: true });
 
 
   // ป้ายช่องทางในหน้าแจ้งเตือน (Sent to): ติด data-nd-ch ให้ CSS ใส่ไอคอน LINE / Telegram

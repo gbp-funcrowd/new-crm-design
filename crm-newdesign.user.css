@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.20.2
+@version        1.20.3
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3459,4 +3459,8 @@ body#kt_body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button span.MuiTypography-root{font-size:var(--nd-fs-base)!important;font-weight:600!important;line-height:20px!important}
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button .MuiButton-startIcon{margin:0!important}
 }
+
+/* ===== charts: wrappers fill the card so ApexCharts can grow to full width (loader 1.15.0 sets width 100%) ===== */
+#kt_content .d-flex > div:has(> div > .apexcharts-canvas){flex:1 1 auto!important;min-width:0!important}
+#kt_content div:has(> .apexcharts-canvas){width:100%!important;max-width:100%}
 }
