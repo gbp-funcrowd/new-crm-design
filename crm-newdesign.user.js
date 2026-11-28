@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.7.3
+// @version      1.8.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -159,6 +159,55 @@
   };
   const startCover = () => { syncCover(); setInterval(syncCover, 500); };
   if (document.body) startCover(); else document.addEventListener('DOMContentLoaded', startCover, { once: true });
+
+  // ปุ่มซ่อน/แสดงการ์ดสมาชิกหน้าแรก (จำค่าไว้ในเครื่อง)
+  const CARD_SEL = '#kt_content .d-flex.flex-row.w-100.position-relative';
+  const CH = 'html.nd-card-collapsed:root body:has(#kt_content) ' + CARD_SEL;
+  const CARD_CSS = CARD_SEL + '{position:relative!important}' +
+    CARD_SEL + ' > div > div:last-child > div:nth-child(1){padding-right:112px!important}' +
+    '#nd-card-btn{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--nd-primary,#5254a3) 10%,#fff);color:var(--nd-primary,#5254a3);font:600 13px/1 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#nd-card-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}' +
+    'html.nd-card-collapsed #nd-card-btn svg{transform:rotate(180deg)}' +
+    CH + ' > div > div:first-child,' + CH + ' > div > div:last-child > div:is(:nth-child(2),:nth-child(5),:nth-child(6),:nth-child(7)){display:none!important}' +
+    CH + ' > div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;row-gap:10px!important}' +
+    CH + ' > div > div:last-child > div:nth-child(1){grid-column:1 / -1!important;grid-row:1!important;align-self:center!important;padding-right:110px}' +
+    CH + ' > div > div:last-child > div:nth-child(3){grid-column:1!important;grid-row:2!important}' +
+    CH + ' > div > div:last-child > div:nth-child(4){grid-column:2!important;grid-row:2!important}' +
+    '@media (min-width:600px){' +
+      CH + ' > div{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 112px!important}' +
+      CH + ' > div > div:last-child > div:nth-child(1){grid-column:1!important;padding-right:0}' +
+      CH + ' > div > div:last-child > div:nth-child(3){grid-column:2!important;grid-row:1!important}' +
+      CH + ' > div > div:last-child > div:nth-child(4){grid-column:3!important;grid-row:1!important}' +
+      'html.nd-card-collapsed #nd-card-btn{top:50%;transform:translateY(-50%)}' +
+    '}';
+  const CARD_KEY = 'nd_card_collapsed';
+  const readCard = () => { try { return localStorage.getItem(CARD_KEY) === '1'; } catch (e) { return false; } };
+  const syncCard = () => {
+    const card = document.querySelector(CARD_SEL);
+    document.documentElement.classList.toggle('nd-card-collapsed', !!card && readCard());
+    if (!card || card.querySelector('#nd-card-btn')) return;
+    if (!document.getElementById('nd-card-css')) {
+      const st = document.createElement('style'); st.id = 'nd-card-css'; st.textContent = CARD_CSS; document.head.appendChild(st);
+    }
+    const b = document.createElement('button');
+    b.id = 'nd-card-btn'; b.type = 'button';
+    const paint = () => {
+      const c = readCard();
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg><span>' + (c ? 'แสดงการ์ด' : 'ซ่อนการ์ด') + '</span>';
+      b.setAttribute('aria-expanded', String(!c));
+    };
+    paint();
+    b.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const next = !readCard();
+      try { localStorage.setItem(CARD_KEY, next ? '1' : '0'); } catch (err) {}
+      document.documentElement.classList.toggle('nd-card-collapsed', next);
+      paint();
+    });
+    card.appendChild(b);
+  };
+  const startCard = () => { syncCard(); setInterval(syncCard, 500); };
+  if (document.body) startCard(); else document.addEventListener('DOMContentLoaded', startCard, { once: true });
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';
