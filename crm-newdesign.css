@@ -3498,3 +3498,11 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px!important;text-align:left!important}
 #kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]::before{max-width:none!important}
 #kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"] *{text-align:left!important}
+
+/* ===== search row + download: download becomes an icon button at the end of the search row (saves a whole row) ===== */
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:start}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8{grid-column:1;grid-row:1;padding-bottom:0!important;min-width:0}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .justify-content-end{grid-column:2;grid-row:1}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > :not(.d-flex){grid-column:1 / -1;margin-top:16px!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control) > .justify-content-end > .btn-link:has(> .fa-download){width:44px!important;height:44px!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important;border:1px solid var(--nd-line)!important;border-radius:12px!important;background:var(--nd-card)!important;color:var(--nd-primary)!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control) > .justify-content-end > .btn-link > .fa-download{font-size:var(--nd-fs-md)!important;margin:0!important;color:var(--nd-primary)!important}
