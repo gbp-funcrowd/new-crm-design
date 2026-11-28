@@ -2768,3 +2768,7 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_content img.main-page-icon[src*="/ic_add_wallet."]{scale:0.72}
 #kt_content img.main-page-icon[src*="/ic_customer_addwallet."]{scale:0.71}
 #kt_content img.main-page-icon[src*="/ic_mini_pos."]{scale:0.76}
+
+/* ===== ไทล์เมนู: ป้ายตัวเลขแจ้งเตือนไว้มุมขวาบนของกล่อง ===== */
+#kt_content ul > li:has(img.main-page-icon){position:relative!important}
+#kt_content ul > li:has(img.main-page-icon) img.main-page-icon ~ div:not(.text-center){position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important;margin:0!important;min-width:22px!important;height:22px!important;padding:0 6px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700!important;line-height:1!important;box-shadow:0 0 0 2px #fff,0 3px 8px -2px rgba(0,0,0,.25)!important;z-index:2}
