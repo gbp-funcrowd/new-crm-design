@@ -3448,7 +3448,7 @@ body#kt_body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
   #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button .MuiButton-startIcon{margin:0!important}
 }
 
-/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.2): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
+/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.3): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
 #kt_content#kt_content .card-body > form [class*="col-"] > div:has(> .d-flex > input){overflow:hidden;box-sizing:border-box}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex:has(> input){height:100%!important;min-height:0!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
 #kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex > input{flex:1;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
