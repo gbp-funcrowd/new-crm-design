@@ -6,15 +6,16 @@
 |---|---|---|
 | `crm-newdesign.css` | ไฟล์หลัก (ให้ทีม dev ใส่ในระบบ หรือให้ตัวโหลดดึง) | https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.css |
 | `crm-newdesign.user.css` | Stylus บนคอม (Chrome/Edge/Firefox) และ Firefox Android | https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css |
-| `crm-newdesign.ios.user.css` | iPhone/iPad ผ่านแอป Userscripts (Safari) | https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.ios.user.css |
+| `crm-newdesign.user.js` | **iPhone/iPad (แอป Userscripts)** หรือ Tampermonkey — ตัวโหลด ได้ดีไซน์ล่าสุดเสมอ | https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.js |
+| `crm-newdesign.ios.user.css` | (สำรอง) ใส่ไฟล์ลงโฟลเดอร์ Userscripts เอง | https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.ios.user.css |
 
 ## การอัปเดต
-- **iPhone (Userscripts):** ไฟล์เป็นตัวโหลด ดึง `crm-newdesign.css` ล่าสุดทุกครั้งที่เปิดหน้า ไม่ต้องทำอะไรเพิ่ม
+- **iPhone (Userscripts, ไฟล์ .user.js):** ไฟล์เป็นตัวโหลด ดึง `crm-newdesign.css` ล่าสุดทุกครั้งที่เปิดหน้า ไม่ต้องทำอะไรเพิ่ม
 - **Stylus:** มี `@updateURL` อยู่แล้ว Stylus จะเช็กอัปเดตเอง (ค่าเริ่มต้นวันละครั้ง) หรือกด *Check for updates* ในหน้าจัดการ Stylus
 
 ## เปลี่ยนสีหลักของร้าน
 - Stylus: กดไอคอนเฟืองของสไตล์ → "สีหลักของร้าน"
-- Userscripts: เปิดคอมเมนต์บรรทัด `:root{--nd-brand:...}` ท้ายไฟล์
+- Userscripts/Tampermonkey: แก้ `const BRAND = ''` ในไฟล์ `crm-newdesign.user.js` เป็นรหัสสี
 - ทีม dev: พิมพ์ `:root{--nd-brand:<สีธีมร้าน>}` ต่อท้ายหลังไฟล์หลัก
 
 ## สำหรับทีม dev (ให้ลูกค้าทุกคนเห็น)
