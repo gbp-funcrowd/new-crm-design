@@ -64,3 +64,73 @@
 #kt_content#kt_content table[style*="--col-role_name-size"] > tbody > tr > td.MuiTableCell-root:not([data-index="6"]){border-bottom:0!important;border-top:0!important}
 #kt_content#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"].MuiTableCell-root{border-bottom:0!important}
 }
+
+/* ===== หน้ารายละเอียดคำสั่งซื้อ (/order/<id>/fetch) ===== */
+#kt_content div:has(> div > .order-line + .my-5){gap:12px!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child){background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;padding:16px!important;margin:0!important;font-size:14px}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > div:first-child:is(.p2,.p3,.d-flex){font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > div:first-child > div:first-child{font-weight:700!important;font-size:15px!important;color:var(--nd-text)}
+/* ชิปสถานะ */
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) div[style*="background"]:is([class*="sc-"]):not(:has(*)){border-radius:999px!important;padding:3px 12px!important;font-size:12px!important;font-weight:600!important;line-height:1.6!important;height:auto!important;color:var(--nd-ink)!important}
+/* ลูกค้า */
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .p2.fw-500.mb-2 + .d-flex img{width:44px!important;height:44px!important;border-radius:50%!important;object-fit:cover;margin-right:12px!important;border:2px solid var(--nd-tint-2)}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .p2.fw-500.mb-2 + .d-flex > div{font-size:16px;font-weight:600;color:var(--nd-text)}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .p2.fw-500.mb-2{color:var(--nd-muted)!important;font-size:12.5px!important;font-weight:500!important;margin-bottom:8px!important}
+/* การ์ดคำสั่งซื้อ */
+#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child{margin-bottom:6px!important}
+#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .MuiBox-root{display:flex;flex-direction:column}
+#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .MuiBox-root::before{content:"เลขที่คำสั่งซื้อ";font-size:12px;color:var(--nd-muted);font-weight:500}
+#kt_content div:has(> .order-line + .my-5) > .mb-3:first-child .h6{font-size:18px!important;font-weight:700!important;color:var(--nd-text)!important;letter-spacing:.2px}
+#kt_content div:has(> .order-line + .my-5) > .order-line{height:1px!important;background:var(--nd-line)!important;border:0!important;margin:0!important}
+#kt_content div:has(> .order-line + .my-5) > .order-line + .order-line{display:none!important}
+#kt_content div:has(> .order-line + .my-5) > .my-5{margin:10px 0!important}
+#kt_content div:has(> .order-line + .my-5) > .my-5 .p2{font-size:13px!important;color:var(--nd-muted)!important;font-weight:500!important}
+#kt_content div:has(> .order-line + .my-5) > .my-5 .p3{font-size:13px!important;font-weight:600;color:var(--nd-text)}
+#kt_content div:has(> .order-line + .my-5) > .MuiPaper-root{background:transparent!important;box-shadow:none!important;border:0!important;margin:10px 0!important}
+#kt_content div:has(> .order-line + .my-5) > .MuiPaper-root > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+#kt_content div:has(> .order-line + .my-5) > .MuiPaper-root > .MuiBox-root{display:none!important}
+#kt_content div:has(> .order-line + .my-5) > :is(.my-4,.my-2){margin:10px 0!important;display:grid;gap:6px}
+#kt_content div:has(> .order-line + .my-5) > :is(.my-4,.my-2) > .row{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between;align-items:baseline;margin:0!important;gap:12px}
+#kt_content div:has(> .order-line + .my-5) > :is(.my-4,.my-2) > .row > div{flex:0 1 auto!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;font-size:13.5px!important}
+#kt_content div:has(> .order-line + .my-5) > :is(.my-4,.my-2) > .row > div:first-child{color:var(--nd-muted);font-weight:500!important}
+#kt_content div:has(> .order-line + .my-5) > :is(.my-4,.my-2) > .row > div:last-child{text-align:right;font-weight:600;color:var(--nd-text);white-space:nowrap}
+#kt_content div:has(> .order-line + .my-5) > .my-2 > .row:first-child{padding:10px 12px;margin:0 -4px!important;background:var(--nd-tint)!important;border-radius:12px}
+#kt_content div:has(> .order-line + .my-5) > .my-2 > .row:first-child > div:first-child{color:var(--nd-text)!important;font-weight:700!important;font-size:14px!important}
+#kt_content div:has(> .order-line + .my-5) > .my-2 > .row:first-child > div:last-child{color:var(--nd-primary)!important;font-weight:700!important;font-size:18px!important}
+#kt_content div:has(> .order-line + .my-5) > .my-2 > .row:nth-child(2) > div:last-child{color:var(--nd-primary)!important}
+#kt_content div:has(> .order-line + .my-5) > .mb-2.pt-3{padding-top:10px!important;margin:0!important}
+#kt_content div:has(> .order-line + .my-5) > .mb-2.pt-3 > .d-flex{display:inline-flex!important;gap:6px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--nd-tint);font-size:13px;font-weight:600;color:var(--nd-text)}
+#kt_content div:has(> .order-line + .my-5) > .mb-2.pt-3 span{margin:0!important}
+/* ตารางสินค้า → รายการ */
+#kt_content table[style*="--col-unitPrice-size"]{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+#kt_content table[style*="--col-unitPrice-size"] > thead{display:none!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody{display:grid!important;gap:8px}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr, #kt_content table[style*="--col-unitPrice-size"] > tbody > tr:hover{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"p price" "p qty";align-items:center;gap:2px 12px;padding:10px!important;background:var(--nd-tint)!important;border-radius:14px!important;border:0!important;height:auto!important}
+#kt_content#kt_content #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td.MuiTableCell-root{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;height:auto!important;background:transparent!important;text-align:left!important;font-size:13.5px!important;position:static!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td::after{content:none!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="0"]{display:none!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"]{grid-area:p}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div{display:flex!important;align-items:center;gap:12px;justify-content:flex-start!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] img{width:52px!important;height:52px!important;border-radius:12px!important;object-fit:cover;background:#fff;margin:0!important;flex:none}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div > div:first-child{font-weight:700;color:var(--nd-text);font-size:14.5px;line-height:1.35}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div > div + div{font-size:12px;color:var(--nd-muted)!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="3"]{grid-area:price;text-align:right!important;font-weight:700;color:var(--nd-text);white-space:nowrap}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="2"]{grid-area:qty;text-align:right!important;color:var(--nd-muted);font-size:12.5px!important}
+#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="2"]::before{content:"จำนวน × "}
+/* การชำระเงิน */
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex > div > .p3.fw-500.mb-5{margin-bottom:6px!important;gap:10px;color:var(--nd-muted);font-size:13px!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex > div > .p3.fw-500.mb-5 img{width:34px!important;height:34px!important;padding:6px;border-radius:10px;background:var(--nd-tint);flex:none}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex > div > .p2.fw-600{margin:4px 0 12px!important;font-size:24px!important;font-weight:700!important;color:var(--nd-primary)!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) button:is([class*="sc-"]):not(.MuiButtonBase-root){width:100%!important;max-width:none!important;height:46px!important;border-radius:12px!important;border:0!important;background:var(--nd-grad)!important;color:#fff!important;font-weight:600!important;font-size:15px!important;box-shadow:var(--nd-shadow-sm)}
+/* ขนส่ง / ใบกำกับภาษี */
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .mb-4, #kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .mb-3:not(:first-child){margin-bottom:10px!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .mb-3:not(:first-child) > .p2{font-size:12.5px!important;color:var(--nd-muted);font-weight:500!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex.mb-4 .p3{display:inline-flex;padding:4px 10px;border-radius:8px;background:var(--nd-tint);color:var(--nd-primary);font-weight:600!important;font-size:12.5px!important}
+/* ปุ่มล่าง */
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none{width:100%!important;margin:4px 0 18px!important}
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none > div{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button{width:100%!important;height:46px!important;margin:0!important;border-radius:12px!important;background:#fff!important;border:1px solid var(--nd-line-2)!important;box-shadow:none!important}
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button > div{font-weight:600!important;color:var(--nd-text)!important}
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button:first-child{border-color:color-mix(in oklab,#e5484d 40%,#fff)!important}
+#kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button:first-child > div{color:#d93036!important}
+@media (max-width:767.98px){ #kt_content div:has(> div > .order-line + .my-5){padding:0 var(--nd-gutter)!important} }
