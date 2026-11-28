@@ -22,3 +22,11 @@
   #kt_content div[style*="dashed"][style*="padding: 80px"]{padding:28px 16px!important}
   #kt_content div[style*="flex-direction: column"][style*="gap: 12px"]:has(> div > h3 + div > .btn) > div:has(> h3){flex-wrap:wrap;gap:10px}
 }
+/* ===== ปุ่ม "Hi, ชื่อ" แถบบน ===== */
+#kt_header #kt_quick_user_toggle{height:42px!important;padding:4px 4px 4px 16px!important;gap:0;border-radius:999px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.22)!important;transition:background-color .15s}
+#kt_header #kt_quick_user_toggle:hover{background:rgba(255,255,255,.26)!important}
+#kt_header #kt_quick_user_toggle > span.font-size-base{font-size:13.5px!important;line-height:1}
+#kt_header #kt_quick_user_toggle > span.font-weight-bold{font-weight:500!important;opacity:.85;margin-right:4px!important}
+#kt_header #kt_quick_user_toggle > span.mr-3{margin-right:10px!important;font-weight:600!important}
+#kt_header #kt_quick_user_toggle .symbol, #kt_header #kt_quick_user_toggle .symbol-label{width:32px!important;height:32px!important;min-width:32px;border-radius:50%!important}
+#kt_header #kt_quick_user_toggle .symbol-label{background-size:cover!important;background-position:center!important;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
