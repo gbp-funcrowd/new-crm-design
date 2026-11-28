@@ -3608,4 +3608,18 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
   #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;box-shadow:none!important;font-size:var(--nd-fs-base)!important}
   #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn-primary{flex-grow:2}
 }
+
+/* ===== setting-shortcut "มุมมอง ร้านค้า": draggable 100px grey tiles → 2-column cards like the member view (icon + label, edit button in a footer strip) ===== */
+@media (max-width:767.98px){
+  #kt_content h1[data-nd-ic]{margin-left:0!important;font-size:var(--nd-fs-xl)!important;line-height:28px!important;text-wrap:balance}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-content:stretch!important;padding-top:8px}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div{display:flex!important;flex-direction:column;min-width:0;border:1px solid var(--nd-line);border-radius:16px;overflow:hidden;background:#fff}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > br{display:none}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"]{width:auto!important;height:auto!important;min-height:112px;padding:16px 12px!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] > div{gap:8px}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] img.main-page-icon{height:40px!important;width:40px!important;object-fit:contain}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] img + div{font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-text)!important;overflow-wrap:anywhere}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="display: flex"]:last-child{justify-content:flex-end;margin-top:auto;padding:8px 12px;border-top:1px solid var(--nd-line);background:var(--nd-bg)}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="display: flex"]:last-child > .btn{width:36px!important;height:36px!important;margin:0!important;border-radius:12px!important;background:#fff!important;border:1px solid var(--nd-line)!important}
+}
 }
