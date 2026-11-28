@@ -3556,3 +3556,12 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 .modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm{width:120px!important;height:120px!important;border-radius:12px!important;overflow:hidden!important;background-size:72% auto!important;background-repeat:no-repeat!important;display:flex!important;flex-direction:column;justify-content:flex-end;box-shadow:none!important;border:1px solid var(--nd-line)!important;cursor:pointer}
 .modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm > div{width:100%!important;height:28px!important;display:flex!important;align-items:center;justify-content:center;font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:28px!important;color:#fff!important}
 .modal-body .form-group div:has(> input[type="file"][hidden]) > label{margin:8px 0 0!important;font-size:var(--nd-fs-xs)!important;line-height:16px!important}
+
+/* ===== modals sit in the middle of the screen; a tall one fills it with an even 16px gap top and bottom, header and footer stay put, only the body scrolls ===== */
+.modal-dialog{display:flex!important;align-items:center!important;min-height:calc(100dvh - 32px)!important;margin:16px auto!important}
+.modal-dialog > .modal-content{width:100%;max-height:min(640px,calc(100dvh - 32px))!important}
+.modal-content > .modal-header, .modal-content > .modal-footer{flex:none}
+.modal-content > .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain}
+@media (max-width:767.98px){
+  .modal-dialog > .modal-content{max-height:calc(100dvh - 32px)!important}
+}
