@@ -57,8 +57,8 @@
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] > div{display:flex!important;width:100%;gap:8px}
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] button{flex:1 1 0;height:38px!important;border-radius:10px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;padding:0!important}
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] button svg{font-size:20px!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-role_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-role_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
 @media (max-width:767.98px){
 #kt_content#kt_content table[style*="--col-role_name-size"] > tbody > tr > td.MuiTableCell-root:not([data-index="6"]){border-bottom:0!important;border-top:0!important}
@@ -178,8 +178,8 @@
 #kt_content table[style*="--col-group_name-size"] > tbody > tr > td[data-index="6"] button[color="main"]::after{content:"แก้ไข";font-size:13px;font-weight:600;color:var(--nd-primary)}
 #kt_content table[style*="--col-group_name-size"] > tbody > tr > td[data-index="6"] button[color="error"]{flex:0 0 46px;background:color-mix(in oklab,#e5484d 10%,#fff)!important}
 #kt_content table[style*="--col-group_name-size"] > tbody > tr > td[data-index="6"] button[color="error"] i{color:#d93036!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-group_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-group_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-group_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-group_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
 #kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2){width:auto!important;margin:0 0 12px!important;padding:14px!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;background:#fff!important;box-shadow:none!important}
 #kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2) h2{font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important;margin-bottom:4px!important}
@@ -191,7 +191,7 @@
 }
 
 /* ===== admin/promotions: ตัวกรอง + การ์ดในมือถือ ===== */
-#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) form.form .form-group.row > div:has(> .MuiSwitch-root){display:flex!important;align-items:center;gap:6px}
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) form.form .form-group.row > div:has(> .MuiSwitch-root){display:flex!important;flex-direction:row!important;align-items:center;gap:6px}
 #kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) form.form .form-group.row > div:has(> .MuiSwitch-root) > label{margin:0!important;font-weight:500;color:var(--nd-text);font-size:13.5px}
 #kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) tbody td[colspan]{padding:40px 16px!important;color:var(--nd-muted)!important;font-style:normal!important;text-align:center!important}
 #kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) tbody td[colspan] *{font-style:normal!important;color:var(--nd-muted)!important;font-size:14px!important}
@@ -201,9 +201,9 @@
 #kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) form.form .form-group.row > div:nth-child(2){grid-column:1 / -1;grid-row:2}
 #kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) form.form .form-group.row > div:has(> .MuiSwitch-root){grid-column:2;grid-row:1;align-self:start;padding-top:2px!important}
 /* หัวตารางซ่อน แถวว่างยังมีความกว้างเต็ม */
-#kt_content .card:has(#kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]{min-width:0!important;width:100%!important}
-#kt_content .card:has(#kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"] > thead{display:none!important}
-#kt_content .card:has(#kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"] td[colspan]{display:block!important;width:100%!important}
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) table[style*="--col-userLimit-size"][style*="--col-limit-size"]{min-width:0!important;width:100%!important}
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) table[style*="--col-userLimit-size"][style*="--col-limit-size"] > thead{display:none!important}
+#kt_content .card:has(table[style*="--col-userLimit-size"][style*="--col-limit-size"]) .MuiTableContainer-root:has(tbody td[colspan]) table[style*="--col-userLimit-size"][style*="--col-limit-size"] td[colspan]{display:block!important;width:100%!important}
 #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan])){display:block!important;width:100%!important;min-width:0!important;border:0!important}
 #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan])) > thead{display:none!important}
 #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan])) > tbody{display:grid!important;gap:12px;padding:2px}
@@ -229,6 +229,6 @@
 #kt_content#kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="1"]{order:99;flex:1 1 100%!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid var(--nd-line)!important}
 #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="1"] > *{display:flex!important;width:100%;gap:8px}
 #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="1"] :is(button,a.btn){flex:1 1 0;height:38px!important;border-radius:10px!important;margin:0!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
-.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))){background:transparent!important;box-shadow:none!important;border:0!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-userLimit-size"][style*="--col-limit-size"]:not(:has(td[colspan]))){background:transparent!important;box-shadow:none!important;border:0!important}
 }
