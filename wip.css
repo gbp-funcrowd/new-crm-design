@@ -25,3 +25,5 @@
 #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-toolbar, #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-container{border:0!important}
 #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .quill .ql-toolbar{border-bottom:1px solid var(--nd-line)!important;background:var(--nd-tint)}
 #kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) .form-control{font-size:14px;min-height:42px;border-radius:12px}
+#kt_content#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root :is(th,td).MuiTableCell-root{white-space:nowrap!important}
+#kt_content div[style*="z-index: 2"] > div > div:has(> h1 + hr) table.MuiTable-root td .MuiChip-root{margin-left:6px;vertical-align:middle}
