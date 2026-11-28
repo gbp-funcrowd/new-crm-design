@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.8.2
+// @version      1.9.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -228,15 +228,32 @@
   const BACK_CSS = '#nd-back{display:inline-flex!important;align-self:flex-start;width:auto!important;flex:none;align-items:center;gap:6px;height:36px;margin:14px 0 2px var(--nd-gutter,16px);padding:0 14px 0 12px;border:1px solid var(--nd-line,rgba(0,0,0,.08));border-radius:999px;background:#fff;color:var(--nd-primary,#5254a3);font-family:inherit;font-size:14px!important;font-weight:600;line-height:1;box-shadow:0 2px 8px -4px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}' +
     '#nd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
     '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
+    '#kt_content{position:relative}#nd-back.nd-inline{position:absolute!important;margin:0!important;z-index:3}[data-nd-back-title]{padding-left:calc(var(--nd-back-w,104px) + 12px)!important}' +
     '@media (min-width:992px){#nd-back{margin-left:20px;margin-top:28px}}';
   const NO_BACK = /^\/shop\/\d+\/(home|login)?\/?$/;
   const hasOwnBack = (root) => [...root.querySelectorAll('button, a, .btn')].some((el) => el.id !== 'nd-back' && el.offsetParent !== null && (/ย้อนกลับ|กลับ$/.test((el.textContent || '').trim()) || el.querySelector('.fa-arrow-left, .fa-chevron-left, [data-testid="ArrowBackIcon"], [data-testid="ArrowBackIosNewIcon"]')));
+  // วางปุ่มย้อนกลับไว้หน้าชื่อหน้า บรรทัดเดียวกัน: [← ย้อนกลับ] ชื่อหน้า
+  const placeBack = (content, btn) => {
+    const prev = content.querySelector('[data-nd-back-title]');
+    const cr = content.getBoundingClientRect();
+    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+    if (prev && prev !== h) prev.removeAttribute('data-nd-back-title');
+    if (!h) { btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return; }
+    h.setAttribute('data-nd-back-title', '');
+    btn.classList.add('nd-inline');
+    content.style.setProperty('--nd-back-w', (btn.offsetWidth || 104) + 'px');
+    const hr = h.getBoundingClientRect();
+    const pl = parseFloat(getComputedStyle(h).paddingLeft) || 0;
+    const line = Math.min(hr.height, 30);
+    btn.style.top = Math.round(hr.top - cr.top + (line - 36) / 2) + 'px';
+    btn.style.left = Math.round(hr.left - cr.left + pl - (btn.offsetWidth + 12)) + 'px';
+  };
   const syncBack = () => {
     const content = document.getElementById('kt_content');
     let btn = document.getElementById('nd-back');
     const want = content && !NO_BACK.test(location.pathname) && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
     if (!want) { if (btn) btn.remove(); return; }
-    if (btn && btn.parentNode === content && content.firstElementChild === btn) return;
+    if (btn && btn.parentNode === content && content.firstElementChild === btn) { placeBack(content, btn); return; }
     if (!document.getElementById('nd-back-css')) {
       const st = document.createElement('style'); st.id = 'nd-back-css'; st.textContent = BACK_CSS; document.head.appendChild(st);
     }
@@ -247,6 +264,7 @@
       btn.addEventListener('click', (e) => { e.preventDefault(); if (curIdx() > 0 || fromSite) history.back(); });
     }
     content.insertBefore(btn, content.firstChild);
+    placeBack(content, btn);
   };
   const startBack = () => { syncBack(); setInterval(syncBack, 500); };
   if (document.body) startBack(); else document.addEventListener('DOMContentLoaded', startBack, { once: true });
