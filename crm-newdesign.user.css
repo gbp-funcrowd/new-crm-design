@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.11.2
+@version        1.11.3
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -1979,5 +1979,23 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content .setting-page > .card.card-custom.card-custom:has(.form-control,.MuiInputBase-root) > .card-header.card-header{padding:18px 16px 4px!important}
 #kt_content .setting-page > .card.card-custom.card-custom:has(.form-control,.MuiInputBase-root) > .card-body.card-body{padding:12px 16px 20px!important}
 }
+
+/* ===== หน้ารายละเอียดประกาศ (announcement/<id>/detail) แบบบทความ ===== */
+#kt_content div:has(> .center-content + .ql-editor.my-4){padding:12px var(--nd-gutter,16px) 28px!important;display:flex!important;flex-direction:column;gap:12px;align-items:stretch}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > *{width:100%!important;max-width:680px!important;margin-left:auto!important;margin-right:auto!important}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content{padding:0!important}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div{display:flex!important;flex-direction:column;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:hidden}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div > div:has(.carousel){order:-1;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:var(--nd-tint-2);border-radius:0!important}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div .carousel img{width:100%!important;height:auto!important;max-height:70vh;object-fit:contain!important;border-radius:0!important;display:block;margin:0 auto}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div > .d-flex:first-child{padding:0!important;width:100%}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div > .d-flex:first-child > div{padding:16px 18px 18px!important;width:100%}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div > .d-flex:first-child > div::before{content:"ประกาศ";display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:var(--nd-tint);color:var(--nd-primary);font-size:12px;font-weight:600}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .center-content > div > .d-flex:first-child > div > div{font-size:21px!important;font-weight:700!important;line-height:1.4!important;color:var(--nd-text)!important;padding:0!important;margin:0!important;word-break:break-word}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4{margin-top:0!important;margin-bottom:0!important;padding:18px!important;background:#fff;border:1px solid var(--nd-line);border-radius:var(--nd-radius);font-size:15px!important;line-height:1.75!important;color:var(--nd-text);overflow:visible}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 p{margin:0!important}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 p:has(> br:only-child){height:.6em;overflow:hidden}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 a{color:var(--nd-primary)!important;text-decoration:underline}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 img{max-width:100%;height:auto;border-radius:12px}
+#kt_content div:has(> .center-content + .ql-editor.my-4) > .d-flex.flex-column:last-child > button{width:100%!important;max-width:none!important;min-height:48px;border-radius:14px!important;background:#fff!important;color:var(--nd-primary)!important;border:1.5px solid color-mix(in srgb,var(--nd-primary) 35%,transparent)!important;font-weight:600!important;font-size:15px!important;box-shadow:none!important;margin:0!important}
 
 }
