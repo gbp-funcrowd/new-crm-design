@@ -1,7 +1,5 @@
 
-/* ===== หน้าสถิติ: การ์ดแถวบนกว้างเต็มแถว และขอบการ์ดทุกแถวตรงกัน ===== */
-@media (min-width:768px){
-#kt_content .card-body > .d-flex.flex-column.flex-md-row:has(.apexcharts-canvas) > *{flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important}
-}
-#kt_content .card-body > div:has(> div[style*="padding: 4px 8px"] .apexcharts-canvas){column-gap:16px!important}
-#kt_content .card-body > div:has(> div[style*="padding: 4px 8px"] .apexcharts-canvas) > div[style*="padding: 4px 8px"]{padding:8px 0!important}
+/* ===== ปุ่มรีเซ็ตข้างช่องวันที่: สูงเท่าช่องกรอก ===== */
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined{height:44px!important;min-height:44px!important;padding:0 22px!important;border-radius:12px!important;border:1px solid color-mix(in srgb,var(--nd-primary) 35%,transparent)!important;background:#fff!important;color:var(--nd-primary)!important;font-size:14px!important;font-weight:600!important;line-height:1!important;box-shadow:none!important;opacity:1!important;text-transform:none!important}
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined:hover{background:var(--nd-tint)!important}
+#kt_content .MuiBox-root:has(> .MuiBox-root .MuiTextField-root) > button.MuiButton-outlined.Mui-disabled{border-color:var(--nd-line)!important;color:var(--nd-muted)!important;background:#fff!important}
