@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.20
+@version        1.16.21
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3139,5 +3139,9 @@ body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body
 /* ===== back buttons same height as primary buttons (44px) so they line up ===== */
 body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left){height:44px!important;min-height:44px!important;padding:0 16px 0 14px!important}
 #kt_content .card-header .card-toolbar{align-items:center!important}
+
+/* ===== thumbnails inside tables: big enough to see ===== */
+#kt_content table.MuiTable-root td.MuiTableCell-root img:not(.main-page-icon, [width="16"], [width="20"], [width="24"]){width:auto!important;height:64px!important;max-width:128px!important;object-fit:cover;border-radius:10px!important;border:1px solid var(--nd-line)}
+#kt_content table.MuiTable-root td.MuiTableCell-root img.rounded[style*="aspect-ratio"]{width:114px!important;height:64px!important}
 
 }
