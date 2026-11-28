@@ -13,3 +13,11 @@
 #kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> input.form-control){flex:1 1 220px!important;max-width:320px!important}
 #kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> .MuiSwitch-root){flex:0 0 auto!important;width:auto!important;max-width:none!important;flex-direction:row!important;align-items:center!important;height:44px;gap:2px}
 #kt_content .form-group.row:has(> [class*="col-"] > select.form-control) > [class*="col-"]:has(> .MuiSwitch-root) > label{margin:0!important;white-space:nowrap;font-size:14px!important;color:var(--nd-text)}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root){align-items:flex-end!important;row-gap:12px}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:empty{display:none!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]{margin-top:0!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > input.form-control{height:44px!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:has(> input.form-control){flex:1 1 220px!important;max-width:320px!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"]:has(> div > .MuiSwitch-root){flex:0 0 auto!important;width:auto!important;max-width:none!important}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > div:has(> .MuiSwitch-root){display:flex!important;align-items:center;height:44px;gap:2px;white-space:nowrap}
+#kt_content .row.mb-4:has(> [class*="col-"] > select.form-control):has(.MuiSwitch-root) > [class*="col-"] > div:has(> .MuiSwitch-root) > label{margin:0!important;font-size:14px!important;color:var(--nd-text)}
