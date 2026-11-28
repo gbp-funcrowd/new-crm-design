@@ -20,8 +20,8 @@
 #kt_content div.position-relative:has(> h4.select-datetime) > .month:has(> .MuiRadio-root.Mui-checked){border-color:var(--nd-primary);background:color-mix(in oklab, var(--nd-primary) 7%, #fff)}
 #kt_content div.position-relative:has(> h4.select-datetime) > .month > .mr-3{margin:0!important;flex:1 1 auto}
 #kt_content div.position-relative:has(> h4.select-datetime) > .month .MuiInputBase-root{min-width:170px;height:40px;border-radius:10px!important;background:var(--nd-card)}
-#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px 14px!important;margin:-6px 0 0!important;border:1.5px solid var(--nd-line);border-top:0;border-radius:0 0 12px 12px;background:var(--nd-tint)}
-#kt_content div.position-relative:has(> h4.select-datetime) > .month:has(+ .pl-6){border-radius:12px 12px 0 0}
+#kt_content div.position-relative:has(> h4.select-datetime) > .pl-6{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px 14px!important;margin:-12px 0 0!important;border:1.5px solid var(--nd-line);border-top:0;border-radius:0 0 12px 12px;background:var(--nd-tint)}
+#kt_content div.position-relative:has(> h4.select-datetime) > .month:has(+ .pl-6){border-radius:12px 12px 0 0;border-bottom-color:transparent!important}
 #kt_content div.position-relative:has(> h4.select-datetime) > .month:has(> .MuiRadio-root.Mui-checked) + .pl-6{border-color:var(--nd-primary)}
 #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > .mb-2{grid-row:1;margin:0!important;font-size:13px;font-weight:600;color:var(--nd-text)}
 #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > .form-control{grid-row:2;margin:0!important;padding:0!important;border:0!important;height:auto!important;background:transparent!important}
