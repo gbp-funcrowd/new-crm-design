@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.14.1
+@version        1.14.2
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2694,5 +2694,17 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_content div.position-relative:has(> h4.select-datetime) > .btn-report .email-btn button{background:var(--nd-card)!important;color:var(--nd-primary)!important;border:1.5px solid var(--nd-primary)!important}
 #kt_content div.position-relative:has(> h4.select-datetime) > :is(span,div)[style*="color: red"], #kt_content div.position-relative:has(> h4.select-datetime) > .btn-report + span{font-size:12.5px;color:var(--nd-muted)!important}
 @media (max-width:767.98px){ #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6{grid-template-columns:1fr} #kt_content div.position-relative:has(> h4.select-datetime) > .pl-6 > *{grid-row:auto!important} }
+/* ===== แท็บแบบปุ่ม MUI (เช่น upload-file) เป็นแถบแคปซูล ===== */
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))){display:flex!important;flex-wrap:wrap;gap:4px;padding:4px;background:var(--nd-tint);border-radius:14px;border:0!important;overflow:visible!important;width:fit-content;max-width:100%;justify-content:flex-start!important;margin:12px 0 4px!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button{min-width:0!important;padding:8px 14px!important;border-radius:10px!important;border-top:0!important;border-left:0!important;border-right:0!important;border-bottom-color:transparent!important;background:transparent!important;box-shadow:none!important;text-transform:none!important;margin:0!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button > p{margin:0!important;font-family:inherit!important;font-size:14px!important;font-weight:500!important;color:var(--nd-muted)!important;border:0!important;white-space:nowrap}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button:hover > p{color:var(--nd-text)!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button[data-nd-active]{background:var(--nd-card)!important;box-shadow:0 2px 8px -3px rgba(30,30,70,.25)!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button[data-nd-active] > p{color:var(--nd-primary)!important;font-weight:700!important}
+#kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) .MuiTouchRipple-root{display:none}
+@media (max-width:767.98px){
+  #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))){width:100%}
+  #kt_content .MuiBox-root:has(> button.MuiButton-textPrimary > p):not(:has(> :not(button))) > button{flex:1 1 auto}
+}
 
 }
