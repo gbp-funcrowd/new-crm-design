@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.0
+@version        1.16.1
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2845,5 +2845,12 @@ body #nd-back.nd-inline{margin:0!important}
 #kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{top:20px!important;right:var(--nd-pad)!important}
 #kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header > .card-toolbar:has(.btn-light){margin-right:156px!important}
 }
+
+/* ===== pinned sidebar items: readable text ===== */
+#kt_aside#kt_aside li.nd-pin-item > a.menu-link, #kt_aside#kt_aside li.nd-pin-item > a.menu-link:is(:hover,:focus,:visited), #kt_aside#kt_aside li.nd-pin-item .nd-pin-tx{color:#fff!important;text-decoration:none!important}
+#kt_aside#kt_aside li.nd-pin-item .nd-pin-tx{opacity:.92}
+#kt_aside#kt_aside li.nd-pin-item.active .nd-pin-tx, #kt_aside#kt_aside li.nd-pin-item > a.menu-link:hover .nd-pin-tx{opacity:1;font-weight:600}
+#kt_aside#kt_aside li.nd-pin-item > a.menu-link::before, #kt_aside#kt_aside li.nd-pin-item > a.menu-link::after{content:none!important}
+#kt_aside#kt_aside #nd-pins-head{color:rgba(255,255,255,.6)!important}
 
 }
