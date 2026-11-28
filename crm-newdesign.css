@@ -3540,3 +3540,19 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
   #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) :is(th,td):last-child{box-shadow:inset -1px 0 0 var(--nd-line)}
 }
 
+
+/* ===== modal footer with several buttons: secondary buttons side by side, primary full width below (was a centered column of narrow pills) ===== */
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)){flex-direction:row!important;flex-wrap:wrap!important;align-items:stretch!important;gap:8px!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn{flex:1 1 0!important;min-width:0!important;width:auto!important;height:44px!important;margin:0!important;padding:0 16px!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:var(--nd-fs-base)!important;box-shadow:none!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn:not(.btn-primary){background:var(--nd-bg)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn-primary{flex:1 0 100%!important;order:9}
+
+/* ===== modal close (x): the site leaves it 0px wide, so it was invisible ===== */
+.modal-header > button.close{display:inline-flex!important;align-items:center;justify-content:center;width:36px!important;height:36px!important;margin:-4px -8px -4px auto!important;padding:0!important;border:0!important;border-radius:999px!important;background:var(--nd-bg)!important;color:var(--nd-muted)!important;opacity:1!important;text-shadow:none!important;float:none!important}
+.modal-header > button.close > span[aria-hidden]{display:block!important;font-size:var(--nd-fs-2xl)!important;line-height:1!important;font-weight:400!important}
+.modal-header:has(> .modal-title:empty){padding-bottom:0!important}
+
+/* ===== image upload tile inside a modal (setting-shortcut): smaller, rounded, delete bar as a clear button strip ===== */
+.modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm{width:120px!important;height:120px!important;border-radius:12px!important;overflow:hidden!important;background-size:72% auto!important;background-repeat:no-repeat!important;display:flex!important;flex-direction:column;justify-content:flex-end;box-shadow:none!important;border:1px solid var(--nd-line)!important;cursor:pointer}
+.modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm > div{width:100%!important;height:28px!important;display:flex!important;align-items:center;justify-content:center;font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:28px!important;color:#fff!important}
+.modal-body .form-group div:has(> input[type="file"][hidden]) > label{margin:8px 0 0!important;font-size:var(--nd-fs-xs)!important;line-height:16px!important}
