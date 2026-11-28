@@ -1,11 +1,12 @@
-
-/* mgm/history: การ์ดเหมือนหน้า report + ตารางว่างอยู่กลาง */
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardHeader-root{padding:20px 18px 8px!important}
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root{padding:8px 18px 20px!important}
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button){align-items:end!important}
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) .MuiInputBase-root, #kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) input{margin:0!important}
-#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table{min-width:0!important;width:100%!important;table-layout:fixed}
-#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > thead{display:none!important}
-#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan]{width:100%!important;max-width:none!important}
-#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) > button{align-self:end!important}
+/* ===== MUI dropdown menus (Select/Menu popovers, portal in body) ===== */
+body .MuiPopover-root .MuiMenu-paper, body .MuiPopover-root .MuiPopover-paper{border-radius:14px!important;border:1px solid var(--nd-line)!important;box-shadow:0 16px 40px -12px rgba(30,30,70,.28)!important;margin-top:6px;background:var(--nd-card)!important}
+body .MuiMenu-list{padding:6px!important;font-family:inherit!important}
+body .MuiMenu-list .MuiMenuItem-root{border-radius:10px!important;min-height:42px!important;padding:8px 12px!important;gap:8px;font-family:inherit!important;font-size:14.5px!important;color:var(--nd-text)!important}
+body .MuiMenu-list .MuiMenuItem-root + .MuiMenuItem-root{margin-top:2px}
+body .MuiMenu-list .MuiMenuItem-root:hover, body .MuiMenu-list .MuiMenuItem-root.Mui-focusVisible{background:var(--nd-tint)!important}
+body .MuiMenu-list .MuiMenuItem-root.Mui-selected{background:color-mix(in oklab, var(--nd-primary) 12%, #fff)!important;color:var(--nd-primary)!important;font-weight:600}
+body .MuiMenu-list .MuiMenuItem-root .MuiCheckbox-root{padding:0!important;margin-right:2px;color:var(--nd-line-2,#c9c9d6)!important}
+body .MuiMenu-list .MuiMenuItem-root .MuiCheckbox-root.Mui-checked{color:var(--nd-primary)!important}
+body .MuiMenu-list .MuiMenuItem-root .MuiCheckbox-root svg{font-size:22px}
+body .MuiMenu-list .MuiMenuItem-root .MuiListItemText-root{margin:0}
+body .MuiMenu-list .MuiMenuItem-root .MuiTypography-root{font-family:inherit!important;font-size:14.5px!important}
