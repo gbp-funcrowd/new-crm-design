@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.14.0
+// @version      1.14.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -360,7 +360,9 @@
     '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
     '#kt_content{position:relative}#nd-back.nd-inline{position:absolute!important;margin:0!important;z-index:3}[data-nd-back-title]{padding-right:calc(var(--nd-back-w,104px) + 12px)!important}' +
     '@media (min-width:992px){#nd-back{margin-left:20px;margin-top:28px}}';
-  const NO_BACK = /^\/shop\/\d+\/(home|login)?\/?$/;
+  // หน้าแรก (/shop/<id>, /shop/<id>/home…) และหน้า login ไม่ต้องมีปุ่มย้อนกลับ; หน้าที่มีภาพปกร้านก็ถือเป็นหน้าแรก
+  const NO_BACK = /^\/shop\/[^/]+(\/(home|login)(\/.*)?)?\/?$/i;
+  const isNoBack = () => NO_BACK.test(location.pathname) || !!document.querySelector(COVER_SEL);
   const hasOwnBack = (root) => [...root.querySelectorAll('button, a, .btn')].some((el) => el.id !== 'nd-back' && el.offsetParent !== null && (/ย้อนกลับ|กลับ$/.test((el.textContent || '').trim()) || el.querySelector('.fa-arrow-left, .fa-chevron-left, [data-testid="ArrowBackIcon"], [data-testid="ArrowBackIosNewIcon"]')));
   // วางปุ่มย้อนกลับไว้ขวามือ บรรทัดเดียวกับชื่อหน้า (ถ้ามีปุ่มอื่นอยู่ขวาแล้ว จะวางไว้ซ้ายของปุ่มนั้น)
   const placeBack = (content, btn) => {
@@ -391,8 +393,12 @@
   const syncBack = () => {
     const content = document.getElementById('kt_content');
     let btn = document.getElementById('nd-back');
-    const want = content && !NO_BACK.test(location.pathname) && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
-    if (!want) { if (btn) btn.remove(); return; }
+    const want = content && !isNoBack() && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
+    if (!want) {
+      if (btn) btn.remove();
+      document.querySelectorAll('[data-nd-back-title]').forEach((h) => h.removeAttribute('data-nd-back-title'));
+      return;
+    }
     if (btn && btn.parentNode === content && content.firstElementChild === btn) { placeBack(content, btn); return; }
     if (!document.getElementById('nd-back-css')) {
       const st = document.createElement('style'); st.id = 'nd-back-css'; st.textContent = BACK_CSS; document.head.appendChild(st);
