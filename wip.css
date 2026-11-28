@@ -1,13 +1,22 @@
-/* ===== edit-groups: กล่องหน้าแบบเดียวกับหน้าอื่น ===== */
-#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;overflow:hidden}
-#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header{background:transparent!important;border-bottom:0!important}
-#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:is(.sc-krNlru, [class*="sc-"]):has(.MuiSwitch-root){background:var(--nd-tint)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
-#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div[style*="width: 85%"][style*="flex-direct"]{background:var(--nd-tint)!important;border:0!important;border-radius:14px!important}
-#kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div[style*="width: 85%"]:has(> form){margin:16px 0 12px!important}
-#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-header{padding:20px 20px 4px!important}
-#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-body{padding:8px 20px 20px!important}
-#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > .card-footer{padding:12px 20px!important}
-@media (min-width:768px){
-  #kt_content .card:has(table[style*="--col-group_name-size"]){position:relative}
-  #kt_content#kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{position:absolute!important;top:20px;right:20px;margin:0!important}
-}
+/* ===== MUI Dialog ฟอร์ม (เช่น แก้ไขกลุ่ม) ===== */
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form){border-radius:var(--nd-radius)!important;padding:8px 8px 20px!important;box-shadow:0 30px 80px -20px rgba(20,20,60,.45)!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form){padding:20px 20px 4px!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > h4{font-size:20px!important;font-weight:700!important;color:var(--nd-ink);margin:4px auto 2px!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > h5{font-size:14px!important;font-weight:500!important;color:var(--nd-muted)!important;margin:0 auto 8px!important}
+body .MuiDialog-paper > .MuiDialogContent-root > form .form-group{margin-top:0!important;margin-bottom:16px!important}
+body .MuiDialog-paper > .MuiDialogContent-root > form label{font-size:13.5px;font-weight:600;color:var(--nd-text);margin-bottom:6px}
+body .MuiDialog-paper > .MuiDialogContent-root > form :is(input,textarea)[style*="border: 1px solid"]{border:1px solid var(--nd-line)!important;border-radius:12px!important;padding:10px 14px!important;font-size:15px;background:var(--nd-card);outline:0;transition:border-color .15s, box-shadow .15s}
+body .MuiDialog-paper > .MuiDialogContent-root > form input[style*="border: 1px solid"]{height:46px}
+body .MuiDialog-paper > .MuiDialogContent-root > form textarea[style*="border: 1px solid"]{min-height:96px}
+body .MuiDialog-paper > .MuiDialogContent-root > form :is(input,textarea)[style*="border: 1px solid"]:focus{border-color:var(--nd-primary)!important;box-shadow:0 0 0 3px color-mix(in oklab, var(--nd-primary) 18%, transparent)}
+body .MuiDialog-paper > .MuiDialogContent-root > form div[style*="background-image"]{border-radius:14px!important;border:1px solid var(--nd-line)!important;box-shadow:none!important;overflow:hidden;position:relative;background-color:var(--nd-tint)!important}
+body .MuiDialog-paper > .MuiDialogContent-root > form div[style*="background-image"] > div{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;padding:4px 12px!important;border-radius:999px!important;background:rgba(214,48,49,.92)!important;color:#fff!important;font-size:12.5px!important;font-weight:600;line-height:1.5!important;cursor:pointer}
+body .MuiDialog-paper > .MuiDialogContent-root > form div:has(> div[style*="background-image"]) > div[style*="text-align: center"]{font-size:12.5px;color:var(--nd-muted)}
+body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-toolbar{border:1px solid var(--nd-line)!important;border-radius:12px 12px 0 0;background:var(--nd-tint)}
+body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-container{border:1px solid var(--nd-line)!important;border-top:0!important;border-radius:0 0 12px 12px;font-family:inherit!important;font-size:15px}
+body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-editor{min-height:120px}
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"]{padding:0 20px!important;gap:10px!important}
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button{width:auto!important;min-width:110px;height:44px!important;padding:0 20px!important;border-radius:12px!important;border:0!important;font-weight:600;box-shadow:none!important}
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:first-child{background:var(--nd-tint)!important;color:var(--nd-text)!important}
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:last-child{background:var(--nd-grad)!important;color:#fff!important}
+body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:last-child:disabled{opacity:.5}
