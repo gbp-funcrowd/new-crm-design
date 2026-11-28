@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.15
+@version        1.13.16
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2478,5 +2478,16 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-keyword-size"][style*="--col-detail-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
+
+/* mgm/history: การ์ดเหมือนหน้า report + ตารางว่างอยู่กลาง */
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]){background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardHeader-root{padding:20px 18px 8px!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root{padding:8px 18px 20px!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button){align-items:end!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) .MuiInputBase-root, #kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) input{margin:0!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table{min-width:0!important;width:100%!important;table-layout:fixed}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > thead{display:none!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan]{width:100%!important;max-width:none!important}
+#kt_content .MuiCard-root:has(table[style*="--col-keyword-size"][style*="--col-detail-size"]) > .MuiCardContent-root > div:first-child:has(> button) > button{align-self:end!important}
 
 }
