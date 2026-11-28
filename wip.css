@@ -5,16 +5,20 @@
     '@media (max-width:767.98px){[data-nd-ic]::before{width:34px;height:34px;border-radius:10px;background-size:19px 19px}}';
   let icCache = { key: '', url: '' };
   const menuIconUrl = () => {
-    const li = document.querySelector('#kt_aside li.menu-item-active');
-    if (!li) return '';
+    const here = location.pathname.replace(/\/$/, '');
+    const link = [...document.querySelectorAll('#kt_aside a.menu-link[href]')].find((a) => { try { return new URL(a.href).pathname.replace(/\/$/, '') === here; } catch (e) { return false; } });
+    const li = (link && link.closest('li')) || document.querySelector('#kt_aside li.menu-item-active');
+    let store = {}; try { store = JSON.parse(localStorage.getItem('nd_title_icons') || '{}'); } catch (e) {}
+    const remember = (u) => { if (u && store[here] !== u) { store[here] = u; try { localStorage.setItem('nd_title_icons', JSON.stringify(store)); } catch (e) {} } return u; };
+    if (!li) return store[here] || '';
     let n = li, svg = li.querySelector(':scope > .menu-link svg');
     while (!svg && (n = n.previousElementSibling)) {
       if (n.querySelector(':scope > a.menu-link[href]')) continue;
       svg = n.querySelector(':scope > .menu-link svg');
     }
-    if (!svg) return '';
+    if (!svg) return store[here] || '';
     const key = location.pathname + '|' + svg.innerHTML.length;
-    if (icCache.key === key) return icCache.url;
+    if (icCache.key === key) return remember(icCache.url);
     const c = svg.cloneNode(true);
     c.querySelectorAll('style').forEach((x) => x.remove());
     c.removeAttribute('class'); c.removeAttribute('id'); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
@@ -24,7 +28,7 @@
     c.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line').forEach((x) => { x.removeAttribute('class'); if (x.getAttribute('fill') !== 'none') x.setAttribute('fill', rgb); if (x.getAttribute('stroke') && x.getAttribute('stroke') !== 'none') x.setAttribute('stroke', rgb); });
     const url = 'url("data:image/svg+xml,' + encodeURIComponent(c.outerHTML).replace(/'/g, '%27') + '")';
     icCache = { key, url };
-    return url;
+    return remember(url);
   };
   const syncIcon = () => {
     const content = document.getElementById('kt_content');
@@ -39,4 +43,4 @@
     if (!h.hasAttribute('data-nd-ic')) h.setAttribute('data-nd-ic', '');
     if (h.style.getPropertyValue('--nd-ic-img') !== url) h.style.setProperty('--nd-ic-img', url);
   };
-syncIcon(); setInterval(syncIcon,600);})()
+window.__syncIcon=syncIcon; setInterval(syncIcon,600);})()
