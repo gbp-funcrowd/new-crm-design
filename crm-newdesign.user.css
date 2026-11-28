@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.14.13
+@version        1.14.14
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2809,5 +2809,12 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 
 /* ===== edit-groups: ปุ่มย้อนกลับระดับเดียวกับหน้าอื่น (จอคอมฯ) ===== */
 @media (min-width:992px){#kt_content#kt_content .card:has(table[style*="--col-group_name-size"]):has(> .card-header > .card-toolbar .btn-light){margin-top:77px!important}}
+
+/* ===== ปุ่มย้อนกลับทุกหน้า: หน้าตาเดียวกันหมด (ทั้งปุ่มของเว็บและปุ่มของตัวโหลดทุกเวอร์ชัน) ===== */
+body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left){display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;height:36px!important;min-height:36px!important;width:auto!important;padding:0 14px 0 12px!important;border:1px solid var(--nd-line)!important;border-radius:999px!important;background:#fff!important;color:var(--nd-primary)!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1!important;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--nd-ink) 22%,transparent)!important}
+body #nd-back svg, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light > i, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left) > i{display:none!important}
+body #nd-back::before, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light::before, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left)::before{content:""!important;display:block!important;flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 18l-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 18l-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+body #nd-back:active, #kt_content#kt_content .btn.btn-light:has(> .fa-arrow-left):active{background:var(--nd-tint)!important}
+@media (min-width:992px){body #nd-back{margin:28px 0 2px 20px!important}}
 
 }
