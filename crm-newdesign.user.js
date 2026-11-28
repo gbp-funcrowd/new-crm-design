@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.3.0
+// @version      1.4.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -158,6 +158,48 @@
   };
   const startCover = () => { syncCover(); setInterval(syncCover, 500); };
   if (document.body) startCover(); else document.addEventListener('DOMContentLoaded', startCover, { once: true });
+
+  // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
+  const IDX = '__ndIdx';
+  const curIdx = () => (history.state && typeof history.state[IDX] === 'number') ? history.state[IDX] : 0;
+  const origPush = history.pushState;
+  history.pushState = function (state, title, url) {
+    const next = curIdx() + 1;
+    const st = (state && typeof state === 'object') ? Object.assign({}, state, { [IDX]: next }) : { [IDX]: next, __ndOrig: state };
+    return origPush.call(this, st, title, url);
+  };
+  const origReplace = history.replaceState;
+  history.replaceState = function (state, title, url) {
+    const keep = curIdx();
+    const st = (state && typeof state === 'object') ? Object.assign({}, state, { [IDX]: keep }) : (keep ? { [IDX]: keep, __ndOrig: state } : state);
+    return origReplace.call(this, st, title, url);
+  };
+  const fromSite = (() => { try { const r = new URL(document.referrer); return r.origin === location.origin && r.pathname !== location.pathname; } catch (e) { return false; } })();
+  const BACK_CSS = '#nd-back{display:inline-flex!important;align-self:flex-start;width:auto!important;flex:none;align-items:center;gap:6px;height:36px;margin:14px 0 2px var(--nd-gutter,16px);padding:0 14px 0 10px;border:1px solid var(--nd-line,rgba(0,0,0,.08));border-radius:999px;background:#fff;color:var(--nd-primary,#5254a3);font-family:inherit;font-size:14px!important;font-weight:600;line-height:1;box-shadow:0 2px 8px -4px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}' +
+    '#nd-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+    '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
+    '@media (min-width:992px){#nd-back{margin-left:28px}}';
+  const NO_BACK = /^\/shop\/\d+\/(home|login)?\/?$/;
+  const hasOwnBack = (root) => [...root.querySelectorAll('button, a, .btn')].some((el) => el.id !== 'nd-back' && el.offsetParent !== null && (/ย้อนกลับ|กลับ$/.test((el.textContent || '').trim()) || el.querySelector('.fa-arrow-left, .fa-chevron-left, [data-testid="ArrowBackIcon"], [data-testid="ArrowBackIosNewIcon"]')));
+  const syncBack = () => {
+    const content = document.getElementById('kt_content');
+    let btn = document.getElementById('nd-back');
+    const want = content && !NO_BACK.test(location.pathname) && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
+    if (!want) { if (btn) btn.remove(); return; }
+    if (btn && btn.parentNode === content && content.firstElementChild === btn) return;
+    if (!document.getElementById('nd-back-css')) {
+      const st = document.createElement('style'); st.id = 'nd-back-css'; st.textContent = BACK_CSS; document.head.appendChild(st);
+    }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'nd-back'; btn.type = 'button';
+      btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>ย้อนกลับ</span>';
+      btn.addEventListener('click', (e) => { e.preventDefault(); if (curIdx() > 0 || fromSite) history.back(); });
+    }
+    content.insertBefore(btn, content.firstChild);
+  };
+  const startBack = () => { syncBack(); setInterval(syncBack, 500); };
+  if (document.body) startBack(); else document.addEventListener('DOMContentLoaded', startBack, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
