@@ -15,8 +15,8 @@ body .MuiDialog-paper > .MuiDialogContent-root > form div:has(> div[style*="back
 body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-toolbar{border:1px solid var(--nd-line)!important;border-radius:12px 12px 0 0;background:var(--nd-tint)}
 body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-container{border:1px solid var(--nd-line)!important;border-top:0!important;border-radius:0 0 12px 12px;font-family:inherit!important;font-size:15px}
 body .MuiDialog-paper > .MuiDialogContent-root > form .quill .ql-editor{min-height:120px}
-body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"]{padding:0 20px!important;gap:10px!important}
-body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button{width:auto!important;min-width:110px;height:44px!important;padding:0 20px!important;border-radius:12px!important;border:0!important;font-weight:600;box-shadow:none!important}
-body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:first-child{background:var(--nd-tint)!important;color:var(--nd-text)!important}
-body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:last-child{background:var(--nd-grad)!important;color:#fff!important}
-body .MuiDialog-paper:has(> .MuiDialogContent-root > form) > div[style*="justify-content: flex-end"] > button:last-child:disabled{opacity:.5}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"]{padding:4px 0 0!important;margin-top:20px!important;gap:10px!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button{width:auto!important;min-width:110px;height:44px!important;padding:0 20px!important;border-radius:12px!important;border:0!important;font-weight:600;box-shadow:none!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button:first-child{background:var(--nd-tint)!important;color:var(--nd-text)!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button:last-child{background:var(--nd-grad)!important;color:#fff!important}
+body .MuiDialog-paper > .MuiDialogContent-root:has(> form) > div[style*="justify-content: flex-end"] > button:last-child:disabled{opacity:.5}
