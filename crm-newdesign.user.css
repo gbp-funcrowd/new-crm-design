@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.8
+@version        1.13.9
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2367,5 +2367,7 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 /* ป้ายคะแนนบนรูป: เป็นป้ายเล็กมุมซ้ายบนเสมอ ไม่ดันรูป */
 #kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode]{position:relative!important}
 #kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > :not(:has(.carousel)):not(.carousel), #kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > div:has(.carousel) > :not(.carousel){position:absolute!important;top:10px!important;left:10px!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 20px);z-index:2;margin:0!important}
+/* ===== หน้าแรก: ไม่มีช่องว่างเหนือภาพปก (บางภาษาเว็บใส่ margin-top ให้กล่องครอบ) ===== */
+#kt_content div:has(> div[style*="background-size: 100% auto"]){margin-top:0!important}
 
 }
