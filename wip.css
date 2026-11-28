@@ -1,18 +1,12 @@
-/* ===== MUI RadioGroup เป็นการ์ดตัวเลือก + Chip เลือกช่วงเวลา ===== */
-body .MuiDialogContent-root form .MuiBox-root:has(> .MuiBox-root > fieldset .MuiRadioGroup-root){margin:4px 0 0!important;padding:0!important;width:100%!important;max-width:none!important}
-body .MuiDialogContent-root form .MuiBox-root:has(> fieldset .MuiRadioGroup-root){margin:0!important;padding:16px!important;width:100%!important;max-width:none!important;border:1px solid var(--nd-line);border-radius:14px}
-body .MuiDialogContent-root form fieldset:has(.MuiRadioGroup-root) h6{font-family:inherit!important;font-size:16px!important;font-weight:700!important;color:var(--nd-ink)}
-body .MuiDialogContent-root form fieldset:has(.MuiRadioGroup-root) p.MuiTypography-body2, body .MuiDialogContent-root form fieldset .MuiTypography-caption{font-family:inherit!important;color:var(--nd-muted)!important;font-size:12.5px!important}
-body .MuiDialogContent-root form fieldset > .MuiFormLabel-root{font-family:inherit!important;font-size:13.5px!important;font-weight:600!important;color:var(--nd-text)!important;margin:12px 0 8px}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root > .MuiStack-root{gap:8px!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiFormControlLabel-root{margin:0!important;padding:10px 14px 10px 8px;border:1.5px solid var(--nd-line);border-radius:12px;background:var(--nd-card);transition:border-color .15s, background-color .15s}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiFormControlLabel-root:hover{border-color:color-mix(in oklab, var(--nd-primary) 45%, #fff)}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiFormControlLabel-root:has(.Mui-checked){border-color:var(--nd-primary);background:color-mix(in oklab, var(--nd-primary) 8%, #fff)}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiFormControlLabel-root:has(.Mui-checked) .MuiFormControlLabel-label{color:var(--nd-primary)!important;font-weight:600}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiFormControlLabel-label{font-family:inherit!important;font-size:14.5px!important;color:var(--nd-text)}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadio-root{padding:4px!important;margin-right:6px;color:var(--nd-line-2,#c3c3d3)!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadio-root.Mui-checked{color:var(--nd-primary)!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiRadioGroup-root .MuiStack-root:has(> .MuiChip-root){flex-wrap:wrap;gap:8px!important;padding:4px 0 6px 38px;margin:0!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiChip-root.MuiChip-outlined{height:34px;border-radius:999px!important;border:1.5px solid var(--nd-line)!important;font-family:inherit!important;font-size:13px!important;color:var(--nd-text)!important;background:var(--nd-card)!important;margin:0!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiChip-root.MuiChip-outlined:hover{border-color:color-mix(in oklab, var(--nd-primary) 45%, #fff)!important}
-:is(body .MuiDialog-paper, #kt_content) .MuiChip-root:is(.MuiChip-filled,.MuiChip-colorPrimary){border-radius:999px!important;background:var(--nd-primary)!important;color:#fff!important;border-color:var(--nd-primary)!important;font-family:inherit!important}
+/* ===== /invite: เต็มความกว้าง ===== */
+#kt_content div:has(> .qr-container){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+@media (min-width:900px){
+  #kt_content div:has(> .qr-container){display:grid!important;grid-template-columns:minmax(260px,380px) 1fr;column-gap:40px;align-items:center;align-content:start}
+  #kt_content div:has(> .qr-container) > h2{grid-column:1 / -1}
+  #kt_content div:has(> .qr-container) > .qr-container{grid-column:1;grid-row:2 / span 6;align-self:start}
+  #kt_content div:has(> .qr-container) > :not(h2):not(.qr-container){grid-column:2}
+  #kt_content div:has(> .qr-container) > hr{display:none!important}
+  #kt_content div:has(> .qr-container) > div[style*="justify-content: center"]{justify-content:flex-start!important}
+  #kt_content div:has(> .qr-container) > div[style*="justify-content: center"] > button{max-width:360px}
+  #kt_content div:has(> .qr-container) > div.d-flex{justify-content:flex-start!important;text-align:left}
+}
