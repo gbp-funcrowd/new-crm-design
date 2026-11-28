@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.20.5
+@version        1.20.6
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3501,4 +3501,13 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div.position-relative:has(> h4.select-datetime) > .ml-6{order:4;margin:12px 0 0!important}
 #kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn{order:5;flex:none!important;margin:-12px 0 0!important;padding:24px 16px 16px;background:var(--nd-tint);border-radius:0 0 14px 14px}
 #kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn button{width:100%!important;height:46px!important}
+
+/* ===== mobile table cards: flat inside the page card (beats the generic card-row shadow) ===== */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr, #kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:hover{box-shadow:none!important}
+/* notifications: date as a small brand pill, message label on top so the text gets the full card width */
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-nd-role="main"]{flex:0 0 auto!important;align-self:flex-start;width:auto!important;margin:4px 0 8px!important;padding:4px 12px!important;border-radius:999px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;font-size:var(--nd-fs-sm)!important;font-weight:700!important;line-height:20px!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-nd-role="main"] + td{flex-basis:100%!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px!important;text-align:left!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]::before{max-width:none!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"] *{text-align:left!important}
 }
