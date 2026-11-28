@@ -24,3 +24,33 @@
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn{background:#fff!important;border:1px solid var(--nd-line)!important;height:40px!important;border-radius:12px!important}
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn:active{background:var(--nd-tint)!important}
 }
+
+/* ===== rolesManage: การ์ดในมือถือ ===== */
+@media (max-width:767.98px){
+#kt_content table[style*="--col-role_name-size"]{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+#kt_content table[style*="--col-role_name-size"] > thead{display:none!important}
+#kt_content table[style*="--col-role_name-size"] > tbody{display:grid!important;gap:12px;padding:2px}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr, #kt_content table[style*="--col-role_name-size"] > tbody > tr:hover{display:flex!important;flex-wrap:wrap;align-items:center;gap:0;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm);padding:14px!important;height:auto!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td, #kt_content table[style*="--col-role_name-size"] > tbody > tr:hover > td{display:flex!important;width:auto!important;max-width:none!important;min-width:0!important;border:0!important;padding:0!important;height:auto!important;white-space:normal!important;text-align:left!important;justify-content:flex-start!important;background:transparent!important;position:static!important;box-shadow:none!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td::after{content:none!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="0"]{flex:1 1 100%!important;order:-3}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="0"] p{font-size:15.5px!important;font-weight:700!important;color:var(--nd-text)!important;margin:0!important;text-align:left!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="1"]{flex:1 1 100%!important;order:-2;color:var(--nd-muted);font-size:13px!important;margin-top:2px}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="1"]:empty{display:none!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td:is([data-index="2"],[data-index="3"]){order:-1;margin:8px 6px 0 0!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td:is([data-index="2"],[data-index="3"]) .btn{padding:3px 10px!important;font-size:12px!important;font-weight:600!important;border-radius:999px!important;line-height:1.5!important;min-height:0!important;height:auto!important;box-shadow:none!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="3"] .btn{background:var(--nd-tint-2)!important;color:var(--nd-primary)!important;border:0!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"]){flex:0 0 calc(50% - 4px)!important;flex-direction:column;align-items:flex-start!important;margin-top:12px!important;padding:8px 12px!important;background:var(--nd-tint)!important;border-radius:12px!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="4"]{margin-right:8px!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"])::before{font-size:12px;color:var(--nd-muted);font-weight:500}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="4"]::before{content:"สมาชิก"}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="5"]::before{content:"จำนวนสิทธิ์การเข้าถึง"}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"]) p{margin:0!important;font-size:16px!important;font-weight:700!important;color:var(--nd-text)!important;display:flex;align-items:center;gap:4px}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="4"] svg{font-size:18px!important;color:var(--nd-primary)}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"]{flex:1 1 100%!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid var(--nd-line)!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] > div{display:flex!important;width:100%;gap:8px}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] button{flex:1 1 0;height:38px!important;border-radius:10px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;padding:0!important}
+#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] button svg{font-size:20px!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
+}
