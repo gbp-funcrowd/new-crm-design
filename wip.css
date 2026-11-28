@@ -27,3 +27,11 @@
 #kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiTextField-root{flex:1 1 180px;min-width:0}
 #kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiButton-root{height:44px!important;padding:0 16px!important;font-size:14px!important}
 #kt_content .MuiBox-root:has(> .MuiTextField-root + .MuiTextField-root):has(> .MuiFormControlLabel-root) > .MuiFormControlLabel-root{height:44px;margin:0!important}
+
+/* ===== all data tables (MRT): columns size to content and fill the width instead of fixed pixel sizes ===== */
+@media (min-width:768px){
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"]{width:100%!important;min-width:0!important;table-layout:auto!important}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > :is(thead,tbody,tfoot) > tr > :is(th,td).MuiTableCell-root{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root{white-space:nowrap}
+:is(#kt_content, .MuiDialog-paper) table.MuiTable-root[style*="--col-"] > thead > tr > th.MuiTableCell-root .Mui-TableHeadCell-Content-Wrapper{white-space:nowrap!important;overflow:visible!important;min-width:0!important}
+}
