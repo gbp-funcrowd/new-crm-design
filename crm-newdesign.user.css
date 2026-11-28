@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.13
+@version        1.13.14
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2438,5 +2438,6 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 @media (max-width:767.98px){
   #kt_content div:has(> #mgm-chart) .apexcharts-xaxis-label{font-size:10px!important}
 }
+#kt_content div:has(> #mgm-chart){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
 
 }

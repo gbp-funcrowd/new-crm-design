@@ -2426,3 +2426,4 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 @media (max-width:767.98px){
   #kt_content div:has(> #mgm-chart) .apexcharts-xaxis-label{font-size:10px!important}
 }
+#kt_content div:has(> #mgm-chart){max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
