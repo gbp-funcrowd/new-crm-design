@@ -1,0 +1,11 @@
+/* ==UserStyle==
+@name           CRM Thailand – New Design (iPhone/Userscripts)
+@description    ตัวโหลดดีไซน์ใหม่ ดึงไฟล์ล่าสุดจาก GitHub Pages ทุกครั้งที่เปิดหน้า (ยกเว้น mini POS)
+@version        1.0.0
+@match          https://crm-thailand.getcode.dev/shop/*
+@exclude-match  https://crm-thailand.getcode.dev/shop/*/mini-pos*
+==/UserStyle== */
+@import url("https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.css");
+
+/* เปลี่ยนสีหลักของร้าน: ลบเครื่องหมายคอมเมนต์รอบบรรทัดถัดไป แล้วใส่รหัสสี */
+/* :root{--nd-brand:#5254a3} */
