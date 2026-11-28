@@ -135,3 +135,4 @@
 #kt_content div:has(> div > .order-line + .my-5) > .d-flex.d-md-none button:first-child > div{color:#d93036!important}
 @media (max-width:767.98px){ #kt_content div:has(> div > .order-line + .my-5){padding:0 var(--nd-gutter)!important} }
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div{flex:1 1 auto;min-width:0;width:auto!important;max-width:none!important;white-space:normal!important}
+#kt_content#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="0"]{display:none!important}
