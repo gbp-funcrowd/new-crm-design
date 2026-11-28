@@ -3038,3 +3038,17 @@ body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTableContainer-root::-webk
 body .MuiDialog-paper:has(> .MuiDialogTitle-root) th.MuiTableCell-root{background:var(--nd-tint)!important;font-size:13px!important;font-weight:700!important;color:var(--nd-text)!important;padding:12px 16px!important;border-bottom:1px solid var(--nd-line)!important}
 body .MuiDialog-paper:has(> .MuiDialogTitle-root) td.MuiTableCell-root{font-size:14px!important;padding:12px 16px!important;border-bottom:1px solid var(--nd-line)!important}
 body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root, body .MuiDialog-paper:has(> .MuiDialogTitle-root) .MuiTablePagination-root p{font-size:13px!important}
+
+/* ===== primary buttons: icon + text centered, consistent size ===== */
+#kt_content .btn.btn-primary{min-height:44px;padding:10px 22px!important;min-width:120px;border-radius:12px!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
+#kt_content .btn.btn-primary:has(> svg, > i, > .svg-icon, > p > svg){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+#kt_content .btn.btn-primary > svg, #kt_content .btn.btn-primary > p > svg{width:20px!important;height:20px!important;margin:0!important;flex:none}
+#kt_content .btn.btn-primary > p{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;font-size:inherit!important;font-weight:inherit!important}
+#kt_content .btn.btn-primary.btn-sm, #kt_content .btn.btn-primary.btn-icon{min-width:0;min-height:0;padding:6px 12px!important}
+#kt_content .btn.btn-primary.btn-icon{padding:0!important}
+
+/* ===== thin scrollbars everywhere in the content area ===== */
+#kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller){scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent}
+#kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar{height:6px;width:6px}
+#kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:99px}
+#kt_content *:not(.MuiTabs-hideScrollbar, .MuiTabs-scroller)::-webkit-scrollbar-track{background:transparent}
