@@ -36,3 +36,35 @@
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-packLimit-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-packLimit-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
 }
+
+/* ===== orderManagement: การ์ดในมือถือ ===== */
+@media (max-width:767.98px){
+#kt_content table[style*="--col-orderId-size"]{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+#kt_content table[style*="--col-orderId-size"] > thead{display:none!important}
+#kt_content table[style*="--col-orderId-size"] > tbody{display:grid!important;gap:12px;padding:2px}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr{display:flex!important;flex-wrap:wrap;align-items:center;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm);padding:12px 14px!important;gap:0 10px;height:auto!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td{display:flex!important;width:auto!important;max-width:none!important;min-width:0!important;border:0!important;padding:0!important;height:auto!important;white-space:normal!important;font-size:13.5px!important;text-align:left!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="0"]{order:-3;flex:none!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="0"] img{margin:0!important;width:28px;height:28px}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="3"]{order:-2;flex:1 1 0!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="3"] p{font-size:14.5px!important;font-weight:700!important;color:var(--nd-text)!important;margin:0!important;word-break:break-all}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="2"]{order:-1;flex:none!important;padding:4px 10px!important;border-radius:999px;background:var(--nd-tint)!important;color:var(--nd-primary)!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"],[data-index="6"],[data-index="7"],[data-index="8"],[data-index="9"]){flex:0 0 calc(50% - 5px)!important;width:calc(50% - 5px)!important;flex-direction:column;gap:1px;border-top:1px dashed var(--nd-line)!important;padding:8px 0!important;font-weight:600;color:var(--nd-text);word-break:break-word}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td:is([data-index="4"],[data-index="5"],[data-index="6"],[data-index="7"],[data-index="8"],[data-index="9"])::before{color:var(--nd-muted);font-size:12px;font-weight:500}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="5"]{margin-top:10px}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="4"]{margin-top:10px}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="4"]:empty::after{content:"—";color:var(--nd-muted)}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="9"]{color:var(--nd-primary)!important;font-size:16px!important;font-weight:700!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"]{order:99;flex:1 1 100%!important;width:100%!important;border-top:1px solid var(--nd-line)!important;margin-top:4px;padding:10px 0 0!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] > .d-flex{width:100%;gap:8px}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn{flex:1 1 0;width:auto!important;height:36px!important;border-radius:10px!important;background:var(--nd-tint)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn:first-child::after{content:"จัดการ";font-size:13px;font-weight:600;color:var(--nd-primary)}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-orderId-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-orderId-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="4"]::before{content:"สาขา"}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="5"]::before{content:"วันเวลา"}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="6"]::before{content:"ชื่อ"}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="7"]::before{content:"เบอร์โทรศัพท์"}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="8"]::before{content:"จำนวน"}
+#kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="9"]::before{content:"ราคาสุทธิ"}
+}
