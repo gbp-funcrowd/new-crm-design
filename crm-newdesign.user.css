@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.12
+@version        1.13.13
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2421,7 +2421,7 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 #kt_content .apexcharts-canvas:has(.apexcharts-bar-series) .apexcharts-legend-marker path{fill:color-mix(in oklab, var(--nd-primary) 55%, #fff)!important;stroke:none!important}
 #kt_content .apexcharts-legend-marker{margin-right:6px!important}
 #kt_content div:has(> #mgm-chart){display:flex;flex-direction:column;gap:14px}
-#kt_content #mgm-chart{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important;padding:18px 16px 10px!important;margin:0!important}
+#kt_content #mgm-chart{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:none!important;padding:18px 16px 10px!important;margin:0!important}
 #kt_content #mgm-chart > .d-flex > h3{font-size:18px;font-weight:700;color:var(--nd-ink);margin:0}
 #kt_content div:has(> #mgm-chart) > div:has(> h1){margin-top:10px}
 #kt_content div:has(> #mgm-chart) > div > h1{font-size:18px!important;font-weight:700;color:var(--nd-ink);margin:0!important}
