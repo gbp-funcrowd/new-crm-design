@@ -185,3 +185,7 @@
 #kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2) h2{font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important;margin-bottom:4px!important}
 #kt_content .card:has(table[style*="--col-group_name-size"]) .card-body > div:has(> div > div > h2) span{font-size:13px;color:var(--nd-muted)}
 #kt_content .card:has(table[style*="--col-group_name-size"]) > button[style*="width: 120px"]{font-size:14.5px!important}
+@media (max-width:767.98px){
+#kt_content table[style*="--col-group_name-size"] > tbody > tr > td:is([data-index="2"],[data-index="4"],[data-index="5"]){align-self:stretch!important;justify-content:flex-start!important}
+#kt_content .card:has(table[style*="--col-group_name-size"]) .card-footer .btn-warning{width:100%;height:44px;border-radius:12px!important}
+}
