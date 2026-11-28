@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.15.0
+// @version      1.15.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -378,7 +378,8 @@
     const hr = h.getBoundingClientRect();
     const line = Math.min(hr.height, 30);
     const cy = hr.top + line / 2;
-    let row = h;
+    // เริ่มจากกล่องที่ครอบชื่อหน้า (ชื่อหน้าเองอาจกว้างเกิน 60% เพราะมี padding เผื่อปุ่ม แล้วปุ่มจะไปติดท้ายชื่อแทนที่จะชิดขวา)
+    let row = h.parentElement && h.parentElement !== content ? h.parentElement : h;
     while (row.parentElement && row.parentElement !== content && row.getBoundingClientRect().width < cr.width * 0.6) row = row.parentElement;
     const rr = row.getBoundingClientRect();
     let ny = 0;
