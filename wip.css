@@ -68,3 +68,25 @@
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="8"]::before{content:"จำนวน"}
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="9"]::before{content:"ราคาสุทธิ"}
 }
+
+/* ===== MUI Dialog ทั่วไป (portal นอก #root): ปุ่ม ช่องกรอก หัวข้อ ===== */
+body .MuiDialog-root .MuiDialogTitle-root{font-family:inherit!important;font-size:18px!important;font-weight:700!important;color:var(--nd-text)!important;padding:20px 20px 4px!important}
+body .MuiDialog-root .MuiDialogContent-root{padding:8px 20px 12px!important}
+body .MuiDialog-root .MuiDialogContent-root > .MuiAutocomplete-root.my-6{margin:12px 0 8px!important}
+body .MuiDialog-root .MuiOutlinedInput-root{border-radius:12px!important;background:#fff;font-family:inherit!important;min-height:48px}
+body .MuiDialog-root .MuiOutlinedInput-notchedOutline{border-color:var(--nd-line-2)!important;border-radius:12px!important}
+body .MuiDialog-root .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline{border-color:var(--nd-primary-2)!important}
+body .MuiDialog-root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline{border-color:var(--nd-primary)!important;border-width:2px!important}
+body .MuiDialog-root .MuiInputLabel-root{font-family:inherit!important;color:var(--nd-muted)!important}
+body .MuiDialog-root .MuiInputLabel-root.Mui-focused{color:var(--nd-primary)!important}
+body .MuiDialog-root .MuiAutocomplete-popupIndicator,body .MuiDialog-root .MuiAutocomplete-clearIndicator{color:var(--nd-primary)!important}
+body .MuiDialog-root .MuiDialogActions-root{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;padding:12px 20px 20px!important}
+body .MuiDialog-root .MuiDialogActions-root > :not(:first-child){margin:0!important}
+body .MuiDialog-root .MuiDialogActions-root > .MuiButton-root{min-height:46px;border-radius:14px!important;font-family:inherit!important;font-size:15px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+body .MuiDialog-root .MuiDialogActions-root > .MuiButton-contained{background:var(--nd-grad)!important;color:#fff!important}
+body .MuiDialog-root .MuiDialogActions-root > .MuiButton-contained.Mui-disabled{opacity:.5}
+body .MuiDialog-root .MuiDialogActions-root > :is(.MuiButton-text,.MuiButton-outlined){order:-1;background:#fff!important;color:var(--nd-text)!important;border:1.5px solid var(--nd-line-2)!important}
+body .MuiAutocomplete-popper .MuiAutocomplete-paper{border-radius:14px!important;box-shadow:var(--nd-shadow)!important;font-family:inherit!important;margin-top:6px}
+body .MuiAutocomplete-popper .MuiAutocomplete-option{font-family:inherit!important;min-height:44px!important}
+body .MuiAutocomplete-popper .MuiAutocomplete-option[aria-selected="true"],body .MuiAutocomplete-popper .MuiAutocomplete-option.Mui-focused{background:var(--nd-tint)!important}
+body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-popper .MuiAutocomplete-loading{font-family:inherit!important;color:var(--nd-muted)}
