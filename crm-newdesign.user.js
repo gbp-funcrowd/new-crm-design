@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.1.0
+// @version      1.2.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -61,6 +61,64 @@
       link.href = 'https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.css?v=' + Math.floor(Date.now() / 600000);
       (document.head || document.documentElement).appendChild(link);
     });
+
+
+  // ===== แถบเมนูลัดด้านล่าง (หน้าสถิติ) สร้างด้วย JS: ใช้ได้แม้เมนูข้างยังไม่ได้กางกลุ่ม =====
+  const TABS = [
+    ['main', 'ภาพรวม', '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'],
+    ['point', 'คะแนน', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'],
+    ['coupon', 'คูปอง', '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 2"/>'],
+    ['package', 'แพ็กเกจ', '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'],
+    ['promotion', 'โปรโมชั่น', '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/>'],
+    ['wallet', 'วอลเล็ต', '<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3"/><circle cx="16" cy="13.5" r="1"/>'],
+    ['sales', 'ยอดขาย', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  ];
+  const BAR_CSS = '#nd-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:1040;display:flex;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(0,0,0,.08);box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);padding:0 0 env(safe-area-inset-bottom);font-family:inherit}' +
+    '#nd-tabbar a{flex:1 1 0;min-width:0;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#6b6f93;font-size:10.5px;font-weight:600;-webkit-tap-highlight-color:transparent}' +
+    '#nd-tabbar a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
+    '#nd-tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}' +
+    '#nd-tabbar a.on{color:var(--nd-primary,#5254a3)}' +
+    '#nd-tabbar a.on svg{background:color-mix(in srgb,var(--nd-primary,#5254a3) 14%,transparent);border-radius:10px;padding:3px 9px;width:40px;height:28px;box-sizing:border-box}' +
+    'html.nd-tabbar-on #kt_content{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}' +
+    'html.nd-tabbar-on #kt_scrolltop{bottom:calc(84px + env(safe-area-inset-bottom))!important}' +
+    '@media (min-width:992px){#nd-tabbar{display:none!important}html.nd-tabbar-on #kt_content{padding-bottom:0!important}}';
+  const RE = /^\/shop\/(\d+)\/admin\/statistics\/(main|point|coupon|package|promotion|wallet|sales)\/?$/;
+  let bar, lastPath = '';
+  const go = (href) => {
+    const side = document.querySelector('#kt_aside a[href$="' + href.replace(/^https?:\/\/[^/]+/, '') + '"]');
+    if (side) { side.click(); return; }
+    history.pushState({}, '', href);
+    dispatchEvent(new PopStateEvent('popstate'));
+    setTimeout(() => { if (!document.querySelector('#kt_content')) location.href = href; }, 800);
+  };
+  const syncBar = () => {
+    const path = location.pathname;
+    if (path === lastPath && (!bar || bar.isConnected)) return;
+    lastPath = path;
+    const m = path.match(RE);
+    if (!m) { if (bar) bar.remove(); document.documentElement.classList.remove('nd-tabbar-on'); return; }
+    if (!document.getElementById('nd-tabbar-css')) {
+      const st = document.createElement('style'); st.id = 'nd-tabbar-css'; st.textContent = BAR_CSS; document.head.appendChild(st);
+    }
+    if (!bar || !bar.isConnected) {
+      bar = document.createElement('nav'); bar.id = 'nd-tabbar'; bar.setAttribute('aria-label', 'เมนูลัดสถิติ');
+      TABS.forEach(([key, label, icon]) => {
+        const a = document.createElement('a');
+        a.href = '/shop/' + m[1] + '/admin/statistics/' + key;
+        a.dataset.key = key;
+        const sideText = document.querySelector('#kt_aside a[href$="/admin/statistics/' + key + '"] .menu-text');
+        a.innerHTML = '<svg viewBox="0 0 24 24">' + icon + '</svg><span></span>';
+        a.querySelector('span').textContent = (sideText && sideText.textContent.trim()) || label;
+        a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href')); });
+        bar.appendChild(a);
+      });
+      document.body.appendChild(bar);
+    }
+    bar.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.dataset.key === m[2]));
+    document.documentElement.classList.add('nd-tabbar-on');
+  };
+  const startBar = () => { syncBar(); setInterval(syncBar, 400); };
+  if (document.body) startBar(); else document.addEventListener('DOMContentLoaded', startBar, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
