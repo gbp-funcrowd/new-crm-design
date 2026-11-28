@@ -2,6 +2,6 @@
 #kt_header .col-sm.d-flex.justify-content-end:has(#kt_quick_user_toggle){gap:14px!important;align-items:center}
 #kt_header .col-sm.d-flex.justify-content-end:has(#kt_quick_user_toggle) > #kt_quick_user_toggle{margin-left:4px!important}
 #kt_aside .menu-nav > .menu-item{margin:0!important;padding:0!important}
-#kt_aside .menu-nav > .menu-item > .menu-link{min-height:40px!important;padding-top:6px!important;padding-bottom:6px!important}
-#kt_aside .menu-nav > .menu-item + .menu-item{margin-top:2px!important}
+#kt_aside .menu-nav > .menu-item > .menu-link{min-height:38px!important;padding-top:5px!important;padding-bottom:5px!important;margin:0!important}
+#kt_aside .menu-nav > .menu-item + .menu-item{margin-top:0!important}
 #kt_aside .menu-nav .menu-submenu .menu-item > .menu-link{min-height:36px!important;padding-top:4px!important;padding-bottom:4px!important}
