@@ -144,7 +144,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 
 /* ===== หน้ารายละเอียดสินค้า (shopProduct/<id>) แบบแอปในมือถือ ===== */
 @media (max-width:767.98px){
-#kt_content div:has(> .card-toolbar + .center-content){position:relative;padding-top:0!important}
+#kt_content div:has(> .card-toolbar + .center-content){position:relative;padding:0!important;margin-top:-4px}
 #kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar{position:absolute;top:12px;left:var(--nd-gutter,16px);z-index:5;margin:0!important}
 #kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar > div{margin:0!important}
 #kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar .btn{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;border:0!important}
