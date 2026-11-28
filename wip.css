@@ -1,7 +1,7 @@
 /* ===== MUI Dialog ฟอร์มแบบมี DialogTitle (เช่น สร้างกลุ่มใหม่) ===== */
 body .MuiDialog-paper:has(.MuiDialogContent-root form){border-radius:var(--nd-radius)!important;padding:8px 8px 16px!important;box-shadow:0 30px 80px -20px rgba(20,20,60,.45)!important}
 body .MuiDialog-paper:has(.MuiDialogContent-root form) > .MuiDialogTitle-root{font-family:inherit!important;font-size:20px!important;font-weight:700!important;color:var(--nd-ink);padding:20px 20px 4px!important}
-body .MuiDialog-paper .MuiDialogContent-root:has(form)[style*="height: 68vh"]{height:auto!important;max-height:72vh;padding:12px 20px 4px!important}
+body .MuiDialog-paper .MuiDialogContent-root:has(form)[style*="height: 68vh"]{height:auto!important;max-height:none!important;padding:12px 20px 4px!important}
 body .MuiDialogContent-root form .form-group.row{display:flex!important;flex-direction:column;width:100%!important;margin:0 0 16px!important}
 body .MuiDialogContent-root form .form-group.row > label{flex:none!important;max-width:none!important;width:auto!important;padding:0!important;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--nd-text)}
 body .MuiDialogContent-root form .form-group.row > [class*="col-"]{flex:none!important;max-width:none!important;width:100%!important;padding:0!important}
@@ -23,3 +23,4 @@ body .MuiDialogContent-root form > div[style*="justify-content: flex-end"], body
 body .MuiDialogContent-root form > div[style*="justify-content: flex-end"] > button, body .MuiDialogContent-root:has(form) > div[style*="justify-content: flex-end"] > button{width:auto!important;min-width:110px;height:44px!important;padding:0 20px!important;border-radius:12px!important;border:0!important;font-weight:600;box-shadow:none!important}
 body .MuiDialogContent-root form > div[style*="justify-content: flex-end"] > button:first-child, body .MuiDialogContent-root:has(form) > div[style*="justify-content: flex-end"] > button:first-child{background:var(--nd-tint)!important;color:var(--nd-text)!important}
 body .MuiDialogContent-root form > div[style*="justify-content: flex-end"] > button:last-child, body .MuiDialogContent-root:has(form) > div[style*="justify-content: flex-end"] > button:last-child{background:var(--nd-grad)!important;color:#fff!important}
+body .MuiDialog-paper .MuiDialogContent-root[style*="height: 68vh"] > div:has(> form){height:auto!important;max-height:none!important}
