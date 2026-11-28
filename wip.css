@@ -1,8 +1,6 @@
 
-/* ===== sidebar sub-items: hover/active pill sits inside the dark panel ===== */
-#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link{margin:1px 8px!important;padding-left:46px!important;border-radius:10px!important}
-#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::before{left:25px!important}
-#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link::after{left:22px!important}
-#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link:hover{background:rgba(255,255,255,.07)!important}
-#kt_aside#kt_aside .menu-nav > li.menu-item-active:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link{background:rgba(255,255,255,.14)!important;box-shadow:inset 3px 0 0 #fff!important}
-#kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link .nd-pin{right:6px}
+/* ===== header with title + tabs underneath (rolesManage): icon & buttons align to the title line ===== */
+#kt_content#kt_content .card-header:has(> .card-title > div > .mt-2){align-items:flex-start!important}
+#kt_content#kt_content .card-header > .card-title:has(> div > .mt-2){align-items:flex-start!important}
+#kt_content#kt_content .card-header > .card-title:has(> div > .mt-2) > div{padding-top:7px}
+#kt_content#kt_content .card-header:has(> .card-title > div > .mt-2) > .card-toolbar{align-self:flex-start!important;margin-top:0!important}
