@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.26
+@version        1.14.0
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2654,5 +2654,8 @@ body .MuiDialog-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{backg
 #kt_content#kt_content .setting-page table[style*="--col-sentTo-size"] > tbody > tr > td.MuiTableCell-root:nth-child(4):has(> .d-flex:empty){display:none!important}
 #kt_content .setting-page table[style*="--col-sentTo-size"] td[data-index="3"] .d-flex{justify-content:flex-start}
 }
+/* ===== ทุกหน้าเต็มความกว้าง (ผู้ใช้ขอ 2026-11-28) ===== */
+:root, :root:root, body, body:has(#kt_content img.main-page-icon){--nd-col:100%!important}
+#kt_content#kt_content div:has(> .center-content + .ql-editor.my-4) > *{max-width:none!important}
 
 }
