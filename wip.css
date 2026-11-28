@@ -7,7 +7,7 @@
 /* ===== MUI switches: one consistent toggle everywhere (off = soft gray track, on = theme color) ===== */
 #kt_content .MuiSwitch-root{width:58px!important;height:38px!important;padding:9px 10px!important;overflow:visible!important}
 #kt_content .MuiSwitch-root .MuiSwitch-track{border-radius:999px!important;opacity:1!important;background:#cfd2de!important;transition:background .2s}
-#kt_content .MuiSwitch-root .MuiSwitch-switchBase{padding:11px 12px!important;color:#fff!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase{padding:11px 10px!important;color:#fff!important}
 #kt_content .MuiSwitch-root .MuiSwitch-thumb{width:16px!important;height:16px!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
 #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked{transform:translateX(18px)!important}
 #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track{background:var(--nd-primary)!important;opacity:1!important}
