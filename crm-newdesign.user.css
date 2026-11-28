@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.16.12
+@version        1.16.13
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2996,5 +2996,14 @@ body .MuiDialog-paper:has(> .p-5 > h3 + form) > .p-5 > form > div:last-child > .
 #kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link:hover{background:rgba(255,255,255,.07)!important}
 #kt_aside#kt_aside .menu-nav > li.menu-item-active:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link{background:rgba(255,255,255,.14)!important;box-shadow:inset 3px 0 0 #fff!important}
 #kt_aside#kt_aside .menu-nav > li.menu-item:not(.nd-pin-item):has(> a.menu-link > .menu-text:first-child) > a.menu-link .nd-pin{right:6px}
+
+/* ===== header with title + tabs underneath (rolesManage): icon & buttons align to the title line ===== */
+#kt_content#kt_content .card-header:has(> .card-title > div > .mt-2){align-items:flex-start!important}
+#kt_content#kt_content .card-header > .card-title:has(> div > .mt-2){align-items:flex-start!important}
+#kt_content#kt_content .card-header > .card-title:has(> div > .mt-2) > div{padding-top:7px}
+#kt_content#kt_content .card-header:has(> .card-title > div > .mt-2) > .card-toolbar{align-self:flex-start!important;margin-top:0!important}
+
+/* ===== minimized sidebar: hide sub-items (old rule used nested :has and never matched) ===== */
+body.aside-minimize:not(.aside-minimize-hover) #kt_aside .menu-nav > li.menu-item:has(> a.menu-link > .menu-text:first-child), body.aside-minimize:not(.aside-minimize-hover) #kt_aside .menu-nav > :is(#nd-pins-head, li.nd-pin-item, #nd-pins-sep){display:none!important}
 
 }
