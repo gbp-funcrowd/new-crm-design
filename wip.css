@@ -1,3 +1,7 @@
 
 /* ===== shop-setting: QR / external tabs used extra side padding ===== */
 #kt_content#kt_content .setting-page:has(> .card.card-custom) > :is(.MuiTabs-root,.card.card-custom){margin-left:0!important;margin-right:0!important}
+/* language picker chips: same size, active one not stretched */
+#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary){gap:8px}
+#kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm{display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;min-width:0!important;width:auto!important;padding:0 16px!important;margin:0!important;border-radius:999px!important;font-size:13.5px!important;line-height:1!important;flex:none!important}
+#kt_content#kt_content .d-flex.flex-wrap.mb-2:has(> .btn-sm.btn-outline-secondary) > .btn.btn-sm.btn-outline-secondary{background:var(--nd-card)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
