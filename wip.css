@@ -24,6 +24,9 @@
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn{background:#fff!important;border:1px solid var(--nd-line)!important;height:40px!important;border-radius:12px!important}
 #kt_content table[style*="--col-orderId-size"] > tbody > tr > td[data-index="1"] .btn:active{background:var(--nd-tint)!important}
 }
+@media (max-width:767.98px){
+#kt_content#kt_content table[style*="--col-orderId-size"] > tbody > tr > td.MuiTableCell-root{border-bottom:0!important;border-top:0!important}
+}
 
 /* ===== rolesManage: การ์ดในมือถือ ===== */
 @media (max-width:767.98px){
@@ -53,4 +56,8 @@
 #kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"] button svg{font-size:20px!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
 .MuiPaper-root:has(> .MuiTableContainer-root > #kt_content table[style*="--col-role_name-size"]){background:transparent!important;box-shadow:none!important;border:0!important}
+}
+@media (max-width:767.98px){
+#kt_content#kt_content table[style*="--col-role_name-size"] > tbody > tr > td.MuiTableCell-root:not([data-index="6"]){border-bottom:0!important;border-top:0!important}
+#kt_content#kt_content table[style*="--col-role_name-size"] > tbody > tr > td[data-index="6"].MuiTableCell-root{border-bottom:0!important}
 }
