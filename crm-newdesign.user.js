@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.9.1
+// @version      1.10.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -208,6 +208,53 @@
   };
   const startCard = () => { syncCard(); setInterval(syncCard, 500); };
   if (document.body) startCard(); else document.addEventListener('DOMContentLoaded', startCard, { once: true });
+
+  // ไอคอนเมนูหน้าชื่อหน้า: ใช้ไอคอนของเมนูข้างที่กำลังเปิดอยู่
+  const ICON_CSS = '[data-nd-ic]{display:flex!important;align-items:center;gap:12px}' +
+    '[data-nd-ic]::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--nd-primary,#5254a3) 12%,#fff) var(--nd-ic-img) center/22px 22px no-repeat}' +
+    '@media (max-width:767.98px){[data-nd-ic]::before{width:34px;height:34px;border-radius:10px;background-size:19px 19px}}';
+  let icCache = { key: '', url: '' };
+  const menuIconUrl = () => {
+    const here = location.pathname.replace(/\/$/, '');
+    const link = [...document.querySelectorAll('#kt_aside a.menu-link[href]')].find((a) => { try { return new URL(a.href).pathname.replace(/\/$/, '') === here; } catch (e) { return false; } });
+    const li = (link && link.closest('li')) || document.querySelector('#kt_aside li.menu-item-active');
+    let store = {}; try { store = JSON.parse(localStorage.getItem('nd_title_icons') || '{}'); } catch (e) {}
+    const remember = (u) => { if (u && store[here] !== u) { store[here] = u; try { localStorage.setItem('nd_title_icons', JSON.stringify(store)); } catch (e) {} } return u; };
+    if (!li) return store[here] || '';
+    let n = li, svg = li.querySelector(':scope > .menu-link svg');
+    while (!svg && (n = n.previousElementSibling)) {
+      if (n.querySelector(':scope > a.menu-link[href]')) continue;
+      svg = n.querySelector(':scope > .menu-link svg');
+    }
+    if (!svg) return store[here] || '';
+    const key = location.pathname + '|' + svg.innerHTML.length;
+    if (icCache.key === key) return remember(icCache.url);
+    const c = svg.cloneNode(true);
+    c.querySelectorAll('style').forEach((x) => x.remove());
+    c.removeAttribute('class'); c.removeAttribute('id'); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const col = (getComputedStyle(document.documentElement).getPropertyValue('--nd-primary') || '').trim();
+    const probe = document.createElement('span'); probe.style.color = col || '#5254a3'; document.body.appendChild(probe);
+    const rgb = getComputedStyle(probe).color; probe.remove();
+    c.querySelectorAll('path, circle, rect, polygon, polyline, ellipse, line').forEach((x) => { x.removeAttribute('class'); if (x.getAttribute('fill') !== 'none') x.setAttribute('fill', rgb); if (x.getAttribute('stroke') && x.getAttribute('stroke') !== 'none') x.setAttribute('stroke', rgb); });
+    const url = 'url("data:image/svg+xml,' + encodeURIComponent(c.outerHTML).replace(/'/g, '%27') + '")';
+    icCache = { key, url };
+    return remember(url);
+  };
+  const syncIcon = () => {
+    const content = document.getElementById('kt_content');
+    const old = content && content.querySelector('[data-nd-ic]');
+    if (!content) return;
+    if (!document.getElementById('nd-icon-css')) { const st = document.createElement('style'); st.id = 'nd-icon-css'; st.textContent = ICON_CSS; document.head.appendChild(st); }
+    const cr = content.getBoundingClientRect();
+    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+    const url = h ? menuIconUrl() : '';
+    if (old && (old !== h || !url)) { old.removeAttribute('data-nd-ic'); old.style.removeProperty('--nd-ic-img'); }
+    if (!h || !url) return;
+    if (!h.hasAttribute('data-nd-ic')) h.setAttribute('data-nd-ic', '');
+    if (h.style.getPropertyValue('--nd-ic-img') !== url) h.style.setProperty('--nd-ic-img', url);
+  };
+  const startIcon = () => { syncIcon(); setInterval(syncIcon, 600); };
+  if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';
