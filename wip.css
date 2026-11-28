@@ -136,3 +136,6 @@
 @media (max-width:767.98px){ #kt_content div:has(> div > .order-line + .my-5){padding:0 var(--nd-gutter)!important} }
 #kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="1"] > div > div{flex:1 1 auto;min-width:0;width:auto!important;max-width:none!important;white-space:normal!important}
 #kt_content#kt_content table[style*="--col-unitPrice-size"] > tbody > tr > td[data-index="0"]{display:none!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child){width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex > div > .p2.fw-600{padding-left:0!important}
+#kt_content div:has(> div > .order-line + .my-5) > div:not(.d-flex):not(:last-child) > .d-flex > div{width:100%}
