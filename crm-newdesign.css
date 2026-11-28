@@ -1,15 +1,29 @@
 
 
-/* ===== การ์ดตารางบนมือถือ: รูป / QR ในตารางแสดงเต็มความกว้างการ์ด (1.18.1) ===== */
-@media (max-width:767.98px){
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"]){order:-1;flex:1 1 100%!important;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-top:0!important;padding:8px 0 4px!important;text-align:center!important}
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"])::before{content:none!important;display:none!important}
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:not([data-nd-role="act"]) img:not(button *, .btn *, .main-page-icon){display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:220px!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important;background:var(--nd-tint);margin:0 auto!important}
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root > canvas{display:block!important;width:160px!important;height:160px!important;max-width:100%;border-radius:12px;border:1px solid var(--nd-line);padding:6px;background:#fff;box-sizing:border-box}
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:has(> canvas) > .MuiIconButton-root{width:auto!important;height:36px!important;padding:0 14px!important;border-radius:10px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important}
-/* การ์ดที่มีรูป: ไม่ต้องเว้นบนเยอะ */
-#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:has(> td:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"])){padding-top:12px!important}
-/* รูปพรีวิวในฟอร์ม (โลโก้ / ภาพปก ฯลฯ) ไม่ล้นจอ */
-#kt_content .form-group img:not(.main-page-icon){max-width:100%!important;height:auto;object-fit:contain}
-#kt_content .form-group > div > img[alt="cover"]{width:100%!important;max-height:220px}
+/* ===== Loading motion (1.19.0): ปิดเองเมื่อเครื่องตั้งลดการเคลื่อนไหว ===== */
+@keyframes nd-fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nd-fadein{from{opacity:0}to{opacity:1}}
+@keyframes nd-shimmer{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes nd-bar{0%{transform:translateX(-100%) scaleX(.3)}50%{transform:translateX(20%) scaleX(.6)}100%{transform:translateX(110%) scaleX(.3)}}
+/* แถบโหลดด้านบน (ตัวโหลด 1.14.0 ติด html.nd-busy ระหว่างดึงข้อมูล) */
+#nd-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .25s ease .1s}
+#nd-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--nd-primary) 30%,color-mix(in oklch,var(--nd-primary),#fff 35%) 70%,transparent);transform-origin:left;transform:translateX(-100%)}
+html.nd-busy #nd-bar{opacity:1;transition-delay:.15s}
+html.nd-busy #nd-bar::before{animation:nd-bar 1.1s ease-in-out infinite}
+/* Skeleton ของ MUI: ระยิบโทนแบรนด์ */
+.MuiSkeleton-root{background:linear-gradient(90deg,var(--nd-tint) 25%,var(--nd-tint-2,color-mix(in srgb,var(--nd-primary) 12%,#fff)) 50%,var(--nd-tint) 75%)!important;background-size:200% 100%!important;border-radius:8px!important}
+.MuiSkeleton-root::after{display:none!important}
+/* แถบโหลดในตาราง (MRT) โทนแบรนด์ */
+#kt_content .MuiLinearProgress-root.MuiLinearProgress-indeterminate{height:3px!important;border-radius:3px;background:var(--nd-tint)!important}
+#kt_content .MuiLinearProgress-indeterminate .MuiLinearProgress-bar{background:var(--nd-primary)!important;border-radius:3px}
+#kt_content .MuiCircularProgress-root{color:var(--nd-primary)!important}
+@media (prefers-reduced-motion:no-preference){
+/* เปลี่ยนหน้า: เนื้อหาเลื่อนขึ้นจางเข้า (fill backwards ไม่ทิ้ง transform ค้าง) */
+#kt_content > :not(#nd-back):not(script):not(style){animation:nd-fadein .3s ease backwards}
+#kt_content .card:not(.card .card):not(.modal .card), #kt_content .MuiPaper-root:has(> .MuiTableContainer-root){animation:nd-fadeup .4s cubic-bezier(.2,.7,.2,1) backwards}
+.MuiSkeleton-root{animation:nd-shimmer 1.3s linear infinite!important}
+/* ปุ่มยุบเล็กน้อยตอนกด */
+:is(#kt_content,#kt_header,#kt_header_mobile,#kt_aside,.MuiDialog-root,.swal2-container) :is(button,.btn,a.menu-link,.MuiButtonBase-root):not(:disabled){transition:scale .12s ease,filter .15s ease,background-color .15s ease,box-shadow .15s ease}
+:is(#kt_content,#kt_header,#kt_header_mobile,#kt_aside,.MuiDialog-root,.swal2-container) :is(button,.btn,a.menu-link,.MuiButtonBase-root):not(:disabled):active{scale:.96}
 }
+@media (prefers-reduced-motion:reduce){#nd-bar{display:none!important}}
