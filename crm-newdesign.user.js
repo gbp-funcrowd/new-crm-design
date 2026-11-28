@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.11.0
+// @version      1.11.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
@@ -377,14 +377,15 @@
     let row = h;
     while (row.parentElement && row.parentElement !== content && row.getBoundingClientRect().width < cr.width * 0.6) row = row.parentElement;
     const rr = row.getBoundingClientRect();
+    let ny = 0;
     let right = row.hasAttribute('data-nd-back-title') ? rr.right : rr.right - (parseFloat(getComputedStyle(row).paddingRight) || 0);
     right = Math.min(right, cr.right - 20);
     (row.parentElement && row.parentElement !== content ? row.parentElement : row).querySelectorAll('button, a.btn, .btn').forEach((el) => {
       if (el === btn || !el.offsetParent) return;
       const r = el.getBoundingClientRect();
-      if (r.left > hr.left + 40 && Math.abs(r.top + r.height / 2 - cy) < 26) right = Math.min(right, r.left - 12);
+      if (r.left > hr.left + 40 && Math.abs(r.top + r.height / 2 - cy) < 30 && r.left - 12 < right) { right = r.left - 12; ny = r.top + r.height / 2; }
     });
-    btn.style.top = Math.round(cy - 18 - cr.top) + 'px';
+    btn.style.top = Math.round((ny || cy) - (btn.offsetHeight || 36) / 2 - cr.top) + 'px';
     btn.style.left = Math.round(right - btn.offsetWidth - cr.left) + 'px';
   };
   const syncBack = () => {
