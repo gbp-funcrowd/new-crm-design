@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.3
+@version        1.13.4
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2334,5 +2334,20 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 #kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"]){flex-direction:row!important;gap:6px!important}
 #kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"])::before{order:2}
 }
+
+/* ===== ฟอร์มแพ็กเกจ: หน่วยท้ายช่องตัวเลข ===== */
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])){position:relative}
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])) > input{padding-right:56px!important}
+#kt_content form.form:has(input[name="numberOfUses"]) :is(.form-group:has(> input[name="originalPrice"]),.form-group:has(> input[name="specialPrice"]),.form-group:has(> input[name="point"]),.form-group:has(> input[name="numberOfUses"]),.form-group:has(> input[name="limitOfUsesPerDayPerUser"]),.form-group:has(> input[name="limitOfUsesPerMonthPerUser"]),.form-group:has(> input[name="limit"]),.form-group:has(> input[name="limitOfPurchasePerUser"]),.form-group:has(> input[name="limitOfPurchasePerDayPerUser"]),.form-group:has(> input[name="limitOfPurchasePerMonthPerUser"]))::after{position:absolute;right:14px;bottom:0;height:44px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--nd-muted);pointer-events:none}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="originalPrice"])::after{content:"บาท"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="specialPrice"])::after{content:"บาท"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="point"])::after{content:"คะแนน"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="numberOfUses"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfUsesPerDayPerUser"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfUsesPerMonthPerUser"])::after{content:"ครั้ง"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limit"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerUser"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerDayPerUser"])::after{content:"สิทธิ์"}
+#kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])::after{content:"สิทธิ์"}
 
 }
