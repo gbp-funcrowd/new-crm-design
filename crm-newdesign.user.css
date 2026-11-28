@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.1
+@version        1.13.2
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2280,5 +2280,43 @@ body:has(#kt_content img.main-page-icon) #kt_content > .d-flex > div[style*="z-i
 body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size: 100% auto"]{aspect-ratio:auto!important;height:clamp(260px, 26vw, 420px)!important;background-position:center!important}
 #kt_content ul:has(> li img.main-page-icon){grid-template-columns:repeat(auto-fill, minmax(170px, 1fr))!important}
 }
+
+/* ===== ตาราง MRT ทั่วไป: สถานะว่าง ===== */
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan]{padding:36px 16px 40px!important;text-align:center!important;border:0!important;background:radial-gradient(circle 38px at 50% 68px, var(--nd-tint-2) 97%, transparent 100%) no-repeat!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan] > p{display:flex!important;flex-direction:column;align-items:center;gap:12px;margin:0!important;padding:0!important;font-size:0!important;font-style:normal!important;color:var(--nd-muted)!important;max-width:none!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan] > p::before{content:"";width:44px;height:44px;margin:10px 0 8px;background:var(--nd-primary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3z'/%3E%3Cpath d='M3 7l3-4h12l3 4M9 12h6'/%3E%3C/svg%3E") center/40px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3z'/%3E%3Cpath d='M3 7l3-4h12l3 4M9 12h6'/%3E%3C/svg%3E") center/40px no-repeat}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan] > p::after{content:"ยังไม่มีข้อมูล";font-size:14px;font-weight:500;margin-top:6px}
+@media (max-width:767.98px){
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table{min-width:0!important;width:100%!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > thead{display:none!important}
+#kt_content .MuiTableContainer-root:has(> table > tbody > tr > td[colspan]) > table > tbody > tr > td[colspan]{display:block!important;width:100%!important}
+}
+#kt_content .MuiTableContainer-root:has(> table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr > td[colspan]) td[colspan] > p::after{content:"ยังไม่มีการประชาสัมพันธ์\Aกด “สร้าง การประชาสัมพันธ์” เพื่อเริ่มต้น";white-space:pre-line;line-height:1.7;text-align:center}
+/* ===== advertisement: การ์ดในมือถือ ===== */
+@media (max-width:767.98px){
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"]:not(:has(td[colspan])){display:block!important;width:100%!important;min-width:0!important;border:0!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"]:not(:has(td[colspan])) > thead{display:none!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"]:not(:has(td[colspan])) > tbody{display:grid!important;gap:12px;padding:2px}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])), #kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])):hover{display:flex!important;flex-wrap:wrap;align-items:center;gap:0 8px;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm);padding:14px!important;height:auto!important;overflow:hidden}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root{display:flex!important;width:auto!important;max-width:none!important;min-width:0!important;border:0!important;padding:0!important;height:auto!important;white-space:normal!important;text-align:left!important;justify-content:flex-start!important;background:transparent!important;position:static!important;box-shadow:none!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td::after{content:none!important}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="6"]{order:-5;flex:1 1 100%!important;margin:-14px -14px 12px!important;max-width:calc(100% + 28px)!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="6"] img{width:100%!important;height:auto!important;max-height:200px;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;margin:0!important;display:block}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="0"]{order:-4;flex:none!important}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="3"]{order:-3;flex:1 1 0!important;min-width:0!important;font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important;word-break:break-word}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="7"]{order:-2;flex:none!important}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root:is([data-index="2"],[data-index="4"],[data-index="5"]){flex:1 1 0!important;flex-direction:column;align-items:flex-start!important;align-self:stretch!important;margin-top:10px!important;padding:8px 10px!important;background:var(--nd-tint)!important;border-radius:12px!important;font-weight:600;font-size:13px!important;color:var(--nd-text);word-break:break-word}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="2"]{flex:0 0 64px!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td:is([data-index="2"],[data-index="4"],[data-index="5"])::before{font-size:11.5px;color:var(--nd-muted);font-weight:500}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="2"]::before{content:"ลำดับ"}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="4"]::before{content:"เริ่มต้น"}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="5"]::before{content:"สิ้นสุด"}
+#kt_content#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td.MuiTableCell-root[data-index="1"]{order:99;flex:1 1 100%!important;margin-top:12px!important;padding-top:10px!important;border-top:1px solid var(--nd-line)!important}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="1"] > *{display:flex!important;width:100%;gap:8px}
+#kt_content table[style*="--col-_action-size"][style*="--col-startDate-size"] > tbody > tr:not(:has(> td[colspan])) > td[data-index="1"] :is(button,a){flex:1 1 0;height:38px!important;border-radius:10px!important;margin:0!important;background:var(--nd-tint)!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-_action-size"][style*="--col-startDate-size"]:not(:has(td[colspan]))) > .MuiTableContainer-root{max-height:none!important;overflow:visible!important}
+.MuiPaper-root:has(> .MuiTableContainer-root > table[style*="--col-_action-size"][style*="--col-startDate-size"]:not(:has(td[colspan]))){background:transparent!important;box-shadow:none!important;border:0!important}
+}
+#kt_content .MuiPaper-root:has(> .MuiTableContainer-root > table > tbody > tr > td[colspan]) > .MuiBox-root:last-child{display:none!important}
 
 }
