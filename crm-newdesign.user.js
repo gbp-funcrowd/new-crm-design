@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.15.1
+// @version      1.15.2
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -211,6 +211,8 @@
   const startCard = () => { syncCard(); setInterval(syncCard, 500); };
   if (document.body) startCard(); else document.addEventListener('DOMContentLoaded', startCard, { once: true });
 
+  // กล่องพรีวิวหน้าจอสมาชิก (เช่น registration-perks: กรอบมือถือ 300px) ไม่ใช่ชื่อหน้า: ห้ามใส่ไอคอน/ปุ่มย้อนกลับในนั้น
+  const PREVIEW_SEL = 'div[style*="min-height: 600px"][style*="width: 300px"]';
   // ไอคอนเมนูหน้าชื่อหน้า: ใช้ไอคอนของเมนูข้างที่กำลังเปิดอยู่
   const ICON_CSS = '[data-nd-ic]{display:flex!important;align-items:center;gap:12px}' +
     '[data-nd-ic]::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--nd-primary,#5254a3) 12%,#fff) var(--nd-ic-img) center/22px 22px no-repeat}' +
@@ -248,7 +250,7 @@
     if (!content) return;
     if (!document.getElementById('nd-icon-css')) { const st = document.createElement('style'); st.id = 'nd-icon-css'; st.textContent = ICON_CSS; document.head.appendChild(st); }
     const cr = content.getBoundingClientRect();
-    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && !e.closest(PREVIEW_SEL) && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
     const url = h ? menuIconUrl() : '';
     if (old && (old !== h || !url)) { old.removeAttribute('data-nd-ic'); old.style.removeProperty('--nd-ic-img'); }
     if (!h || !url) return;
@@ -370,7 +372,7 @@
   const placeBack = (content, btn) => {
     const prev = content.querySelector('[data-nd-back-title]');
     const cr = content.getBoundingClientRect();
-    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+    const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && !e.closest(PREVIEW_SEL) && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
     if (prev && prev !== h) prev.removeAttribute('data-nd-back-title');
     if (!h) { btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return; }
     h.setAttribute('data-nd-back-title', '');
