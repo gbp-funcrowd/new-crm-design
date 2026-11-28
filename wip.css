@@ -1,0 +1,31 @@
+
+/* ===== ตาราง MRT ในมือถือ → การ์ด (ฐานร่วม) ===== */
+@media (max-width:767.98px){
+#kt_content table[style*="--col-packLimit-size"]{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+#kt_content table[style*="--col-packLimit-size"] > thead{display:none!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody{display:grid!important;gap:12px;padding:2px}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr{display:flex!important;flex-wrap:wrap;align-items:center;background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm);padding:12px 14px!important;gap:0 10px;height:auto!important;position:relative}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td{display:flex!important;justify-content:space-between;align-items:center;gap:12px;width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 100%!important;border:0!important;border-top:1px dashed var(--nd-line)!important;padding:8px 0!important;font-size:13.5px!important;text-align:right!important;height:auto!important;white-space:normal!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td::before{flex:none;color:var(--nd-muted);font-size:12.5px;font-weight:500;text-align:left}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="0"]{order:-3;flex:0 0 auto!important;width:auto!important;border:0!important;padding:0!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="4"]{order:-2;flex:1 1 0!important;width:auto!important;border:0!important;padding:4px 0 10px!important;font-size:15px!important;font-weight:700!important;color:var(--nd-text)!important;text-align:left!important;justify-content:flex-start;line-height:1.4}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="14"]{order:-1;flex:0 0 auto!important;width:auto!important;border:0!important;padding:4px 10px!important;margin:0 0 6px;border-radius:999px;background:var(--nd-tint)!important;color:var(--nd-primary)!important;font-size:12px!important;font-weight:600!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="1"],[data-index="13"],[data-index="15"]){order:99;flex:1 1 0!important;width:auto!important;justify-content:center;border-top:1px solid var(--nd-line)!important;margin-top:4px;padding:10px 0 0!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"])::before{color:var(--nd-primary);font-weight:600}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="1"] .btn{width:auto!important;height:34px!important;padding:0 12px!important;border-radius:10px!important;background:var(--nd-tint)!important;display:inline-flex;align-items:center;gap:6px}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="1"] .btn::after{content:"แก้ไข";font-size:13px;font-weight:600;color:var(--nd-primary)}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"]){flex-direction:row-reverse;justify-content:center;gap:2px;cursor:pointer}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td:is([data-index="13"],[data-index="15"]) i{color:var(--nd-primary)!important}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="2"]::before{content:"ลำดับ"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="3"]::before{content:"ประเภท"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="5"]::before{content:"ใช้ได้ (ครั้ง)"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="6"]::before{content:"คะแนนที่ได้"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="7"]::before{content:"จำนวนทั้งหมด"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="8"]::before{content:"ซื้อได้ต่อคน"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="9"]::before{content:"ราคาปกติ"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="10"]::before{content:"ราคาโปรโมชั่น"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="11"]::before{content:"เริ่ม"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="12"]::before{content:"สิ้นสุด"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="13"]::before{content:"รูปภาพ"}
+#kt_content table[style*="--col-packLimit-size"] > tbody > tr > td[data-index="15"]::before{content:"ลูกค้า"}
+}
