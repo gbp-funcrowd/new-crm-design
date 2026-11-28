@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         CRM Thailand – ถาม AI
 // @namespace    crm-newdesign
-// @version      1.0.0
+// @version      1.0.1
 // @description  ปุ่ม "ถาม AI" ในหน้าแอดมิน รวบรวมตัวเลข/ตาราง/กราฟในหน้า (ซ่อนข้อมูลส่วนตัว) แล้วเปิด ChatGPT พร้อมคำถาม
 // @match        https://crm-thailand.getcode.dev/shop/*
+// @match        https://crm-thailand-dev.getcode.dev/shop/*
 // @exclude      https://crm-thailand.getcode.dev/shop/*/mini-pos*
+// @exclude      https://crm-thailand-dev.getcode.dev/shop/*/mini-pos*
 // @homepageURL  https://github.com/gbp-funcrowd/new-crm-design
 // @updateURL    https://gbp-funcrowd.github.io/new-crm-design/crm-ask-ai.user.js
 // @downloadURL  https://gbp-funcrowd.github.io/new-crm-design/crm-ask-ai.user.js
