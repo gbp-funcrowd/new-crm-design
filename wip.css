@@ -90,3 +90,35 @@ body .MuiAutocomplete-popper .MuiAutocomplete-paper{border-radius:14px!important
 body .MuiAutocomplete-popper .MuiAutocomplete-option{font-family:inherit!important;min-height:44px!important}
 body .MuiAutocomplete-popper .MuiAutocomplete-option[aria-selected="true"],body .MuiAutocomplete-popper .MuiAutocomplete-option.Mui-focused{background:var(--nd-tint)!important}
 body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-popper .MuiAutocomplete-loading{font-family:inherit!important;color:var(--nd-muted)}
+
+/* ===== ฟอร์มสร้าง/แก้ไขแพ็กเกจพิเศษ (admin/packages/new, /edit) ===== */
+#kt_content .card:has(form.form input[name="numberOfUses"]){background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
+#kt_content .card:has(form.form input[name="numberOfUses"]) > .card-header{border:0!important;min-height:0!important;padding:16px 18px 0!important;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}
+#kt_content .card:has(form.form input[name="numberOfUses"]) > .card-header .card-label:empty::after{content:"ตั้งค่าแพ็กเกจพิเศษ";font-size:18px;font-weight:700;color:var(--nd-text)}
+#kt_content .card:has(form.form input[name="numberOfUses"]) > .card-body{padding:6px 18px 20px!important}
+#kt_content .card:has(form.form input[name="numberOfUses"]) > .card-body > .mt-5{margin-top:0!important}
+#kt_content form.form:has(input[name="numberOfUses"]){display:grid!important;grid-template-columns:1fr 1fr;column-gap:12px;align-items:end}
+#kt_content form.form:has(input[name="numberOfUses"]) > *{grid-column:1 / -1;min-width:0}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[type="number"]){grid-column:auto}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group{margin-bottom:14px!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[type="number"]) > label{font-size:12.5px!important;line-height:1.35;min-height:2.7em;display:flex;align-items:flex-end}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[name="name"])::before{content:"ข้อมูลทั่วไป";font-size:15px;font-weight:700;color:var(--nd-text);display:flex;align-items:center;gap:8px;border-top:1px solid var(--nd-line);padding-top:18px;margin:10px 0 14px;border-top:0;padding-top:4px;margin-top:0}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> .quill)::after{content:"จำนวนและสิทธิ์การซื้อ / การใช้";font-size:15px;font-weight:700;color:var(--nd-text);display:flex;align-items:center;gap:8px;border-top:1px solid var(--nd-line);padding-top:18px;margin:10px 0 14px;margin-top:22px;margin-bottom:0}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[name="specialPrice"]) + label::before{content:"ช่วงเวลา";font-size:15px;font-weight:700;color:var(--nd-text);display:flex;align-items:center;gap:8px;border-top:1px solid var(--nd-line);padding-top:18px;margin:10px 0 14px;margin-bottom:14px;font-size:15px}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[name="specialPrice"]) + label{display:block;margin-top:4px}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[id="expire-none"]){border-top:1px solid var(--nd-line);padding-top:18px}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group:has(> input[id="expire-none"]) > label.font-weight-bold{font-size:15px!important;color:var(--nd-text)!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > .form-group.row:has(.col-lg-8 > label)::before{content:"รูปภาพและการแสดงผล";font-size:15px;font-weight:700;color:var(--nd-text);display:flex;align-items:center;gap:8px;border-top:1px solid var(--nd-line);padding-top:18px;margin:10px 0 14px;width:100%;margin:6px 12px 14px}
+#kt_content form.form:has(input[name="numberOfUses"]) .quill{border-radius:12px;overflow:hidden;border:1.5px solid var(--nd-line-2)}
+#kt_content form.form:has(input[name="numberOfUses"]) .quill .ql-toolbar.ql-snow{border:0!important;border-bottom:1px solid var(--nd-line)!important;background:var(--nd-tint-2);padding:6px 8px!important}
+#kt_content form.form:has(input[name="numberOfUses"]) .quill .ql-container.ql-snow{border:0!important;min-height:130px;font-family:inherit;font-size:14px}
+#kt_content form.form:has(input[name="numberOfUses"]) .quill .ql-snow .ql-stroke{stroke:var(--nd-text)}
+#kt_content form.form:has(input[name="numberOfUses"]) .quill .ql-snow button:hover .ql-stroke,#kt_content form.form:has(input[name="numberOfUses"]) .quill .ql-snow .ql-active .ql-stroke{stroke:var(--nd-primary)!important}
+#kt_content form.form:has(input[name="numberOfUses"]) .d-flex:has(> .MuiTextField-root.form-control) {gap:8px}
+#kt_content form.form:has(input[name="numberOfUses"]) .d-flex:has(> .MuiTextField-root.form-control) > button{flex:none;width:auto!important;margin:0!important;min-height:44px;padding:0 14px;border-radius:12px!important;background:color-mix(in srgb,#ef4444 10%,#fff)!important;color:#dc2626!important;font-weight:600;font-size:13px;border:1px solid color-mix(in srgb,#ef4444 25%,#fff)!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root){display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;margin:0 0 8px!important;padding:6px 12px 6px 4px;border:1px solid var(--nd-line);border-radius:12px;background:#fff}
+#kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > span:not(.MuiSwitch-root){font-size:14px;font-weight:500;color:var(--nd-text)!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > label:has(+ input[name="order"]){margin-top:10px}
+#kt_content form.form:has(input[name="numberOfUses"]) > input[name="order"]{margin-bottom:14px}
+#kt_content .card:has(form.form input[name="numberOfUses"]) .btn.btn-primary.ml-2{min-height:48px;min-width:160px;border-radius:14px!important}
+@media (max-width:575.98px){#kt_content .card:has(form.form input[name="numberOfUses"]) .btn.btn-primary.ml-2{width:100%;margin:0!important}}
