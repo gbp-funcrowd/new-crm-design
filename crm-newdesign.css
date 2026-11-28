@@ -1985,3 +1985,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 a{color:var(--nd-primary)!important;text-decoration:underline}
 #kt_content div:has(> .center-content + .ql-editor.my-4) > .ql-editor.my-4 img{max-width:100%;height:auto;border-radius:12px}
 #kt_content div:has(> .center-content + .ql-editor.my-4) > .d-flex.flex-column:last-child > button{width:100%!important;max-width:none!important;min-height:48px;border-radius:14px!important;background:#fff!important;color:var(--nd-primary)!important;border:1.5px solid color-mix(in srgb,var(--nd-primary) 35%,transparent)!important;font-weight:600!important;font-size:15px!important;box-shadow:none!important;margin:0!important}
+
+/* ===== ป๊อปอัพประกาศ: เนื้อหายาวกว่ากล่องแล้วโดนจัดกึ่งกลาง ทำให้ส่วนบน (รูป) หลุดขอบและเลื่อนขึ้นไปดูไม่ได้ ===== */
+body .modal-body[style*="align-items: center"]{align-items:flex-start!important}
+body .modal-body[style*="align-items: center"] > div{margin-top:auto;margin-bottom:auto;max-width:100%}
