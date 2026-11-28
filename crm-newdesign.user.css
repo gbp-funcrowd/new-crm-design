@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.13.0
+@version        1.13.1
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -2273,5 +2273,12 @@ body.aside-minimize #kt_aside .menu-nav > li > .menu-link > .menu-text > :is(svg
 #kt_header #kt_quick_user_toggle, #kt_header #kt_quick_user_toggle:hover, #kt_header #kt_quick_user_toggle:focus, #kt_header #kt_quick_user_toggle:active{background:rgba(255,255,255,.14)!important;border-radius:999px!important}
 #kt_header #kt_quick_user_toggle:hover{background:rgba(255,255,255,.24)!important}
 #kt_header #kt_quick_user_toggle > span:not(.symbol){color:#fff!important}
+/* ===== หน้าแรก (desktop): ขยายเต็มความกว้าง ===== */
+@media (min-width:992px){
+body:has(#kt_content img.main-page-icon){--nd-col:1600px}
+body:has(#kt_content img.main-page-icon) #kt_content > .d-flex > div[style*="z-index: 2"]{padding:0 28px!important}
+body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size: 100% auto"]{aspect-ratio:auto!important;height:clamp(260px, 26vw, 420px)!important;background-position:center!important}
+#kt_content ul:has(> li img.main-page-icon){grid-template-columns:repeat(auto-fill, minmax(170px, 1fr))!important}
+}
 
 }
