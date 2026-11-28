@@ -1,4 +1,5 @@
 /* ===== /tier: การ์ดระดับกลุ่มกว้างเท่าส่วนอื่น ===== */
 @media (max-width:767.98px){
-#kt_content .card > .card-body > div[class*="sc-"]:has(> .card.card-custom .card-body img){padding-left:0!important;padding-right:0!important}
+#kt_content .card > .card-body > div[class*="sc-"]:has(> .card.card-custom){padding-left:0!important;padding-right:0!important}
+#kt_content .card > .card-body > div[class*="sc-"]:has(> .card.card-custom) > .card.card-custom{margin-left:0!important;margin-right:0!important;width:100%!important}
 }
