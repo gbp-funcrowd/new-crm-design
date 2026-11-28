@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.18.0
+@version        1.18.1
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -3302,6 +3302,20 @@ body #nd-back, #kt_content#kt_content .card-header .card-toolbar .btn.btn-light,
 #kt_content .MuiTablePagination-displayedRows{margin:0 6px!important}
 #kt_content .MuiTablePagination-actions{margin-left:0!important}
 #kt_content .MuiTablePagination-actions button{width:36px;height:36px}
+}
+
+/* ===== การ์ดตารางบนมือถือ: รูป / QR ในตารางแสดงเต็มความกว้างการ์ด (1.18.1) ===== */
+@media (max-width:767.98px){
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"]){order:-1;flex:1 1 100%!important;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-top:0!important;padding:8px 0 4px!important;text-align:center!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"])::before{content:none!important;display:none!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:not([data-nd-role="act"]) img:not(button *, .btn *, .main-page-icon){display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:220px!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important;background:var(--nd-tint);margin:0 auto!important}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root > canvas{display:block!important;width:160px!important;height:160px!important;max-width:100%;border-radius:12px;border:1px solid var(--nd-line);padding:6px;background:#fff;box-sizing:border-box}
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr > td.MuiTableCell-root:has(> canvas) > .MuiIconButton-root{width:auto!important;height:36px!important;padding:0 14px!important;border-radius:10px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important}
+/* การ์ดที่มีรูป: ไม่ต้องเว้นบนเยอะ */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:has(> td:is(:has(img:not(button *, .btn *, .main-page-icon)),:has(> canvas)):not([data-nd-role="act"])){padding-top:12px!important}
+/* รูปพรีวิวในฟอร์ม (โลโก้ / ภาพปก ฯลฯ) ไม่ล้นจอ */
+#kt_content .form-group img:not(.main-page-icon){max-width:100%!important;height:auto;object-fit:contain}
+#kt_content .form-group > div > img[alt="cover"]{width:100%!important;max-height:220px}
 }
 
 }
