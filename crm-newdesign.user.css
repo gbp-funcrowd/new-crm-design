@@ -3853,4 +3853,9 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
   .MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img) > .MuiDialogContent-root{padding:28px 20px 20px!important}
   .MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img)::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-20px;border-radius:4px;background:var(--nd-line-2)}
 }
+
+/* ===== product page (customer view): cart button sits at the top right as a round glass button, the back button moves left of it ===== */
+#kt_content div:has(> div > div > img[alt="Shopping Cart"]) div:has(> .card-toolbar + .center-content) > .card-toolbar{right:calc(var(--nd-gutter,16px) + 56px)!important;left:auto!important}
+#kt_content div:has(> div > .card-toolbar + .center-content) > div:has(> div > img[alt="Shopping Cart"]){top:72px!important;right:var(--nd-gutter,16px)!important;width:44px!important;height:44px!important;min-width:0!important;padding:0!important;box-sizing:border-box!important;border-radius:50%!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;display:flex!important;align-items:center;justify-content:center;z-index:6!important}
+#kt_content div:has(> div > .card-toolbar + .center-content) > div:has(> div > img[alt="Shopping Cart"]) img{height:22px!important;width:22px!important;display:block}
 }
