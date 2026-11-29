@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.20.9
+@version        1.20.10
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -21,7 +21,7 @@
 
 
 :root {
-  --nd-ver: "1.20.9";
+  --nd-ver: "1.20.10";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: /*[[brand]]*/;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -3802,4 +3802,13 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 /* ===== version footer at the bottom of the side menu: CSS version (from --nd-ver, set by tools/build-usercss.py) + loader version (data-nd-js on the menu list, set by the loader) ===== */
 #kt_aside .aside-menu ul.menu-nav::after{content:"ดีไซน์ " var(--nd-ver);display:block;list-style:none;margin:16px 16px 8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:var(--nd-fs-2xs);line-height:16px;color:rgba(255,255,255,.45);letter-spacing:.02em}
 #kt_aside .aside-menu ul.menu-nav[data-nd-js]::after{content:"ดีไซน์ " var(--nd-ver) " · สคริปต์ " attr(data-nd-js)}
+
+/* ===== หน้าสถิติ: การ์ดชั้นเดียว — กราฟ/หัวข้อที่อยู่ในการ์ดใหญ่อยู่แล้วไม่มีกรอบ/พื้นขาว/เงาซ้อน, มือถือคั่นแต่ละหัวข้อด้วยเส้นบาง ===== */
+#kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id],
+#kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id] > div:only-child,
+#kt_content#kt_content .card :is(div.flex-grow-1, div[id], div[class*="sc-"]):has(> div > .apexcharts-canvas):not(.flex-1){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+@media (max-width:767.98px){
+  #kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div:not(:first-child) > div[id],
+  #kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id] + div[id]{border-top:1px solid var(--nd-line)!important;padding-top:20px!important}
+}
 }
