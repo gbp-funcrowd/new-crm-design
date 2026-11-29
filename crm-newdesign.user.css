@@ -3700,4 +3700,7 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content form.d-flex.flex-column > div[style*="margin-top: 4px"][style*="width: 100%"]:empty{margin-top:16px!important}
 /* forms: one rule for the line before the submit button – none. Some forms draw empty 1px divider divs before the button, others don't; the button simply follows the last field with a 16px gap */
 #kt_content form.d-flex.flex-column > div:empty:has(~ button.btn-primary, ~ div > button.btn-primary){display:none!important}
+/* forms: Bootstrap mb-5 (40px) on the last block before the submit button made the gap 56px; keep the same 16px gap as between fields */
+#kt_content form.d-flex.flex-column > div.mb-5:has(~ div > button[type="submit"], ~ button[type="submit"]){margin-bottom:0!important}
+#kt_content form.d-flex.flex-column > div.mb-5 > h6:only-child{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-muted)!important}
 }
