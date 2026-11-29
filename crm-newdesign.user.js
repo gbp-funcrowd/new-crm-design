@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.17.0
+// @version      1.17.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -457,6 +457,10 @@
   };
   const startBg = () => { syncBg(); setInterval(syncBg, 1000); };
   if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
+
+  // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่านจาก #kt_aside[data-nd-js])
+  const ND_JS_VER = '1.17.1';
+  setInterval(() => { const a = document.getElementById('kt_aside'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';
