@@ -18,6 +18,6 @@ head = f'''/* ==UserStyle==
 @preprocessor   default
 @var color brand "สีหลักของร้าน" #5254a3
 ==/UserStyle== */
-{imp}@-moz-document regexp("https://crm-thailand\\\\.getcode\\\\.dev/shop/(?!\\\\d+/mini-pos).*") {{
+{imp}@-moz-document regexp("https://crm-thailand(-dev)?\\\\.getcode\\\\.dev/shop/(?!\\\\d+/mini-pos).*") {{
 '''
 open(out, 'w', encoding='utf-8').write(head + body.rstrip('\n') + '\n}\n')

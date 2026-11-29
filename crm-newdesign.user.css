@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.20.0
+@version        1.20.7
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -9,7 +9,7 @@
 @var color brand "สีหลักของร้าน" #5254a3
 ==/UserStyle== */
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
-@-moz-document regexp("https://crm-thailand\\.getcode\\.dev/shop/(?!\\d+/mini-pos).*") {
+@-moz-document regexp("https://crm-thailand(-dev)?\\.getcode\\.dev/shop/(?!\\d+/mini-pos).*") {
 /* ==========================================================================
    CRM Thailand – หน้า Home ดีไซน์ใหม่ (CSS ครอบทับ)
    ใช้กับ: https://crm-thailand.getcode.dev/shop/ ทุกหน้า
@@ -67,7 +67,7 @@
 #root .btn, #root .MuiButtonBase-root, #root .ql-editor {
   font-family: "Bai Jamjuree", "Sarabun", system-ui, sans-serif !important;
 }
-body#kt_body, #kt_wrapper {
+body#kt_body, #kt_wrapper:not([style*="background"]) {
   background: var(--nd-bg) !important;           /* แทนพื้นหลังลายน้ำเดิม */
 }
 
@@ -1909,14 +1909,6 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content div[mode="default"]:empty + .d-flex.py-3:has(> select),#kt_content div[mode="default"] + .d-flex.py-3:has(> select[disabled]){display:none!important}
 #kt_content div[mode="default"].sc-dCFHLb:empty{display:block!important;width:auto!important;box-sizing:border-box;min-height:0;margin:0 var(--nd-gutter,16px)!important;padding:24px 16px!important;text-align:center;border:1.5px dashed var(--nd-line-2);border-radius:var(--nd-radius);background:#fff;position:relative;max-width:1100px}
 #kt_content div[mode="default"].sc-dCFHLb:empty::after{content:"ยังไม่มีรายการในหมวดนี้";font-size:var(--nd-fs-base);color:var(--nd-muted);font-weight:500}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{width:100%!important;max-width:520px;justify-self:stretch}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child{max-width:none}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative{display:grid!important;grid-template-columns:128px minmax(0,1fr);align-items:center;text-align:left}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"]{width:128px!important;height:128px!important;aspect-ratio:auto!important;overflow:hidden}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] > div:has(.carousel), #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] :is(.carousel,.carousel-inner,.carousel-inner > *,img){height:100%!important}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] img{width:100%!important;object-fit:cover!important}
-#kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > .text-left{margin:0!important;padding:12px 16px!important}
 
 /* ===== หน้ารายละเอียดสินค้า (shopProduct/<id>) แบบแอปในมือถือ ===== */
 @media (max-width:767.98px){
@@ -2365,17 +2357,17 @@ body:has(#kt_content img.main-page-icon) #kt_content div[style*="background-size
 #kt_content form.form:has(input[name="numberOfUses"]) .form-group:has(> input[name="limitOfPurchasePerMonthPerUser"])::after{content:"สิทธิ์"}
 
 /* ===== การ์ดสินค้า/สิทธิพิเศษแบบตาราง: รูปชิดขอบ ขนาดเท่ากันทุกใบ ===== */
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative){align-items:stretch!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center{display:flex!important;flex-direction:column;height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;border-radius:var(--nd-radius)!important;background:#fff!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative{display:flex!important;flex-direction:column;flex:1 1 auto;height:100%}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode]{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1 / 1!important;margin:0!important;padding:0!important;border-radius:0!important;overflow:hidden!important;flex:none!important;background:var(--nd-tint)!important;box-shadow:none!important;border:0!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] :is(.carousel,.carousel-inner,.carousel-inner > *,.carousel-item,img){width:100%!important;height:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > div:has(.carousel){width:100%!important;height:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] img{object-fit:cover!important;object-position:center!important;display:block}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left{flex:1 1 auto;display:flex!important;flex-direction:column;margin:0!important;padding:12px 12px 12px!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > div:first-child{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45!important;min-height:2.9em;margin-bottom:8px!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap{margin-top:auto!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:8px;overflow:hidden;white-space:nowrap}
-#kt_content div[mode="default"]:not(:has(> :only-child)):has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap > *{margin:0!important;white-space:nowrap}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative){align-items:stretch!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center{display:flex!important;flex-direction:column;height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;border-radius:var(--nd-radius)!important;background:#fff!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative{display:flex!important;flex-direction:column;flex:1 1 auto;height:100%}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode]{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1 / 1!important;margin:0!important;padding:0!important;border-radius:0!important;overflow:hidden!important;flex:none!important;background:var(--nd-tint)!important;box-shadow:none!important;border:0!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] :is(.carousel,.carousel-inner,.carousel-inner > *,.carousel-item,img){width:100%!important;height:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] > div:has(.carousel){width:100%!important;height:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > div[mode] img{object-fit:cover!important;object-position:center!important;display:block}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left{flex:1 1 auto;display:flex!important;flex-direction:column;margin:0!important;padding:12px 12px 12px!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > div:first-child{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45!important;min-height:2.9em;margin-bottom:8px!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap{margin-top:auto!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:8px;overflow:hidden;white-space:nowrap}
+#kt_content div[mode="default"]:has(> div.text-center > .w-100.position-relative) > div.text-center > .w-100.position-relative > .text-left > .d-flex.flex-wrap > *{margin:0!important;white-space:nowrap}
 #kt_content div[mode="default"].sc-dCFHLb:has(> :only-child) > :only-child > .w-100.position-relative > div[mode="default"] :is(.carousel,.carousel-inner,.carousel-inner > *,img){width:100%!important;margin:0!important;padding:0!important;border-radius:0!important}
 
 /* ป้ายคะแนนบนรูป: เป็นป้ายเล็กมุมซ้ายบนเสมอ ไม่ดันรูป */
@@ -3439,4 +3431,358 @@ body#kt_body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
 #kt_content :is(.pt-4,.py-4){padding-top:20px!important} #kt_content :is(.pb-4,.py-4){padding-bottom:20px!important} #kt_content :is(.pl-4,.px-4){padding-left:20px!important} #kt_content :is(.pr-4,.px-4){padding-right:20px!important}
 #kt_content :is(.pt-5,.py-5){padding-top:40px!important} #kt_content :is(.pb-5,.py-5){padding-bottom:40px!important}
 #kt_content .row:not(.no-gutters) { --bs-gutter-x: 16px; }
+
+/* ===== mobile header: shop name always white on the brand bar (site sets a grey inline color) ===== */
+#kt_header_mobile > a span{color:#fff!important}
+
+/* ===== the site's fixed wave images peek out beside the cards: hide them ===== */
+#kt_content > .d-flex > img[style*="position: fixed"]{display:none!important}
+
+/* ===== admin/ai on mobile: stack the header (back button stays top-right like other pages, settings button below) ===== */
+@media (max-width:767.98px){
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div{width:100%!important;max-width:none!important;flex:none!important;margin:0!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child{display:flex!important;flex-direction:column!important;gap:4px}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child > div:first-child > div:has(> button){order:3;margin:0!important;justify-content:stretch!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4{text-wrap:balance;font-size:var(--nd-fs-xl)!important;line-height:28px!important;min-height:40px;align-items:center!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) h4.MuiTypography-h4 + p{margin:0!important;line-height:20px!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button:not([style*="display: none"]){width:100%!important;margin:12px 0 0!important;justify-content:center!important;gap:8px;height:44px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;border:1px solid var(--nd-line)!important;box-shadow:none!important;white-space:nowrap!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button :is(svg,span){color:inherit!important;fill:currentColor}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button span.MuiTypography-root{font-size:var(--nd-fs-base)!important;font-weight:600!important;line-height:20px!important}
+  #kt_content#kt_content .MuiPaper-root:has(> .MuiCardContent-root > div > div > h4.MuiTypography-h4) > .MuiCardContent-root > div:first-child button .MuiButton-startIcon{margin:0!important}
+}
+
+/* ===== charts: wrappers fill the card so ApexCharts can grow to full width (loader 1.15.0 sets width 100%) ===== */
+#kt_content .d-flex > div:has(> div > .apexcharts-canvas){flex:1 1 auto!important;min-width:0!important}
+#kt_content div:has(> .apexcharts-canvas){width:100%!important;max-width:100%}
+
+/* ===== mobile bottom tab bar: gap from the screen edges, active pill wraps icon + label ===== */
+#nd-tabbar{padding:0 8px env(safe-area-inset-bottom)!important;gap:2px}
+#nd-tabbar a{height:56px!important;margin:4px 0!important;padding:4px 2px!important;justify-content:center!important;border-radius:16px!important;transition:background-color .2s ease}
+#nd-tabbar a.on{background:color-mix(in srgb,var(--nd-primary,#5254a3) 13%,transparent)!important}
+#nd-tabbar a.on svg{background:none!important;width:22px!important;height:22px!important;padding:0!important;border-radius:0!important}
+@media (max-width:991.98px){
+body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"],a[href$="/invite"],a[href$="/admin/customers"])):not(:has(#kt_aside.aside-on)) #kt_aside#kt_aside .menu-nav > li.menu-item > a.menu-link:is([href$="/admin/statistics/main"],[href$="/admin/statistics/point"],[href$="/admin/statistics/coupon"],[href$="/admin/statistics/package"],[href$="/admin/statistics/promotion"],[href$="/admin/statistics/wallet"],[href$="/admin/statistics/sales"],[href$="/invite"],[href$="/admin/customers"]){justify-content:center!important;padding:4px 2px!important}
+body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"],a[href$="/invite"],a[href$="/admin/customers"])):not(:has(#kt_aside.aside-on)) #kt_aside#kt_aside .menu-nav > li.menu-item > a.menu-link:is([href$="/admin/statistics/main"],[href$="/admin/statistics/point"],[href$="/admin/statistics/coupon"],[href$="/admin/statistics/package"],[href$="/admin/statistics/promotion"],[href$="/admin/statistics/wallet"],[href$="/admin/statistics/sales"],[href$="/invite"],[href$="/admin/customers"])::after{top:5px!important;bottom:5px!important;height:auto!important;width:calc(100% - 4px)!important;border-radius:16px!important;transform:translateX(-50%) scale(.9)!important}
+body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a[href$="/admin/statistics/point"],a[href$="/admin/statistics/coupon"],a[href$="/admin/statistics/package"],a[href$="/admin/statistics/promotion"],a[href$="/admin/statistics/wallet"],a[href$="/admin/statistics/sales"],a[href$="/invite"],a[href$="/admin/customers"])):not(:has(#kt_aside.aside-on)) #kt_aside#kt_aside .menu-nav > li.menu-item-active > a.menu-link:is([href$="/admin/statistics/main"],[href$="/admin/statistics/point"],[href$="/admin/statistics/coupon"],[href$="/admin/statistics/package"],[href$="/admin/statistics/promotion"],[href$="/admin/statistics/wallet"],[href$="/admin/statistics/sales"],[href$="/invite"],[href$="/admin/customers"])::after{transform:translateX(-50%)!important}
+}
+
+/* ===== switches v2: thumb sits inside the track with an even 4px inset, softer shadow ===== */
+#kt_content .MuiSwitch-root{width:64px!important;height:40px!important;padding:8px 12px!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase{padding:12px 12px 12px 16px!important}
+#kt_content .MuiSwitch-root .MuiSwitch-thumb{width:16px!important;height:16px!important;box-shadow:0 1px 2px rgba(20,20,60,.22)!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked{transform:translateX(16px)!important}
+#kt_content .MuiSwitch-root .MuiSwitch-switchBase:hover, #kt_content .MuiSwitch-root .MuiSwitch-switchBase.Mui-focusVisible{background:transparent!important}
+#kt_content form.form:has(input[name="numberOfUses"]) > :is(.mt-3,.form-group):has(> .MuiSwitch-root) > .MuiSwitch-root{width:64px!important;max-width:64px!important}
+
+/* ===== mobile: a form's single submit button spans the full width ===== */
+@media (max-width:767.98px){
+  #kt_content form > button.MuiButton-root[type="submit"]:last-child:only-of-type{width:100%!important;max-width:none!important}
+  #kt_content .setting-page .card-body > button.btn:last-child{width:100%!important;max-width:none!important}
+}
+/* searchable selects (react-select) use the same text size as native selects */
+#kt_content [class*="-singleValue"], #kt_content [class*="-placeholder"]{font-size:var(--nd-fs-base)!important}
+
+/* ===== boxes inside a card stay flat: no shadow on table rows shown as cards ===== */
+#kt_content#kt_content table > tbody > tr, #kt_content#kt_content table > tbody > tr:hover{box-shadow:none!important}
+
+/* ===== report: download is the main action (full width, own row); email box holds the input + "send to email" ===== */
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report{display:contents!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > button{order:2;flex:none!important;width:100%!important;height:48px!important;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report + span{order:3;margin-top:-4px;text-align:center}
+#kt_content div.position-relative:has(> h4.select-datetime) > .ml-6{order:4;margin:12px 0 0!important}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn{order:5;flex:none!important;margin:-12px 0 0!important;padding:24px 16px 16px;background:var(--nd-tint);border-radius:0 0 14px 14px}
+#kt_content div.position-relative:has(> h4.select-datetime) > .btn-report > .email-btn button{width:100%!important;height:46px!important}
+
+/* ===== ช่องค้นหามีไอคอน (admin/customers ฯลฯ, 1.20.6): กรอบต่อเนื่องโค้งเดียว — input ข้างในไม่มีพื้น/กรอบของตัวเอง ไม่ล้นทับเส้นขอบ ===== */
+#kt_content#kt_content .card-body > form [class*="col-"] > div:has(> .d-flex > input){overflow:hidden;box-sizing:border-box}
+#kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex:has(> input){height:100%!important;min-height:0!important;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
+#kt_content#kt_content .card-body > form [class*="col-"] > div > .d-flex > input{flex:1;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
+#kt_content#kt_content div:has(> .package-search-input){overflow:hidden}
+#kt_content#kt_content .package-search-input{border:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
+
+/* ===== mobile table cards: flat inside the page card (beats the generic card-row shadow) ===== */
+#kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr, #kt_content#kt_content table[data-nd-card][data-nd-card] > tbody > tr:hover{box-shadow:none!important}
+/* notifications: date as a small brand pill, message label on top so the text gets the full card width */
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-nd-role="main"]{order:0;flex:0 0 auto!important;align-self:center;width:auto!important;margin:4px 0 8px!important;padding:4px 12px!important;border-radius:999px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-sm)!important;font-weight:700!important;line-height:20px!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="1"]{order:0;flex:1 1 auto!important;justify-content:flex-end!important;border-top:0!important;padding:0!important;margin:4px 0 8px!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="1"]::before{content:none!important;display:none!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px!important;text-align:left!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"]::before{max-width:none!important}
+#kt_content#kt_content table[data-nd-card][style*="--col-message-size"] > tbody > tr > td.MuiTableCell-root[data-index="2"] *{text-align:left!important}
+
+/* ===== search row + download: download becomes an icon button at the end of the search row (saves a whole row) ===== */
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:start}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8{grid-column:1;grid-row:1;padding-bottom:0!important;min-width:0}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .justify-content-end{grid-column:2;grid-row:1}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > :not(.d-flex){grid-column:1 / -1;margin-top:16px!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control) > .justify-content-end > .btn-link:has(> .fa-download){gap:0!important;width:44px!important;height:44px!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important;border:1px solid var(--nd-line)!important;border-radius:12px!important;background:var(--nd-card)!important;color:var(--nd-primary)!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control) > .justify-content-end > .btn-link > .fa-download{font-size:var(--nd-fs-md)!important;margin:0!important;color:var(--nd-primary)!important}
+/* search button in that row: same 44px square as the download button, no lift shadow */
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8{gap:8px}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8 > input.form-control{margin:0!important;height:44px!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8 > .btn-primary{flex:none!important;width:44px!important;min-width:0!important;height:44px!important;min-height:0!important;padding:0!important;gap:0!important;font-size:0!important;justify-content:center!important;box-shadow:none!important}
+#kt_content div:has(> .d-flex.flex-row.pb-8 > input.form-control):has(> .justify-content-end > .btn-link > .fa-download) > .d-flex.flex-row.pb-8 > .btn-primary > i{font-size:var(--nd-fs-md)!important;margin:0!important;padding:0!important}
+
+/* ===== input + small action button in one row (e.g. "Get Group ID"): button sizes to its label, same height and radius as the input ===== */
+#kt_content .d-flex.flex-row:has(> input.form-control + .btn.w-25){gap:8px;align-items:center}
+#kt_content .d-flex.flex-row > input.form-control:has(+ .btn.w-25){flex:1 1 auto!important;min-width:0!important;height:44px!important;margin:0!important;border-radius:12px!important}
+#kt_content .d-flex.flex-row > input.form-control + .btn.w-25{flex:none!important;width:auto!important;min-width:0!important;height:44px!important;padding:0 16px!important;border-radius:12px!important;box-shadow:none!important;font-size:var(--nd-fs-sm)!important;font-weight:600!important;white-space:nowrap!important;margin:0!important}
+
+/* ===== notification settings: on/off matrix (event × LINE × Telegram) stays a real table on mobile: one rounded list, column headers kept, group rows tinted ===== */
+#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) input[type="checkbox"]{width:20px;height:20px;margin:0;accent-color:var(--nd-primary);cursor:pointer}
+@media (max-width:767.98px){
+  #kt_content .setting-page div:has(> table.table-bordered > thead input[type="checkbox"]){margin-top:24px!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]){display:table!important;table-layout:fixed;width:100%!important;border-collapse:separate!important;border-spacing:0;border:0!important;box-shadow:inset 0 0 0 1px var(--nd-line)!important;border-radius:16px;overflow:hidden;background:#fff!important;margin:0!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) > thead{display:table-header-group!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) > tbody{display:table-row-group!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) tr, #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) tbody tr:hover{display:table-row!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:transparent!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) :is(th,td){display:table-cell!important;vertical-align:middle!important;padding:12px 16px!important;border:0!important;border-top:1px solid var(--nd-line)!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-text)!important;white-space:normal!important;text-align:left!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) :is(th,td):not(:first-child){width:80px!important;padding:12px 8px!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) th{border-top:0!important;background:var(--nd-tint)!important;font-size:var(--nd-fs-xs)!important;font-weight:700!important;color:var(--nd-muted)!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) th > .d-flex{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) td:not(:first-child) > .d-flex{justify-content:center!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) td[style*="cursor: pointer"]{font-weight:700!important;color:var(--nd-primary)!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) td[style*="background"]{background:color-mix(in srgb, var(--nd-primary) 6%, #fff)!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) td > div{background:transparent!important;padding:0!important;border-radius:0!important;color:inherit!important;font-size:inherit!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) th > .d-flex > span{display:flex!important;flex-direction:column;align-items:center;gap:4px;white-space:nowrap;line-height:16px}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) th > .d-flex > span::before{margin:0!important}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) :is(th,td):first-child{box-shadow:inset 1px 0 0 var(--nd-line)}
+  #kt_content#kt_content .setting-page table.table-bordered:has(> thead input[type="checkbox"]) :is(th,td):last-child{box-shadow:inset -1px 0 0 var(--nd-line)}
+}
+
+
+/* ===== modal footer with several buttons: secondary buttons side by side, primary full width below (was a centered column of narrow pills) ===== */
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)){flex-direction:row!important;flex-wrap:wrap!important;align-items:stretch!important;gap:8px!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn{flex:1 1 0!important;min-width:0!important;width:auto!important;height:44px!important;margin:0!important;padding:0 16px!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:var(--nd-fs-base)!important;box-shadow:none!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn:not(.btn-primary){background:var(--nd-bg)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
+.modal-footer:has(> .btn-primary):has(> .btn:not(.btn-primary)) > .btn-primary{flex:1 0 100%!important;order:9}
+
+/* ===== modal close (x): the site leaves it 0px wide, so it was invisible ===== */
+.modal-header > button.close{display:inline-flex!important;align-items:center;justify-content:center;width:36px!important;height:36px!important;margin:-4px -8px -4px auto!important;padding:0!important;border:0!important;border-radius:999px!important;background:var(--nd-bg)!important;color:var(--nd-muted)!important;opacity:1!important;text-shadow:none!important;float:none!important}
+.modal-header > button.close > span[aria-hidden]{display:block!important;font-size:var(--nd-fs-2xl)!important;line-height:1!important;font-weight:400!important}
+.modal-header:has(> .modal-title:empty){padding-bottom:0!important}
+
+/* ===== image upload tile inside a modal (setting-shortcut): smaller, rounded, delete bar as a clear button strip ===== */
+.modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm{width:120px!important;height:120px!important;border-radius:12px!important;overflow:hidden!important;background-size:72% auto!important;background-repeat:no-repeat!important;display:flex!important;flex-direction:column;justify-content:flex-end;box-shadow:none!important;border:1px solid var(--nd-line)!important;cursor:pointer}
+.modal-body .form-group div:has(> input[type="file"][hidden]) > div.border.shadow-sm > div{width:100%!important;height:28px!important;display:flex!important;align-items:center;justify-content:center;font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:28px!important;color:#fff!important}
+.modal-body .form-group div:has(> input[type="file"][hidden]) > label{margin:8px 0 0!important;font-size:var(--nd-fs-xs)!important;line-height:16px!important}
+
+/* ===== modals sit in the middle of the screen; a tall one fills it with an even 16px gap top and bottom, header and footer stay put, only the body scrolls ===== */
+.modal-dialog{display:flex!important;align-items:center!important;min-height:calc(100dvh - 32px)!important;margin:16px auto!important}
+.modal-dialog > .modal-content{width:100%;max-height:min(640px,calc(100dvh - 32px))!important}
+.modal-content > .modal-header, .modal-content > .modal-footer{flex:none}
+.modal-content > .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain}
+@media (max-width:767.98px){
+  .modal-dialog > .modal-content{max-height:calc(100dvh - 32px)!important}
+}
+
+/* ===== setting-shortcut word tables (no header row: edit | - | name | TH | EN | 繁中 | 简中 | MS) → one card per word on mobile, each language on its own labelled line ===== */
+@media (max-width:767.98px){
+  #kt_content .MuiTableContainer-root:has(> table > tbody > tr > td:first-child > a.btn-icon):not(:has(> table > thead)){margin-top:8px!important;overflow:visible!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon), #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody{display:block!important;width:100%!important;min-width:0!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px;margin:0 0 8px!important;padding:12px 16px!important;border:1px solid var(--nd-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;height:auto!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td{display:flex!important;align-items:baseline;gap:12px;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;position:static!important;grid-column:1 / -1;font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-text)!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere;text-align:left!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(2){display:none!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:first-child{grid-column:2;grid-row:1;align-self:center}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:first-child > a.btn-icon{margin:0!important;width:36px!important;height:36px!important;border-radius:12px!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(3){grid-column:1;grid-row:1;align-self:center;padding:0 0 4px!important;font-size:var(--nd-fs-md)!important;font-weight:700!important;line-height:24px!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(4){padding-top:8px!important;border-top:1px dashed var(--nd-line)!important}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(n+4)::before{flex:none;width:40px;font-size:var(--nd-fs-2xs);font-weight:700;letter-spacing:.3px;color:var(--nd-muted);line-height:20px}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(4)::before{content:"TH"}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(5)::before{content:"EN"}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(6)::before{content:"繁中"}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(7)::before{content:"简中"}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td:nth-child(8)::before{content:"MS"}
+  #kt_content table.MuiTable-root:not(:has(> thead)):has(> tbody > tr > td:first-child > a.btn-icon) > tbody > tr > td::after{content:none!important;display:none!important}
+}
+/* setting-shortcut: รีเซ็ต + ยืนยัน under each tab span the card width on mobile (ยืนยัน wider) */
+@media (max-width:767.98px){
+  #kt_content div[style*="justify-content: flex-end"]:has(> .btn-light:first-child + .btn-primary:last-child){gap:8px!important;margin-top:8px}
+  #kt_content div[style*="justify-content: flex-end"]:has(> .btn-light:first-child + .btn-primary:last-child) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;box-shadow:none!important;font-size:var(--nd-fs-base)!important}
+  #kt_content div[style*="justify-content: flex-end"]:has(> .btn-light:first-child + .btn-primary:last-child) > .btn-primary{flex-grow:2}
+}
+@media (max-width:767.98px){
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child){flex:1 1 auto;gap:8px!important;margin-top:8px}
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;box-shadow:none!important;font-size:var(--nd-fs-base)!important}
+  #kt_content div[style*="justify-content: flex-end"] > div[style*="display: flex"]:only-child:has(> .btn-light:first-child + .btn-primary:last-child) > .btn-primary{flex-grow:2}
+}
+
+/* ===== setting-shortcut "มุมมอง ร้านค้า": draggable 100px grey tiles → 2-column cards like the member view (icon + label, edit button in a footer strip) ===== */
+@media (max-width:767.98px){
+  #kt_content h1[data-nd-ic]{margin-left:0!important;font-size:var(--nd-fs-xl)!important;line-height:28px!important;text-wrap:balance}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-content:stretch!important;padding-top:8px}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div{display:flex!important;flex-direction:column;min-width:0;border:1px solid var(--nd-line);border-radius:16px;overflow:hidden;background:#fff}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > br{display:none}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"]{width:auto!important;height:auto!important;min-height:112px;padding:16px 12px!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] > div{gap:8px}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] img.main-page-icon{height:40px!important;width:40px!important;object-fit:contain}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="cursor: grab"] img + div{font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-text)!important;overflow-wrap:anywhere}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="display: flex"]:last-child{justify-content:flex-end;margin-top:auto;padding:8px 12px;border-top:1px solid var(--nd-line);background:var(--nd-bg)}
+  #kt_content div[style*="grid-template-columns: repeat(auto-fill, 100px)"] > div > div[style*="display: flex"]:last-child > .btn{width:36px!important;height:36px!important;margin:0!important;border-radius:12px!important;background:#fff!important;border:1px solid var(--nd-line)!important}
+}
+
+/* ===== conversion-rate: "ตะกร้าสินค้า / วอลเล็ต" switch → segmented control (the selected button only had a faint grey background) ===== */
+#kt_content div[style*="flex-wrap: wrap"][style*="justify-content: center"]:has(> button.MuiButton-outlined[style*="width: 90px"]){display:flex!important;flex-wrap:nowrap!important;gap:4px!important;width:100%;max-width:360px;margin:8px auto 16px!important;padding:4px;border-radius:12px;background:var(--nd-bg);border:1px solid var(--nd-line)}
+#kt_content div[style*="flex-wrap: wrap"][style*="justify-content: center"] > button.MuiButton-outlined[style*="width: 90px"]{flex:1 1 0;width:auto!important;min-width:0!important;height:40px;padding:0 12px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--nd-muted)!important;font-size:var(--nd-fs-sm)!important;font-weight:600!important;white-space:nowrap}
+#kt_content div[style*="flex-wrap: wrap"][style*="justify-content: center"] > button.MuiButton-outlined[style*="width: 90px"][style*="background: revert"]{background:#fff!important;color:var(--nd-primary)!important;font-weight:700!important;box-shadow:0 1px 3px rgba(20,20,60,.12)!important}
+
+/* ===== MUI dialog with a bootstrap form inside (conversion-rate "วอลเล็ต (เพิ่ม)" etc.): full-width fields, labels above inputs, brand checkboxes, buttons side by side ===== */
+.MuiDialog-paper > .p-5:has(> h3 + form){padding:24px 20px 20px!important}
+.MuiDialog-paper > .p-5:has(> h3 + form) > h3{margin:0 0 16px!important;text-align:center;font-size:var(--nd-fs-lg)!important;font-weight:700!important;line-height:24px!important;color:var(--nd-text)!important}
+.MuiDialog-paper > .p-5 > h3 + form{padding:0!important;align-items:stretch!important;gap:16px}
+.MuiDialog-paper > .p-5 > h3 + form > .form-group{width:100%!important;max-width:none!important;margin:0!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root{width:100%!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root > .MuiInputLabel-root{position:static!important;transform:none!important;max-width:none!important;margin:0 0 8px!important;font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:16px!important;color:var(--nd-muted)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root .MuiOutlinedInput-notchedOutline > legend{display:none!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root .MuiOutlinedInput-notchedOutline{top:0!important;border-radius:12px!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root .MuiInputBase-root{border-radius:12px!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiTextField-root input{height:44px!important;padding:0 16px!important;box-sizing:border-box!important;font-size:var(--nd-fs-md)!important}
+.MuiDialog-paper > .p-5 > h3 + form > .form-group > label.mb-1{margin:0 0 4px!important;font-size:var(--nd-fs-xs)!important;font-weight:600!important;color:var(--nd-muted)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-root{margin:0 0 0 -8px!important;min-height:40px}
+.MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-label{font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-text)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root{padding:8px!important;color:var(--nd-line)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root.Mui-checked{color:var(--nd-primary)!important}
+.MuiDialog-paper > .p-5 > h3 + form > div:last-child:has(> .btn-primary){display:flex!important;gap:8px;width:100%;margin-top:8px}
+.MuiDialog-paper > .p-5 > h3 + form > div:last-child:has(> .btn-primary) > .btn{flex:1 1 0;min-width:0!important;height:44px!important;margin:0!important;padding:0 16px!important;border-radius:12px!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
+.MuiDialog-paper > .p-5 > h3 + form > div:last-child:has(> .btn-primary) > .btn-secondary{background:var(--nd-bg)!important;border:1px solid var(--nd-line)!important;color:var(--nd-text)!important}
+.MuiDialog-paper > .p-5 > h3 + form > div:last-child:has(> .btn-primary) > .btn-primary{background:var(--nd-grad)!important;border:0!important;color:#fff!important}
+/* dialog checkboxes: standard 24px icon (site shrank it to 18px, the box looked ~13px), clearer unchecked border, 14px label */
+.MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root{color:var(--nd-muted)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root.Mui-checked{color:var(--nd-primary)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiCheckbox-root svg{width:24px!important;height:24px!important;font-size:var(--nd-fs-2xl)!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-label{font-size:var(--nd-fs-base)!important;line-height:20px!important}
+.MuiDialog-paper > .p-5 > h3 + form .MuiFormControlLabel-root{gap:4px}
+
+/* ===== registration-perks: member sign-up preview (300px phone frame) – mock fields look like the real form: same height/radius as the select, buttons side by side ===== */
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"]{max-width:100%;border-radius:24px!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] :is(input[type="text"],input:not([type]),select)[disabled]{width:100%!important;height:40px!important;margin:4px 0 0!important;padding:0 12px!important;border:0!important;border-radius:12px!important;background-color:rgba(255,255,255,.85)!important;color:var(--nd-text)!important;font-size:var(--nd-fs-sm)!important;opacity:1!important;box-shadow:none!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] input[disabled]::placeholder{color:var(--nd-muted)!important;opacity:1}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="flex-direction: column"][style*="width: 100%"] > div:first-child{font-size:var(--nd-fs-xs)!important;font-weight:600!important;line-height:16px!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary){gap:8px!important;width:100%}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn{flex:1 1 0;min-width:0!important;height:40px!important;margin:0!important;padding:0 12px!important;border-radius:12px!important;opacity:1!important;box-shadow:none!important;font-size:var(--nd-fs-sm)!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-secondary{background:rgba(255,255,255,.85)!important;border:0!important;color:var(--nd-text)!important}
+#kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-primary{background:var(--nd-grad)!important;border:0!important;color:#fff!important}
+/* registration-perks: preview frame sat flush on the next card (other cards are spaced by a <br>, 16px) */
+#kt_content div[style*="justify-content: center"]:has(> div[style*="min-height: 600px"][style*="width: 300px"]){margin-bottom:16px!important}
+/* registration-perks: member-age form box had its own drop shadow (the other boxes are flat with a border); its two buttons get one height and share the row */
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form{box-shadow:none!important;border:1px solid var(--nd-line)!important;border-radius:16px!important}
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary){gap:8px;flex-wrap:wrap}
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary) > .btn{flex:1 1 auto;height:44px!important;margin:0!important;padding:0 16px!important;border-radius:12px!important;box-shadow:none!important;white-space:nowrap}
+/* registration-perks has no page title: add one inside the white box (the back button sits on its right, like other pages) */
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"])::before{content:"ตั้งค่าการสมัครสมาชิก";display:flex;align-items:center;min-height:44px;margin:0 0 16px;padding-right:120px;font-size:var(--nd-fs-xl);font-weight:700;line-height:28px;color:var(--nd-text)}
+/* addPoint / addWallet: the submit button has Bootstrap m-5 on a full-width button, so it was pushed 40px right and overflowed the card */
+#kt_content form.d-flex.flex-column > button.btn.m-5:last-child{align-self:stretch;width:auto!important;max-width:none!important;margin:16px 0 0!important;height:44px}
+/* customer-addwallet (+ similar forms): 300px expiry block → full width; empty mb-5 spacer and the submit button's m-5 left ~100px of blank space above the button */
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"]:has(> div > label + div .MuiSelect-root){width:100%!important;align-self:stretch}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div[style*="flex-direction: column"]:has(> label + div .MuiSelect-root){align-items:stretch!important;margin:0!important;gap:8px}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div > label + div[style*="flex-wrap: wrap"]{margin:0!important}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div > label + div[style*="flex-wrap: wrap"] > *{flex:1 1 200px;min-width:0}
+#kt_content form.d-flex.flex-column > div.mb-5:empty{display:none!important}
+#kt_content form.d-flex.flex-column > div:has(> button.btn.m-5:only-child){align-self:stretch;margin-top:16px}
+#kt_content form.d-flex.flex-column > div > button.btn.m-5:only-child{align-self:stretch;width:auto!important;max-width:none!important;margin:0!important;height:44px}
+/* add-wallet: upload + expiry block was a centered 300px column; submit button small and centered → both full width like the fields above */
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"]:has(.ant-upload){align-self:stretch;width:100%!important;align-items:stretch!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"]:has(.ant-upload) > *{width:100%!important;max-width:none!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div[style*="flex-direction: column"]:has(> label + div .MuiSelect-root){align-items:stretch!important;margin:16px 0 0!important;gap:8px}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div > label + div[style*="flex-wrap: wrap"]{margin:0!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div > label + div[style*="flex-wrap: wrap"] > *{flex:1 1 200px;min-width:0}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"]:has(> button[type="submit"]:only-child){align-self:stretch;margin-top:16px}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"] > button[type="submit"]:only-child{flex:1;width:auto!important;max-width:none!important;margin:0!important;height:44px}
+#kt_content form.d-flex.flex-column > div[style*="margin-top: 4px"][style*="width: 100%"]:empty{margin-top:16px!important}
+/* forms: one rule for the line before the submit button – none. Some forms draw empty 1px divider divs before the button, others don't; the button simply follows the last field with a 16px gap */
+#kt_content form.d-flex.flex-column > div:empty:has(~ button.btn-primary, ~ div > button.btn-primary){display:none!important}
+/* forms: Bootstrap mb-5 (40px) on the last block before the submit button made the gap 56px; keep the same 16px gap as between fields */
+#kt_content form.d-flex.flex-column > div.mb-5:has(~ div > button[type="submit"], ~ div > button.btn-primary, ~ button.btn-primary){margin-bottom:0!important}
+#kt_content form.d-flex.flex-column > div.mb-5 > h6:only-child{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-muted)!important}
+
+/* ===== rolesManage tabs (about roles / branches / admin list): one full-width row of equal tabs with a shared base line, instead of wrapping onto two lines ===== */
+@media (max-width:767.98px){
+  #kt_content .card-header > .card-title:has(div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){flex:1 0 100%!important;max-width:100%!important}
+  #kt_content .card-title > div:has(> div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){flex:1 1 auto!important;min-width:0!important;width:100%!important}
+  #kt_content .card-title div.mt-2:has(> div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){align-self:stretch!important;width:100%!important;margin-top:4px!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text){flex-wrap:nowrap!important;gap:0!important;width:100%!important;border-bottom:1px solid var(--nd-line)!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text) > button.MuiButton-text{flex:1 1 0!important;min-width:0!important;height:44px!important;padding:0 4px!important;margin:0 0 -1px!important;border-radius:0!important;background:transparent!important;border-bottom-color:var(--nd-primary)!important;border-bottom-width:2px!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text) > button.MuiButton-text > p{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  #kt_content .card-header:has(> .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text) > .card-toolbar{margin-top:16px!important}
+}
+
+/* ===== customers/create (สร้างสมาชิก): shorter form on mobile: country code + phone, first + last name, email + birthday, starting points + wallet share a row; full-width submit ===== */
+@media (max-width:767.98px){
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > *{grid-column:1 / -1;min-width:0}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div.form-group:is(:has(> input[name="firstName"]),:has(> input[name="lastName"]),:has(> input[name="initialPoints"]),:has(> input[name="initialWallet"]),:has(> input[name="email"]),:has(> label + .MuiTextField-root input[placeholder="DD/MM/YYYY"])){grid-column:auto}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]){flex-wrap:nowrap!important;gap:12px!important;align-items:flex-start!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child{flex:0 0 176px!important;width:176px!important;min-width:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child *{min-width:0!important;max-width:100%!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child > div{margin:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:last-child{flex:1 1 0!important;min-width:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child label, #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div.form-group > div.mb-3:first-child:has(+ .d-flex input[type="radio"]){display:block;font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-text)!important;line-height:20px!important;margin:0 0 8px!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div:has(> button.MuiButton-contained):last-child > button{width:100%!important;height:48px!important}
+}
+
+/* ===== empty MUI grid list (booking2-management branch list with no rows): drop its 350px min-height so the card isn't a tall empty box ===== */
+#kt_content .card-body > .MuiGrid-container:empty{min-height:0!important;margin:0!important}
+/* booking2-management: search + create button full width, aligned with the title; search label stays inside the field while empty */
+@media (max-width:767.98px){
+  #kt_content .card-body > .MuiStack-root:has(> .MuiFormControl-fullWidth #outlined-adornment-search){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:16px!important}
+  #kt_content .card-body > .MuiStack-root:has(> .MuiFormControl-fullWidth #outlined-adornment-search) > .MuiFormControl-root{width:100%!important;max-width:none!important;margin:0!important}
+  #kt_content .card-body > .MuiStack-root:has(> .MuiFormControl-fullWidth #outlined-adornment-search) > .btn-primary{width:100%!important;height:48px!important;margin:0!important;align-self:stretch!important}
+}
+#kt_content .card-body > .MuiStack-root > .MuiFormControl-root:has(#outlined-adornment-search:not([value=""])) > label[data-shrink="true"]{opacity:0!important}
+#kt_content .card-body > .MuiStack-root > .MuiFormControl-root:has(#outlined-adornment-search[value=""]) > label[data-shrink="true"]{transform:translate(14px,16px) scale(1)!important;color:var(--nd-muted)!important;opacity:.8}
+
+/* ===== shopping categories: the scrolling middle strip also matched the row rule (margin-top 8px, side padding), so its circles sat 8px lower than "ทั้งหมด" / "ทุกหมวด" ===== */
+#kt_content div:has(> #category-all) > div:has(> [id^="category-"]):not([id]){margin:0!important;padding:0 0 8px!important;align-self:flex-start}
+
+/* ===== shopping: 16px between the price-sort / view-mode row and the product list (was 4px) ===== */
+#kt_content .d-flex.justify-content-end:has(> .mode-icon){margin-bottom:16px!important}
+
+/* ===== shopping: tighter vertical rhythm: title → search 12px, search → categories 12px (was ~35px / 8px + padding) ===== */
+#kt_content .w-100:has(#category-all)::before{padding-top:0!important;margin:0!important}
+#kt_content .w-100:has(#category-all) div:has(> div > div > .package-search-input) > div:first-child{margin:0!important;padding:12px 0 0!important}
+#kt_content .w-100:has(#category-all) > div:has(> #category-all){margin-top:12px!important}
+
+/* ===== /categories (เลือกหมวดสินค้า, opened from "ทุกหมวด"): every category as a tile in a 4-column grid (6 from 600px) instead of one loose row with double side padding ===== */
+#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px!important;padding:0!important;margin:16px 0 0!important;max-width:none!important;width:100%!important}
+#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])) > [id^="category-"]{width:auto!important;min-width:0!important;flex:none!important;margin:0!important;padding:12px 4px!important;background:#fff;border:1px solid var(--nd-line);border-radius:16px;cursor:pointer}
+@media (min-width:600px){#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])){grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* /categories: the whole page (title, back, search, category grid) sits in one white box like other pages, 12px below the header instead of 4px; tiles become light grey inside it */
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)){margin:12px 16px 0!important;padding:20px 16px!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;flex:none!important;box-sizing:border-box!important;background:#fff!important;border:1px solid var(--nd-line);border-radius:var(--nd-radius-lg,24px)!important;box-shadow:var(--nd-shadow-sm)!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > h1{margin:0!important;min-height:44px;display:flex!important;align-items:center;font-size:var(--nd-fs-xl)!important;font-weight:700!important;line-height:28px!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(.package-search-input){margin:12px 0 0!important;padding:0!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all){margin-top:16px!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"]{background:var(--nd-bg)!important;border-color:transparent!important}
+
+/* /categories: category cards look like product cards (2 columns, 3 from 600px, 4 from 1200px; square image on top, name below); no outer white box, same as the shopping page */
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)){background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 16px!important;margin:12px 16px 0!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media (min-width:600px){#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1200px){#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"]{background:#fff!important;border:1px solid var(--nd-line)!important;border-radius:16px!important;box-shadow:var(--nd-shadow-sm)!important;padding:0 0 12px!important;gap:0!important;overflow:hidden;align-items:stretch!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"] > [style*="border-radius: 50%"]{width:100%!important;height:auto!important;aspect-ratio:1 / 1;border-radius:0!important;box-shadow:none!important;object-fit:cover;background-size:cover!important;background-position:center!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > #category-all > [style*="border-radius: 50%"]{background-size:48px!important;background-repeat:no-repeat!important;background-color:var(--nd-tint-2,#eef)!important}
+#kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"] > [style*="border-radius: 50%"] + div{padding:12px 12px 0!important;text-align:left!important;font-size:var(--nd-fs-base)!important;font-weight:700!important;line-height:20px!important}
+
+/* ===== shop background setting (loader 1.17.0 sets html[data-nd-bg]) ===== */
+/* white background: page boxes lose their white frame and shadow (nothing to lift them off); fields and tiles keep a thin line so they stay visible */
+html[data-nd-bg="white"] #kt_content :is(.card, .card.card-custom, .d-flex.flex-row.w-100.position-relative){box-shadow:none!important;border-color:transparent!important}
+html[data-nd-bg="white"] #kt_content div[mode] > div.text-center{box-shadow:none!important}
+html[data-nd-bg="white"] #kt_content .package-search-input{box-shadow:none!important}
+html[data-nd-bg="white"] #kt_content div:has(> .package-search-input){box-shadow:none!important;border:1px solid var(--nd-line)!important}
+/* dark colour or dark image: text that sits straight on the background turns white with a soft shadow; text inside white boxes is unchanged */
+html[data-nd-bg="dark"] #kt_content :is(h1,h2,h3,h4,h5,h6):not(.card *):not(.modal *):not(.MuiDialog-root *):not([class*="sc-"] .text-center *),
+html[data-nd-bg="dark"] #kt_content .w-100:has(#category-all)::before,
+html[data-nd-bg="dark"] #kt_content div[style*="max-width: 100vw"]:has(> div > div > div > .package-search-input):not(.w-100)::before,
+html[data-nd-bg="dark"] #kt_content .container:has(> .coupon-card)::before,
+html[data-nd-bg="dark"] #kt_content .container:has(> div:first-child > div > .package-search-input)::before,
+html[data-nd-bg="dark"] #kt_content div:has(> div > [style*="border-radius: 50%"] + div) [style*="border-radius: 50%"] + div,
+html[data-nd-bg="dark"] #kt_content div:has(> #category-all) [style*="border-radius: 50%"] + div,
+html[data-nd-bg="dark"] #kt_content .w-75.mx-auto span,
+html[data-nd-bg="dark"] #kt_content div[mode] + .d-flex.py-3 > span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html[data-nd-bg="dark"] #kt_content div:has(> #category-all):not(:has(#category-more)) > [id^="category-"] [style*="border-radius: 50%"] + div{color:var(--nd-text)!important;text-shadow:none}
+html[data-nd-bg="dark"] #kt_content .mode-icon:not(.mode-is-selected){opacity:.85}
+html[data-nd-bg="dark"] #kt_content :is(.h1,.h2,.h3,.h4,.h5,.h6):not(.card *):not(.modal *):not(.MuiDialog-root *){color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html[data-nd-bg="dark"] #kt_content .w-100:has(> div > .h1.fw-800)::before{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 }
