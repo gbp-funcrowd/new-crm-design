@@ -3661,3 +3661,7 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-primary{background:var(--nd-grad)!important;border:0!important;color:#fff!important}
 /* registration-perks: preview frame sat flush on the next card (other cards are spaced by a <br>, 16px) */
 #kt_content div[style*="justify-content: center"]:has(> div[style*="min-height: 600px"][style*="width: 300px"]){margin-bottom:16px!important}
+/* registration-perks: member-age form box had its own drop shadow (the other boxes are flat with a border); its two buttons get one height and share the row */
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form{box-shadow:none!important;border:1px solid var(--nd-line)!important;border-radius:16px!important}
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary){gap:8px;flex-wrap:wrap}
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary) > .btn{flex:1 1 auto;height:44px!important;margin:0!important;padding:0 16px!important;border-radius:12px!important;box-shadow:none!important;white-space:nowrap}
