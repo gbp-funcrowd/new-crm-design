@@ -292,6 +292,18 @@
     if (!on) content.setAttribute('data-nd-cover-page', '');
     if (content.style.getPropertyValue('--nd-cover-img') !== url) content.style.setProperty('--nd-cover-img', url);
   };
+  // ช่องเบอร์โทร: ให้มือถือเปิดแป้นตัวเลขโทรศัพท์ (inputmode=tel) — ดูจาก label / placeholder / name ของช่อง
+  const PHONE_RE = /เบอร์|โทรศัพท์|เบอร์โทร|phone|mobile|^tel/i;
+  const syncPhone = () => {
+    document.querySelectorAll('#kt_content input:not([inputmode]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), .modal input:not([inputmode]), .MuiDialog-root input:not([inputmode])').forEach((i) => {
+      if (i.type && !/^(text|tel|number|search)$/.test(i.type)) return;
+      const fc = i.closest('.MuiFormControl-root, .MuiAutocomplete-root, .form-group');
+      const lab = (i.id && document.querySelector('label[for="' + CSS.escape(i.id) + '"]')) || (fc && fc.querySelector('label'));
+      const txt = [i.name, i.placeholder, i.getAttribute('aria-label'), lab && lab.textContent, fc && fc.getAttribute('name')].filter(Boolean).join(' ');
+      if (PHONE_RE.test(txt)) { i.setAttribute('inputmode', 'tel'); if (!i.getAttribute('autocomplete')) i.setAttribute('autocomplete', 'tel'); }
+    });
+  };
+  setInterval(syncPhone, 800);
   const startBand = () => { syncBand(); setInterval(syncBand, 700); };
   if (document.body) startBand(); else document.addEventListener('DOMContentLoaded', startBand, { once: true });
 
