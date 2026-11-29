@@ -3689,4 +3689,13 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content form.d-flex.flex-column > div.mb-5:empty{display:none!important}
 #kt_content form.d-flex.flex-column > div:has(> button.btn.m-5:only-child){align-self:stretch;margin-top:16px}
 #kt_content form.d-flex.flex-column > div > button.btn.m-5:only-child{align-self:stretch;width:auto!important;max-width:none!important;margin:0!important;height:44px}
+/* add-wallet: upload + expiry block was a centered 300px column; submit button small and centered → both full width like the fields above */
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"]:has(.ant-upload){align-self:stretch;width:100%!important;align-items:stretch!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"]:has(.ant-upload) > *{width:100%!important;max-width:none!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div[style*="flex-direction: column"]:has(> label + div .MuiSelect-root){align-items:stretch!important;margin:16px 0 0!important;gap:8px}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div > label + div[style*="flex-wrap: wrap"]{margin:0!important}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"][style*="flex-direction: column"] div > label + div[style*="flex-wrap: wrap"] > *{flex:1 1 200px;min-width:0}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"]:has(> button[type="submit"]:only-child){align-self:stretch;margin-top:16px}
+#kt_content form.d-flex.flex-column > div[style*="justify-content: center"] > button[type="submit"]:only-child{flex:1;width:auto!important;max-width:none!important;margin:0!important;height:44px}
+#kt_content form.d-flex.flex-column > div[style*="margin-top: 4px"][style*="width: 100%"]:empty{margin-top:16px!important}
 }
