@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.16.0
+// @version      1.16.1
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -389,6 +389,36 @@
   };
   const startPins = () => { syncPins(); setInterval(syncPins, 700); };
   if (document.body) startPins(); else document.addEventListener('DOMContentLoaded', startPins, { once: true });
+
+  // เมนู "สร้างสมาชิก" ต่อจาก "เพิ่มสมาชิก" (ไปหน้า /admin/customers/create)
+  const syncCreateMember = () => {
+    const inv = document.querySelector('#kt_aside li:not(.nd-pin-item) > a.menu-link[href$="/invite"]');
+    if (!inv) return;
+    const li = inv.parentElement;
+    const href = inv.getAttribute('href').replace(/\/invite$/, '/admin/customers/create');
+    let mine = document.getElementById('nd-create-member');
+    if (!mine || mine.previousElementSibling !== li) {
+      if (mine) mine.remove();
+      mine = li.cloneNode(true); mine.id = 'nd-create-member';
+      mine.classList.remove('menu-item-active');
+      const a = mine.querySelector(':scope > a.menu-link');
+      a.setAttribute('href', href);
+      a.querySelectorAll('.nd-pin').forEach((b) => b.remove());
+      const tx = a.querySelector('.menu-text'); if (tx) tx.textContent = 'สร้างสมาชิก';
+      a.addEventListener('click', (e) => {
+        if (e.target.closest('.nd-pin') || e.metaKey || e.ctrlKey) return;
+        e.preventDefault(); spaGo(href);
+        const ov = document.querySelector('.aside-overlay'); if (ov && document.getElementById('kt_aside').classList.contains('aside-on')) ov.click();
+      });
+      li.after(mine);
+    }
+    const on = location.pathname.replace(/\/$/, '') === href;
+    mine.classList.toggle('menu-item-active', on);
+    const a = mine.querySelector(':scope > a.menu-link'), ref = li.parentElement.querySelector(':scope > li:not(.menu-item-active):not(#nd-create-member):not(.nd-pin-item) > a.menu-link[href]');
+    if (a && ref) { a.style.cssText = ref.getAttribute('style') || ''; const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) t1.style.cssText = t2.getAttribute('style') || ''; }
+  };
+  const startCreateMember = () => { syncCreateMember(); setInterval(syncCreateMember, 700); };
+  if (document.body) startCreateMember(); else document.addEventListener('DOMContentLoaded', startCreateMember, { once: true });
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';
