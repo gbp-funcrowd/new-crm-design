@@ -720,6 +720,33 @@
   const startSheetX = () => setInterval(syncSheetX, 400);
   if (document.body) startSheetX(); else document.addEventListener('DOMContentLoaded', startSheetX, { once: true });
 
+  // ตะกร้าสินค้าบน navbar มือถือ: ปุ่ม #nd-cart ข้างธงภาษา แสดงจำนวนจากตะกร้าลอยของเว็บ กดแล้วกดตะกร้าเดิมแทน (CSS ซ่อนตะกร้าลอยเมื่อ html[data-nd-cart])
+  const cartOrig = () => { const im = document.querySelector('#kt_content img[alt="Shopping Cart"]'); return im && im.parentElement && im.parentElement.parentElement; };
+  const syncCart = () => {
+    const orig = cartOrig();
+    const dd = document.querySelector('#kt_header_mobile .dropdown');
+    const grp = dd && dd.parentElement;
+    let btn = document.getElementById('nd-cart');
+    if (!orig || !grp) {
+      if (btn) btn.remove();
+      if (document.documentElement.hasAttribute('data-nd-cart')) document.documentElement.removeAttribute('data-nd-cart');
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'nd-cart'; btn.setAttribute('aria-label', 'ตะกร้าสินค้า');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.1h8.3a1.5 1.5 0 0 0 1.4-1l2-6.3H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg><span class="nd-cart-n"></span>';
+      btn.addEventListener('click', (e) => { e.preventDefault(); const o = cartOrig(); if (o) o.click(); });
+    }
+    if (grp.firstElementChild !== btn) grp.insertBefore(btn, grp.firstElementChild);
+    const f = orig.firstElementChild;
+    const count = f && !f.querySelector('img') ? f.textContent.trim() : '';
+    const n = btn.lastElementChild;
+    if (n.textContent !== count) n.textContent = count;
+    if (!document.documentElement.hasAttribute('data-nd-cart')) document.documentElement.setAttribute('data-nd-cart', '');
+  };
+  const startCart = () => { syncCart(); setInterval(syncCart, 500); };
+  if (document.body) startCart(); else document.addEventListener('DOMContentLoaded', startCart, { once: true });
+
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
     const l = document.getElementById('nd-newdesign'), b = document.getElementById('nd-brand');
