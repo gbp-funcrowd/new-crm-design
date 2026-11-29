@@ -1,4 +1,4 @@
-/* CRM Thailand – New Design: สคริปต์เสริม (loader 1.17.0, CSS 1.20.8)
+/* CRM Thailand – New Design: สคริปต์เสริม (loader 1.17.1, CSS 1.20.9)
    ใช้คู่กับ <style id="nd-newdesign"> ที่ฝังไว้ใน <head> (ไม่ดึงไฟล์จากภายนอก)
    - เปิดดีไซน์เฉพาะ /shop/... และปิดในหน้า mini POS (/shop/<id>/mini-pos) อัตโนมัติ
    - เพิ่มฟีเจอร์ที่ทำด้วย CSS อย่างเดียวไม่ได้: แถบเมนูลัดหน้าสถิติ, ปุ่มย่อภาพปก, ปุ่มย้อนกลับ,
@@ -413,6 +413,10 @@
     };
     const startBg = () => { syncBg(); setInterval(syncBg, 1000); };
     if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
+
+    // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่าน attr(data-nd-js) ของ ul.menu-nav)
+    const ND_JS_VER = '1.17.1';
+    setInterval(() => { const a = document.querySelector('#kt_aside .aside-menu ul.menu-nav'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
     // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
     const IDX = '__ndIdx';
