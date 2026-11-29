@@ -3671,4 +3671,6 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn{flex:1 1 0;min-width:0!important;height:40px!important;margin:0!important;padding:0 12px!important;border-radius:12px!important;opacity:1!important;box-shadow:none!important;font-size:var(--nd-fs-sm)!important}
 #kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-secondary{background:rgba(255,255,255,.85)!important;border:0!important;color:var(--nd-text)!important}
 #kt_content div[style*="min-height: 600px"][style*="width: 300px"] div[style*="justify-content: center"]:has(> .btn-secondary + .btn-primary) > .btn-primary{background:var(--nd-grad)!important;border:0!important;color:#fff!important}
+/* registration-perks: preview frame sat flush on the next card (other cards are spaced by a <br>, 16px) */
+#kt_content div[style*="justify-content: center"]:has(> div[style*="min-height: 600px"][style*="width: 300px"]){margin-bottom:16px!important}
 }
