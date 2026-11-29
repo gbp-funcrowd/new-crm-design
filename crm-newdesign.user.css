@@ -3963,4 +3963,24 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 /* ===== close (×) button the loader adds to bottom-sheet dialogs (product buy / coupon) ===== */
 .MuiDialog-paper > .nd-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--nd-tint-2);color:var(--nd-text);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:2}
 .MuiDialog-paper > .nd-x:hover{background:var(--nd-tint)}
+
+/* ===== checkout payment method (/checkout/payment): title left, method choice cards (selected = the site puts a child in the dot), full-width confirm ===== */
+#kt_content div:has(> h4 + div + div > div .mr-4 + img){background:transparent!important;padding:16px var(--nd-gutter,16px) calc(24px + env(safe-area-inset-bottom))!important;max-width:none!important;width:100%!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4{padding:8px 180px 8px 4px!important;margin:0 0 8px!important;font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-ink,var(--nd-text))!important;background:transparent!important;line-height:1.3!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div:empty{display:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div{display:flex!important;flex-direction:column;gap:8px;margin:0!important;width:100%!important;height:auto!important;background:var(--nd-card,#fff);border:1px solid var(--nd-line);border-radius:var(--nd-radius,20px);box-shadow:var(--nd-shadow-sm);padding:16px!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div{width:100%!important;margin:0!important;min-height:60px;height:auto!important;padding:16px 16px!important;border:1.5px solid var(--nd-line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff!important;display:flex;align-items:center;cursor:pointer}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div:has(.mr-4 > div){border-color:var(--nd-primary)!important;background:var(--nd-tint)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div > div:has(> .mr-4){width:100%!important;display:flex;align-items:center;margin:0!important;height:auto!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4{width:20px!important;height:20px!important;min-width:20px;margin:0 12px 0 0!important;border-radius:50%!important;background:#fff!important;border:2px solid var(--nd-line-2)!important;box-sizing:border-box}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4:has(> div){border:6px solid var(--nd-primary)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4 > div{display:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4 + img{width:24px!important;height:24px!important;margin-right:12px!important;object-fit:contain}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div span{font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .text-right{font-size:var(--nd-fs-sm)!important;color:var(--nd-muted)!important;font-weight:500}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child:has(> button){margin-top:16px!important;width:100%!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button{width:100%!important;height:48px!important;border-radius:14px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button.Mui-disabled{background:var(--nd-tint-2)!important;color:var(--nd-muted)!important}
+/* pages with both the floating cart and the injected back button: back button sits left of the cart */
+#kt_content:has(img[alt="Shopping Cart"]) > #nd-back{transform:translateX(-56px)}
 }
