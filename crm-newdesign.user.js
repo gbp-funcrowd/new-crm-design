@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.17.2
+// @version      1.18.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -462,7 +462,7 @@
   if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
 
   // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่าน attr(data-nd-js) ของ ul.menu-nav)
-  const ND_JS_VER = '1.17.2';
+  const ND_JS_VER = '1.18.0';
   setInterval(() => { const a = document.querySelector('#kt_aside .aside-menu ul.menu-nav'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
@@ -698,6 +698,27 @@
   };
   if (document.body) addBar(); else document.addEventListener('DOMContentLoaded', addBar, { once: true });
   setInterval(() => { if (document.body && !document.getElementById('nd-loadbar')) addBar(); }, 2000);
+
+  // ปุ่มกากบาทปิดบนหน้าต่างแบบ bottom sheet (เลือกสินค้า / คูปอง): กดแล้วจำลองการแตะพื้นหลัง ให้ MUI ปิดหน้าต่างเอง
+  const SHEET_SEL = '.MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img), .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root)';
+  const closeSheet = (paper) => {
+    const c = paper.closest('.MuiDialog-container');
+    if (c) { c.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); c.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+    setTimeout(() => { if (paper.isConnected) paper.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }, 150);
+  };
+  const syncSheetX = () => {
+    let list; try { list = document.querySelectorAll(SHEET_SEL); } catch (e) { return; }
+    list.forEach((p) => {
+      if (p.querySelector(':scope > .nd-x')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'nd-x'; b.setAttribute('aria-label', 'ปิด');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeSheet(p); });
+      p.appendChild(b);
+    });
+  };
+  const startSheetX = () => setInterval(syncSheetX, 400);
+  if (document.body) startSheetX(); else document.addEventListener('DOMContentLoaded', startSheetX, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
