@@ -3,7 +3,12 @@
 ใช้: python3 tools/build-usercss.py <version> [css] [out]"""
 import re, sys
 ver = sys.argv[1]
-css = open(sys.argv[2] if len(sys.argv) > 2 else 'crm-newdesign.css', encoding='utf-8').read()
+src = sys.argv[2] if len(sys.argv) > 2 else 'crm-newdesign.css'
+css = open(src, encoding='utf-8').read()
+# เวอร์ชันที่โชว์ท้ายเมนูข้าง (--nd-ver) ให้ตรงกับเวอร์ชันที่ปล่อยเสมอ
+css2 = re.sub(r'--nd-ver: "[^"]*";', f'--nd-ver: "{ver}";', css, count=1)
+if css2 != css:
+    open(src, 'w', encoding='utf-8').write(css2); css = css2
 out = sys.argv[3] if len(sys.argv) > 3 else 'crm-newdesign.user.css'
 imp = re.search(r'^@import [^\n]*\n', css, re.M).group(0)
 body = css.replace(imp, '\n', 1).replace('--nd-brand: #5254a3;', '--nd-brand: /*[[brand]]*/;', 1)
