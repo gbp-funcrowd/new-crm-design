@@ -3734,4 +3734,7 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 
 /* ===== shopping categories: the scrolling middle strip also matched the row rule (margin-top 8px, side padding), so its circles sat 8px lower than "ทั้งหมด" / "ทุกหมวด" ===== */
 #kt_content div:has(> #category-all) > div:has(> [id^="category-"]):not([id]){margin:0!important;padding:0 0 8px!important;align-self:flex-start}
+
+/* ===== shopping: 16px between the price-sort / view-mode row and the product list (was 4px) ===== */
+#kt_content .d-flex.justify-content-end:has(> .mode-icon){margin-bottom:16px!important}
 }
