@@ -3677,4 +3677,6 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form{box-shadow:none!important;border:1px solid var(--nd-line)!important;border-radius:16px!important}
 #kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary){gap:8px;flex-wrap:wrap}
 #kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"]) > form .d-flex:has(> .btn-warning + .btn-primary) > .btn{flex:1 1 auto;height:44px!important;margin:0!important;padding:0 16px!important;border-radius:12px!important;box-shadow:none!important;white-space:nowrap}
+/* registration-perks has no page title: add one inside the white box (the back button sits on its right, like other pages) */
+#kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"])::before{content:"ตั้งค่าการสมัครสมาชิก";display:flex;align-items:center;min-height:44px;margin:0 0 16px;padding-right:120px;font-size:var(--nd-fs-xl);font-weight:700;line-height:28px;color:var(--nd-text)}
 }

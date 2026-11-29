@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.15.2
+// @version      1.15.3
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -374,7 +374,19 @@
     const cr = content.getBoundingClientRect();
     const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && !e.closest(PREVIEW_SEL) && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
     if (prev && prev !== h) prev.removeAttribute('data-nd-back-title');
-    if (!h) { btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return; }
+    if (!h) {
+      // หน้าไม่มีชื่อหน้า แต่มีกรอบพรีวิว (registration-perks): วางปุ่มไว้มุมขวาบนในกล่องขาว บรรทัดเดียวกับชื่อที่ CSS ใส่ให้
+      const pv = content.querySelector(PREVIEW_SEL);
+      const card = pv && pv.parentElement && pv.parentElement.parentElement;
+      if (card && card !== content) {
+        btn.classList.add('nd-inline');
+        const kr = card.getBoundingClientRect(), ks = getComputedStyle(card);
+        btn.style.top = Math.round(kr.top + (parseFloat(ks.paddingTop) || 0) + (44 - (btn.offsetHeight || 36)) / 2 - cr.top) + 'px';
+        btn.style.left = Math.round(kr.right - (parseFloat(ks.paddingRight) || 0) - btn.offsetWidth - cr.left) + 'px';
+        return;
+      }
+      btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return;
+    }
     h.setAttribute('data-nd-back-title', '');
     btn.classList.add('nd-inline');
     const hr = h.getBoundingClientRect();
