@@ -3854,7 +3854,7 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 }
 
 /* ===== product page (customer view): the floating cart sits at the top right, so the back button moves left of it ===== */
-#kt_content div:has(> div > div > img[alt="Shopping Cart"]) div:has(> .card-toolbar + .center-content) > .card-toolbar{right:calc(var(--nd-gutter,16px) + 56px)!important;left:auto!important}
+html:not([data-nd-cart]) #kt_content div:has(> div > div > img[alt="Shopping Cart"]) div:has(> .card-toolbar + .center-content) > .card-toolbar{right:calc(var(--nd-gutter,16px) + 56px)!important;left:auto!important}
 
 /* ===== floating cart button (customer pages): round glass button top-right, red count badge on its corner ===== */
 #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){top:72px!important;right:var(--nd-gutter,16px)!important;width:44px!important;height:44px!important;min-width:0!important;padding:0!important;box-sizing:border-box!important;border-radius:50%!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;display:flex!important;align-items:center;justify-content:center;z-index:6!important}
@@ -3982,7 +3982,7 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 #kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button{width:100%!important;height:48px!important;border-radius:14px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
 #kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button.Mui-disabled{background:var(--nd-tint-2)!important;color:var(--nd-muted)!important}
 /* pages with both the floating cart and the injected back button: back button sits left of the cart */
-#kt_content:has(img[alt="Shopping Cart"]) > #nd-back{transform:translateX(-56px)}
+html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) > #nd-back{transform:translateX(-56px)}
 
 /* payment method page: title, back button, methods and confirm all inside one white card (readable on patterned shop backgrounds) */
 #kt_content div:has(> h4 + div + div > div .mr-4 + img){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter,16px) 24px!important;width:auto!important;padding:20px 16px!important;min-height:0!important;height:auto!important}
@@ -3999,7 +3999,7 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 #kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex.cursor-pointer{border-radius:16px!important;background:var(--nd-tint)!important}
 
 /* home: cover collapse button sits left of the floating cart */
-#kt_content:has(img[alt="Shopping Cart"]) #nd-cover-btn{transform:translate(-52px,5px)}
+html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) #nd-cover-btn{transform:translate(-52px,5px)}
 
 /* ===== contact page (ติดต่อเรา): one white card with title row, logo, shop name and contact rows; no floating cart ===== */
 #kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter,16px) 24px!important;padding:20px 16px 8px!important;width:auto!important;max-width:none!important}
@@ -4029,4 +4029,11 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 /* floating cart hidden on sub-pages that show a back button (it collides with the title row); the product page keeps it */
 #kt_content:is(:has(.card-header .card-toolbar .btn),:has(> #nd-back)):not(:has(.card-toolbar + .center-content)) div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){display:none!important}
 #kt_content#kt_content:is(:has(.card-header .card-toolbar .btn),:has(> #nd-back)):not(:has(.card-toolbar + .center-content)) > #nd-back{transform:none}
+
+/* ===== cart in the mobile navbar (loader adds #nd-cart next to the language flag and sets html[data-nd-cart]); the site's floating cart stays in the DOM but hidden ===== */
+#nd-cart{position:relative;width:36px;height:36px;margin-right:8px;border:0;border-radius:50%;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
+#nd-cart:active{background:rgba(255,255,255,.15)}
+#nd-cart .nd-cart-n:empty{display:none}
+#nd-cart .nd-cart-n{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:var(--nd-fs-2xs);font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--nd-primary)}
+html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){position:fixed!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 }
