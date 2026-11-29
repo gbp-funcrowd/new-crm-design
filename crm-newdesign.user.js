@@ -260,43 +260,36 @@
   const startIcon = () => { syncIcon(); setInterval(syncIcon, 600); };
   if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
 
-  // หน้าฟอร์มสั้นๆ ที่โล่ง: ใส่ภาพปกร้าน (จำจากหน้าแรก) เป็นแถบ 120px บนสุดของกล่องขาว
-  const BAND_CSS = '#kt_content#kt_content [data-nd-cover][data-nd-cover]{position:relative!important;overflow:hidden!important;padding-top:136px!important}' +
-    '[data-nd-cover]::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),var(--nd-cover-img) center/cover no-repeat}' +
-    '[data-nd-cover] > *{position:relative;z-index:1}';
+  // หน้าฟอร์มสั้นๆ ที่โล่ง: ใส่ภาพปกร้าน (จำจากหน้าแรก) เป็นกล่องปกด้านบนแบบเดียวกับหน้าแรก (เต็มกว้าง สูง 176px มุมล่างโค้ง)
+  const BAND_CSS = '#kt_content#kt_content[data-nd-cover-page]{position:relative!important;padding-top:192px!important}' +
+    '#kt_content[data-nd-cover-page]::before{content:"";position:absolute;left:0;right:0;top:0;height:176px;z-index:0;pointer-events:none;border-radius:0 0 28px 28px;background:var(--nd-cover-img) center/cover no-repeat}' +
+    '@media (min-width:768px){#kt_content#kt_content[data-nd-cover-page]{padding-top:256px!important}#kt_content[data-nd-cover-page]::before{height:240px}}';
   const shopKey = () => { const m = location.pathname.match(/^\/shop\/([^/]+)/); return m ? 'nd_cover_' + m[1] : ''; };
   const syncBand = () => {
     const content = document.getElementById('kt_content');
     if (!content) return;
     const key = shopKey();
     const cov = document.querySelector(COVER_SEL);
-    const old = content.querySelector('[data-nd-cover]');
+    const on = content.hasAttribute('data-nd-cover-page');
+    const off = () => { if (on) { content.removeAttribute('data-nd-cover-page'); content.style.removeProperty('--nd-cover-img'); } };
     if (cov) {
       const bg = cov.style.backgroundImage || getComputedStyle(cov).backgroundImage;
       if (key && bg && bg.startsWith('url(')) { try { if (localStorage.getItem(key) !== bg) localStorage.setItem(key, bg); } catch (e) {} }
-      if (old) old.removeAttribute('data-nd-cover');
-      return;
+      return off();
     }
     let url = ''; try { url = key ? localStorage.getItem(key) || '' : ''; } catch (e) {}
     const h = content.querySelector('[data-nd-back-title], [data-nd-ic]');
+    if (!url || !h || content.querySelector(PREVIEW_SEL)) return off();
     let card = null;
-    if (url && h && !content.querySelector(PREVIEW_SEL)) {
-      const cw = content.getBoundingClientRect().width;
-      for (let n = h.parentElement; n && n !== content; n = n.parentElement) {
-        const cs = getComputedStyle(n);
-        if (cs.backgroundColor === 'rgb(255, 255, 255)' && n.getBoundingClientRect().width > cw * 0.8) { card = n; break; }
-      }
+    const cw = content.getBoundingClientRect().width;
+    for (let n = h.parentElement; n && n !== content; n = n.parentElement) {
+      if (getComputedStyle(n).backgroundColor === 'rgb(255, 255, 255)' && n.getBoundingClientRect().width > cw * 0.8) { card = n; break; }
     }
-    if (card) {
-      const extra = card.hasAttribute('data-nd-cover') ? 136 : 0;
-      // ใส่เฉพาะเมื่อกล่องเตี้ยกว่า 60% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีแถบ)
-      if (card.getBoundingClientRect().height - extra > window.innerHeight * 0.6) card = null;
-    }
-    if (old && old !== card) old.removeAttribute('data-nd-cover');
-    if (!card) return;
+    // ใส่เฉพาะหน้าที่มีกล่องเดียวและเตี้ยกว่า 60% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีปก)
+    if (!card || card.getBoundingClientRect().height > window.innerHeight * 0.6 || content.scrollHeight - (on ? 192 : 0) > window.innerHeight) return off();
     if (!document.getElementById('nd-band-css')) { const st = document.createElement('style'); st.id = 'nd-band-css'; st.textContent = BAND_CSS; document.head.appendChild(st); }
-    if (!card.hasAttribute('data-nd-cover')) card.setAttribute('data-nd-cover', '');
-    if (card.style.getPropertyValue('--nd-cover-img') !== url) card.style.setProperty('--nd-cover-img', url);
+    if (!on) content.setAttribute('data-nd-cover-page', '');
+    if (content.style.getPropertyValue('--nd-cover-img') !== url) content.style.setProperty('--nd-cover-img', url);
   };
   const startBand = () => { syncBand(); setInterval(syncBand, 700); };
   if (document.body) startBand(); else document.addEventListener('DOMContentLoaded', startBand, { once: true });
