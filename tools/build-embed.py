@@ -9,8 +9,7 @@ import os, re
 css = open('crm-newdesign.css', encoding='utf-8').read()
 js = open('crm-newdesign.user.js', encoding='utf-8').read()
 assert len(css) > 400_000, f'crm-newdesign.css สั้นผิดปกติ ({len(css)} bytes)'
-ver = re.findall(r'\((\d+\.\d+\.\d+)\) =====', css)
-ver = max(ver, key=lambda v: tuple(map(int, v.split('.')))) if ver else '?'
+ver = re.search(r'@version\s+(\S+)', open('crm-newdesign.user.css', encoding='utf-8').read()).group(1)
 jsver = re.search(r'@version\s+(\S+)', js).group(1)
 
 # 1) ตัด header ของ userscript

@@ -1,4 +1,4 @@
-/* CRM Thailand – New Design: สคริปต์เสริม (loader 1.14.0, CSS 1.20.0)
+/* CRM Thailand – New Design: สคริปต์เสริม (loader 1.17.0, CSS 1.20.7)
    ใช้คู่กับ <style id="nd-newdesign"> ที่ฝังไว้ใน <head> (ไม่ดึงไฟล์จากภายนอก)
    - เปิดดีไซน์เฉพาะ /shop/... และปิดในหน้า mini POS (/shop/<id>/mini-pos) อัตโนมัติ
    - เพิ่มฟีเจอร์ที่ทำด้วย CSS อย่างเดียวไม่ได้: แถบเมนูลัดหน้าสถิติ, ปุ่มย่อภาพปก, ปุ่มย้อนกลับ,
@@ -167,6 +167,8 @@
     const startCard = () => { syncCard(); setInterval(syncCard, 500); };
     if (document.body) startCard(); else document.addEventListener('DOMContentLoaded', startCard, { once: true });
 
+    // กล่องพรีวิวหน้าจอสมาชิก (เช่น registration-perks: กรอบมือถือ 300px) ไม่ใช่ชื่อหน้า: ห้ามใส่ไอคอน/ปุ่มย้อนกลับในนั้น
+    const PREVIEW_SEL = 'div[style*="min-height: 600px"][style*="width: 300px"]';
     // ไอคอนเมนูหน้าชื่อหน้า: ใช้ไอคอนของเมนูข้างที่กำลังเปิดอยู่
     const ICON_CSS = '[data-nd-ic]{display:flex!important;align-items:center;gap:12px}' +
       '[data-nd-ic]::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--nd-primary,#5254a3) 12%,#fff) var(--nd-ic-img) center/22px 22px no-repeat}' +
@@ -204,7 +206,7 @@
       if (!content) return;
       if (!document.getElementById('nd-icon-css')) { const st = document.createElement('style'); st.id = 'nd-icon-css'; st.textContent = ICON_CSS; document.head.appendChild(st); }
       const cr = content.getBoundingClientRect();
-      const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+      const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && !e.closest(PREVIEW_SEL) && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
       const url = h ? menuIconUrl() : '';
       if (old && (old !== h || !url)) { old.removeAttribute('data-nd-ic'); old.style.removeProperty('--nd-ic-img'); }
       if (!h || !url) return;
@@ -213,6 +215,53 @@
     };
     const startIcon = () => { syncIcon(); setInterval(syncIcon, 600); };
     if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
+
+    // หน้าฟอร์มสั้นๆ ที่โล่ง: ใส่ภาพปกร้าน (จำจากหน้าแรก) เป็นกล่องปกด้านบนแบบเดียวกับหน้าแรก (เต็มกว้าง สูง 176px มุมล่างโค้ง)
+    const BAND_CSS = '#kt_content#kt_content[data-nd-cover-page]{position:relative!important;padding-top:192px!important}' +
+      '#kt_content[data-nd-cover-page]::before{content:"";position:absolute;left:0;right:0;top:0;height:176px;z-index:0;pointer-events:none;border-radius:0 0 28px 28px;background:var(--nd-cover-img) center/cover no-repeat}' +
+      '@media (min-width:768px){#kt_content#kt_content[data-nd-cover-page]{padding-top:256px!important}#kt_content[data-nd-cover-page]::before{height:240px}}';
+    const shopKey = () => { const m = location.pathname.match(/^\/shop\/([^/]+)/); return m ? 'nd_cover_' + m[1] : ''; };
+    const syncBand = () => {
+      const content = document.getElementById('kt_content');
+      if (!content) return;
+      const key = shopKey();
+      const cov = document.querySelector(COVER_SEL);
+      const on = content.hasAttribute('data-nd-cover-page');
+      const off = () => { if (on) { content.removeAttribute('data-nd-cover-page'); content.style.removeProperty('--nd-cover-img'); } };
+      if (cov) {
+        const bg = cov.style.backgroundImage || getComputedStyle(cov).backgroundImage;
+        if (key && bg && bg.startsWith('url(')) { try { if (localStorage.getItem(key) !== bg) localStorage.setItem(key, bg); } catch (e) {} }
+        return off();
+      }
+      let url = ''; try { url = key ? localStorage.getItem(key) || '' : ''; } catch (e) {}
+      const h = content.querySelector('[data-nd-back-title], [data-nd-ic]');
+      if (!url || !h || content.querySelector(PREVIEW_SEL)) return off();
+      let card = null;
+      const cw = content.getBoundingClientRect().width;
+      for (let n = h.parentElement; n && n !== content; n = n.parentElement) {
+        if (getComputedStyle(n).backgroundColor === 'rgb(255, 255, 255)' && n.getBoundingClientRect().width > cw * 0.8) { card = n; break; }
+      }
+      // ใส่เฉพาะหน้าที่มีกล่องเดียวและเตี้ยกว่า 70% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีปก)
+      const more = (n) => { for (; n && n !== content; n = n.parentElement) { for (let x = n.nextElementSibling; x; x = x.nextElementSibling) { if (x.offsetHeight > 40) return true; } } return false; };
+      if (!card || card.getBoundingClientRect().height > window.innerHeight * 0.7 || more(card)) return off();
+      if (!document.getElementById('nd-band-css')) { const st = document.createElement('style'); st.id = 'nd-band-css'; st.textContent = BAND_CSS; document.head.appendChild(st); }
+      if (!on) content.setAttribute('data-nd-cover-page', '');
+      if (content.style.getPropertyValue('--nd-cover-img') !== url) content.style.setProperty('--nd-cover-img', url);
+    };
+    // ช่องเบอร์โทร: ให้มือถือเปิดแป้นตัวเลขโทรศัพท์ (inputmode=tel) — ดูจาก label / placeholder / name ของช่อง
+    const PHONE_RE = /เบอร์|โทรศัพท์|เบอร์โทร|phone|mobile|^tel/i;
+    const syncPhone = () => {
+      document.querySelectorAll('#kt_content input:not([inputmode]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), .modal input:not([inputmode]), .MuiDialog-root input:not([inputmode])').forEach((i) => {
+        if (i.type && !/^(text|tel|number|search)$/.test(i.type)) return;
+        const fc = i.closest('.MuiFormControl-root, .MuiAutocomplete-root, .form-group');
+        const lab = (i.id && document.querySelector('label[for="' + CSS.escape(i.id) + '"]')) || (fc && fc.querySelector('label'));
+        const txt = [i.name, i.placeholder, i.getAttribute('aria-label'), lab && lab.textContent, fc && fc.getAttribute('name')].filter(Boolean).join(' ');
+        if (PHONE_RE.test(txt)) { i.setAttribute('inputmode', 'tel'); if (!i.getAttribute('autocomplete')) i.setAttribute('autocomplete', 'tel'); }
+      });
+    };
+    setInterval(syncPhone, 800);
+    const startBand = () => { syncBand(); setInterval(syncBand, 700); };
+    if (document.body) startBand(); else document.addEventListener('DOMContentLoaded', startBand, { once: true });
 
     // ปักหมุดเมนูในแถบข้าง (จำไว้ในเครื่อง)
     const PIN_KEY = 'nd_pins';
@@ -297,6 +346,74 @@
     const startPins = () => { syncPins(); setInterval(syncPins, 700); };
     if (document.body) startPins(); else document.addEventListener('DOMContentLoaded', startPins, { once: true });
 
+    // เมนู "สร้างสมาชิก" ต่อจาก "เพิ่มสมาชิก" (ไปหน้า /admin/customers/create)
+    const syncCreateMember = () => {
+      const inv = document.querySelector('#kt_aside li:not(.nd-pin-item) > a.menu-link[href$="/invite"]');
+      if (!inv) return;
+      const li = inv.parentElement;
+      const href = inv.getAttribute('href').replace(/\/invite$/, '/admin/customers/create');
+      let mine = document.getElementById('nd-create-member');
+      if (!mine || mine.previousElementSibling !== li) {
+        if (mine) mine.remove();
+        mine = li.cloneNode(true); mine.id = 'nd-create-member';
+        mine.classList.remove('menu-item-active');
+        const a = mine.querySelector(':scope > a.menu-link');
+        a.setAttribute('href', href);
+        a.querySelectorAll('.nd-pin').forEach((b) => b.remove());
+        const tx = a.querySelector('.menu-text'); if (tx) tx.textContent = 'สร้างสมาชิก';
+        a.addEventListener('click', (e) => {
+          if (e.target.closest('.nd-pin') || e.metaKey || e.ctrlKey) return;
+          e.preventDefault(); spaGo(href);
+          const ov = document.querySelector('.aside-overlay'); if (ov && document.getElementById('kt_aside').classList.contains('aside-on')) ov.click();
+        });
+        li.after(mine);
+      }
+      const on = location.pathname.replace(/\/$/, '') === href;
+      mine.classList.toggle('menu-item-active', on);
+      const a = mine.querySelector(':scope > a.menu-link'), ref = li.parentElement.querySelector(':scope > li:not(.menu-item-active):not(#nd-create-member):not(.nd-pin-item) > a.menu-link[href]');
+      if (a && ref) { a.style.cssText = ref.getAttribute('style') || ''; const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) t1.style.cssText = t2.getAttribute('style') || ''; }
+    };
+    const startCreateMember = () => { syncCreateMember(); setInterval(syncCreateMember, 700); };
+    if (document.body) startCreateMember(); else document.addEventListener('DOMContentLoaded', startCreateMember, { once: true });
+
+    // พื้นหลังที่ร้านตั้งเอง (เปลี่ยนธีมสี > พื้นหลัง): บอก CSS ว่าเป็นขาว / สว่าง / มืด
+    // html[data-nd-bg="white|light|dark"]: ขาว = การ์ดไม่มีกรอบ/เงา, มืด = ตัวหนังสือนอกการ์ดเป็นสีขาว
+    const bgCache = {};
+    const lumOf = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const imgLum = (url) => {
+      if (url in bgCache) return bgCache[url];
+      bgCache[url] = null;
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+          const x = c.getContext('2d'); x.drawImage(im, 0, 0, 16, 16);
+          const d = x.getImageData(0, 0, 16, 16).data; let t = 0;
+          for (let i = 0; i < d.length; i += 4) t += lumOf(d[i], d[i + 1], d[i + 2]);
+          bgCache[url] = t / (d.length / 4);
+        } catch (e) { bgCache[url] = 0.1; } // อ่านรูปไม่ได้ ถือว่ามืดไว้ก่อน (ตัวหนังสือขาวมีเงา อ่านได้ทั้งบนรูปสว่างและมืด)
+        syncBg();
+      };
+      im.onerror = () => { bgCache[url] = 0.1; syncBg(); };
+      im.src = url;
+      return null;
+    };
+    const syncBg = () => {
+      const w = document.getElementById('kt_wrapper'); const root = document.documentElement;
+      let mode = '';
+      if (w && /background/.test(w.getAttribute('style') || '')) {
+        const cs = getComputedStyle(w);
+        const m = (cs.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+        let L = null;
+        if (m) L = imgLum(m[1]);
+        else { const c = (cs.backgroundColor || '').match(/[\d.]+/g); if (c && (c[3] === undefined || +c[3] > 0.5)) L = lumOf(+c[0], +c[1], +c[2]); }
+        if (L !== null) mode = !m && L > 0.97 ? 'white' : L > 0.4 ? 'light' : 'dark';
+      }
+      if ((root.getAttribute('data-nd-bg') || '') !== mode) { if (mode) root.setAttribute('data-nd-bg', mode); else root.removeAttribute('data-nd-bg'); }
+    };
+    const startBg = () => { syncBg(); setInterval(syncBg, 1000); };
+    if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
+
     // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
     const IDX = '__ndIdx';
     const curIdx = () => (history.state && typeof history.state[IDX] === 'number') ? history.state[IDX] : 0;
@@ -318,21 +435,36 @@
       '#nd-back:active{background:var(--nd-tint,#f3f3fa)}' +
       '#kt_content{position:relative}#nd-back.nd-inline{position:absolute!important;margin:0!important;z-index:3}[data-nd-back-title]{padding-right:calc(var(--nd-back-w,104px) + 12px)!important}' +
       '@media (min-width:992px){#nd-back{margin-left:20px;margin-top:28px}}';
-    const NO_BACK = /^\/shop\/\d+\/(home|login)?\/?$/;
+    // หน้าแรก (/shop/<id>, /shop/<id>/home…) และหน้า login ไม่ต้องมีปุ่มย้อนกลับ; หน้าที่มีภาพปกร้านก็ถือเป็นหน้าแรก
+    const NO_BACK = /^\/shop\/[^/]+(\/(home|login)(\/.*)?)?\/?$/i;
+    const isNoBack = () => NO_BACK.test(location.pathname) || !!document.querySelector(COVER_SEL);
     const hasOwnBack = (root) => [...root.querySelectorAll('button, a, .btn')].some((el) => el.id !== 'nd-back' && el.offsetParent !== null && (/ย้อนกลับ|กลับ$/.test((el.textContent || '').trim()) || el.querySelector('.fa-arrow-left, .fa-chevron-left, [data-testid="ArrowBackIcon"], [data-testid="ArrowBackIosNewIcon"]')));
     // วางปุ่มย้อนกลับไว้ขวามือ บรรทัดเดียวกับชื่อหน้า (ถ้ามีปุ่มอื่นอยู่ขวาแล้ว จะวางไว้ซ้ายของปุ่มนั้น)
     const placeBack = (content, btn) => {
       const prev = content.querySelector('[data-nd-back-title]');
       const cr = content.getBoundingClientRect();
-      const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
+      const h = [...content.querySelectorAll('h1,h2,h3,h4,.card-title,.card-label')].find((e) => e.offsetParent && !e.closest('#nd-back') && !e.closest('.modal, .MuiDialog-root') && !e.closest(PREVIEW_SEL) && (e.textContent || '').trim().length > 0 && (e.textContent || '').trim().length < 80 && e.getBoundingClientRect().top - cr.top < 400);
       if (prev && prev !== h) prev.removeAttribute('data-nd-back-title');
-      if (!h) { btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return; }
+      if (!h) {
+        // หน้าไม่มีชื่อหน้า แต่มีกรอบพรีวิว (registration-perks): วางปุ่มไว้มุมขวาบนในกล่องขาว บรรทัดเดียวกับชื่อที่ CSS ใส่ให้
+        const pv = content.querySelector(PREVIEW_SEL);
+        const card = pv && pv.parentElement && pv.parentElement.parentElement;
+        if (card && card !== content) {
+          btn.classList.add('nd-inline');
+          const kr = card.getBoundingClientRect(), ks = getComputedStyle(card);
+          btn.style.top = Math.round(kr.top + (parseFloat(ks.paddingTop) || 0) + (44 - (btn.offsetHeight || 36)) / 2 - cr.top) + 'px';
+          btn.style.left = Math.round(kr.right - (parseFloat(ks.paddingRight) || 0) - btn.offsetWidth - cr.left) + 'px';
+          return;
+        }
+        btn.classList.remove('nd-inline'); btn.style.top = btn.style.left = ''; return;
+      }
       h.setAttribute('data-nd-back-title', '');
       btn.classList.add('nd-inline');
       const hr = h.getBoundingClientRect();
       const line = Math.min(hr.height, 30);
       const cy = hr.top + line / 2;
-      let row = h;
+      // เริ่มจากกล่องที่ครอบชื่อหน้า (ชื่อหน้าเองอาจกว้างเกิน 60% เพราะมี padding เผื่อปุ่ม แล้วปุ่มจะไปติดท้ายชื่อแทนที่จะชิดขวา)
+      let row = h.parentElement && h.parentElement !== content ? h.parentElement : h;
       while (row.parentElement && row.parentElement !== content && row.getBoundingClientRect().width < cr.width * 0.6) row = row.parentElement;
       const rr = row.getBoundingClientRect();
       let ny = 0;
@@ -349,8 +481,12 @@
     const syncBack = () => {
       const content = document.getElementById('kt_content');
       let btn = document.getElementById('nd-back');
-      const want = content && !NO_BACK.test(location.pathname) && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
-      if (!want) { if (btn) btn.remove(); return; }
+      const want = content && !isNoBack() && (curIdx() > 0 || fromSite) && !hasOwnBack(content);
+      if (!want) {
+        if (btn) btn.remove();
+        document.querySelectorAll('[data-nd-back-title]').forEach((h) => h.removeAttribute('data-nd-back-title'));
+        return;
+      }
       if (btn && btn.parentNode === content && content.firstElementChild === btn) { placeBack(content, btn); return; }
       if (!document.getElementById('nd-back-css')) {
         const st = document.createElement('style'); st.id = 'nd-back-css'; st.textContent = BACK_CSS; document.head.appendChild(st);
@@ -375,6 +511,40 @@
     });
     const startFmt = () => setInterval(fmtAxis, 700);
     if (document.body) startFmt(); else document.addEventListener('DOMContentLoaded', startFmt, { once: true });
+
+
+    // กราฟ ApexCharts ที่เว็บกำหนดความกว้างตายตัว (เช่น 300px บนมือถือ) → ให้ขยายเต็มกล่อง
+    const apexOf = (el) => {
+      const k = Object.keys(el).find((x) => x.startsWith('__reactFiber'));
+      let f = k && el[k] ? el[k].return : null;
+      for (let i = 0; i < 3 && f; i++, f = f.return) {
+        for (let s = f.memoizedState; s; s = s.next) {
+          const v = s.memoizedState;
+          if (v && v.current && typeof v.current.updateOptions === 'function' && v.current.el === el) return v.current;
+        }
+      }
+      return null;
+    };
+    const fixApexWidth = () => {
+      let changed = false;
+      document.querySelectorAll('#kt_content .apexcharts-canvas').forEach((c) => {
+        const ch = c.parentElement && apexOf(c.parentElement);
+        if (!ch || !ch.w || !ch.w.config) return;
+        const cfg = ch.w.config;
+        const resp = Array.isArray(cfg.responsive) ? cfg.responsive : [];
+        const respW = resp.some((r) => r && r.options && r.options.chart && r.options.chart.width != null);
+        if (typeof cfg.chart.width !== 'number' && !respW) return;
+        const clean = resp.map((r) => {
+          if (!r || !r.options || !r.options.chart || r.options.chart.width == null) return r;
+          const chart = Object.assign({}, r.options.chart); delete chart.width;
+          return Object.assign({}, r, { options: Object.assign({}, r.options, { chart }) });
+        });
+        try { ch.updateOptions({ chart: { width: '100%' }, responsive: clean }, false, false); changed = true; } catch (e) {}
+      });
+      if (changed) setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+    };
+    const startApexW = () => setInterval(fixApexWidth, 400);
+    if (document.body) startApexW(); else document.addEventListener('DOMContentLoaded', startApexW, { once: true });
 
 
     // ป้ายช่องทางในหน้าแจ้งเตือน (Sent to): ติด data-nd-ch ให้ CSS ใส่ไอคอน LINE / Telegram
