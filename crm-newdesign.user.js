@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.15.3
+// @version      1.16.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -259,6 +259,47 @@
   };
   const startIcon = () => { syncIcon(); setInterval(syncIcon, 600); };
   if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
+
+  // หน้าฟอร์มสั้นๆ ที่โล่ง: ใส่ภาพปกร้าน (จำจากหน้าแรก) เป็นแถบ 120px บนสุดของกล่องขาว
+  const BAND_CSS = '[data-nd-cover]{position:relative!important;overflow:hidden!important;padding-top:136px!important}' +
+    '[data-nd-cover]::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),var(--nd-cover-img) center/cover no-repeat}' +
+    '[data-nd-cover] > *{position:relative;z-index:1}';
+  const shopKey = () => { const m = location.pathname.match(/^\/shop\/([^/]+)/); return m ? 'nd_cover_' + m[1] : ''; };
+  const syncBand = () => {
+    const content = document.getElementById('kt_content');
+    if (!content) return;
+    const key = shopKey();
+    const cov = document.querySelector(COVER_SEL);
+    const old = content.querySelector('[data-nd-cover]');
+    if (cov) {
+      const bg = cov.style.backgroundImage || getComputedStyle(cov).backgroundImage;
+      if (key && bg && bg.startsWith('url(')) { try { if (localStorage.getItem(key) !== bg) localStorage.setItem(key, bg); } catch (e) {} }
+      if (old) old.removeAttribute('data-nd-cover');
+      return;
+    }
+    let url = ''; try { url = key ? localStorage.getItem(key) || '' : ''; } catch (e) {}
+    const h = content.querySelector('[data-nd-back-title], [data-nd-ic]');
+    let card = null;
+    if (url && h && !content.querySelector(PREVIEW_SEL)) {
+      const cw = content.getBoundingClientRect().width;
+      for (let n = h.parentElement; n && n !== content; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.backgroundColor === 'rgb(255, 255, 255)' && n.getBoundingClientRect().width > cw * 0.8) { card = n; break; }
+      }
+    }
+    if (card) {
+      const extra = card.hasAttribute('data-nd-cover') ? 136 : 0;
+      // ใส่เฉพาะเมื่อกล่องเตี้ยกว่า 60% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีแถบ)
+      if (card.getBoundingClientRect().height - extra > window.innerHeight * 0.6) card = null;
+    }
+    if (old && old !== card) old.removeAttribute('data-nd-cover');
+    if (!card) return;
+    if (!document.getElementById('nd-band-css')) { const st = document.createElement('style'); st.id = 'nd-band-css'; st.textContent = BAND_CSS; document.head.appendChild(st); }
+    if (!card.hasAttribute('data-nd-cover')) card.setAttribute('data-nd-cover', '');
+    if (card.style.getPropertyValue('--nd-cover-img') !== url) card.style.setProperty('--nd-cover-img', url);
+  };
+  const startBand = () => { syncBand(); setInterval(syncBand, 700); };
+  if (document.body) startBand(); else document.addEventListener('DOMContentLoaded', startBand, { once: true });
 
   // ปักหมุดเมนูในแถบข้าง (จำไว้ในเครื่อง)
   const PIN_KEY = 'nd_pins';
