@@ -734,7 +734,7 @@
     }
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'nd-cart'; btn.setAttribute('aria-label', 'ตะกร้าสินค้า');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.1h8.3a1.5 1.5 0 0 0 1.4-1l2-6.3H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg><span class="nd-cart-n"></span>';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 7V6a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 .92l1 12A2 2 0 0 1 19.2 22H4.8a2 2 0 0 1-2-2.08l1-12A1 1 0 0 1 4.8 7zm2 0h6V6a3 3 0 0 0-6 0zm-1 4.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zm8 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/></svg><span class="nd-cart-n"></span>';
       btn.addEventListener('click', (e) => { e.preventDefault(); const o = cartOrig(); if (o) o.click(); });
     }
     if (grp.firstElementChild !== btn) grp.insertBefore(btn, grp.firstElementChild);

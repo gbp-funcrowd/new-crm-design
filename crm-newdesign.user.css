@@ -4034,6 +4034,6 @@ html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) #nd-cover-btn
 #nd-cart{position:relative;width:36px;height:36px;margin-right:8px;border:0;border-radius:50%;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
 #nd-cart:active{background:rgba(255,255,255,.15)}
 #nd-cart .nd-cart-n:empty{display:none}
-#nd-cart .nd-cart-n{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:var(--nd-fs-2xs);font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--nd-primary)}
+#nd-cart .nd-cart-n{position:absolute;top:-4px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:var(--nd-fs-2xs);font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--nd-primary)}
 html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){position:fixed!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 }
