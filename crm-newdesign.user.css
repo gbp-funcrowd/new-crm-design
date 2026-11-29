@@ -3698,4 +3698,6 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content form.d-flex.flex-column > div[style*="justify-content: center"]:has(> button[type="submit"]:only-child){align-self:stretch;margin-top:16px}
 #kt_content form.d-flex.flex-column > div[style*="justify-content: center"] > button[type="submit"]:only-child{flex:1;width:auto!important;max-width:none!important;margin:0!important;height:44px}
 #kt_content form.d-flex.flex-column > div[style*="margin-top: 4px"][style*="width: 100%"]:empty{margin-top:16px!important}
+/* forms: one rule for the line before the submit button – none. Some forms draw empty 1px divider divs before the button, others don't; the button simply follows the last field with a 16px gap */
+#kt_content form.d-flex.flex-column > div:empty:has(~ button.btn-primary, ~ div > button.btn-primary){display:none!important}
 }
