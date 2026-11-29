@@ -3770,3 +3770,4 @@ html[data-nd-bg="dark"] #kt_content div:has(> #category-all) [style*="border-rad
 html[data-nd-bg="dark"] #kt_content .w-75.mx-auto span,
 html[data-nd-bg="dark"] #kt_content div[mode] + .d-flex.py-3 > span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 html[data-nd-bg="dark"] #kt_content div:has(> #category-all):not(:has(#category-more)) > [id^="category-"] [style*="border-radius: 50%"] + div{color:var(--nd-text)!important;text-shadow:none}
+html[data-nd-bg="dark"] #kt_content .mode-icon:not(.mode-is-selected){opacity:.85}
