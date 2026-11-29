@@ -261,7 +261,7 @@
   if (document.body) startIcon(); else document.addEventListener('DOMContentLoaded', startIcon, { once: true });
 
   // หน้าฟอร์มสั้นๆ ที่โล่ง: ใส่ภาพปกร้าน (จำจากหน้าแรก) เป็นแถบ 120px บนสุดของกล่องขาว
-  const BAND_CSS = '[data-nd-cover]{position:relative!important;overflow:hidden!important;padding-top:136px!important}' +
+  const BAND_CSS = '#kt_content#kt_content [data-nd-cover][data-nd-cover]{position:relative!important;overflow:hidden!important;padding-top:136px!important}' +
     '[data-nd-cover]::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),var(--nd-cover-img) center/cover no-repeat}' +
     '[data-nd-cover] > *{position:relative;z-index:1}';
   const shopKey = () => { const m = location.pathname.match(/^\/shop\/([^/]+)/); return m ? 'nd_cover_' + m[1] : ''; };
