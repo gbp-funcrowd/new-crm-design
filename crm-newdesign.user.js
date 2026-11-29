@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.17.1
+// @version      1.17.2
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -383,7 +383,8 @@
         a.appendChild(b);
       }
       const on = pinned.has(pathOf(a.getAttribute('href')));
-      b.classList.toggle('on', on); b.title = on ? 'เลิกปักหมุด' : 'ปักหมุดเมนูนี้';
+      if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+      const tt = on ? 'เลิกปักหมุด' : 'ปักหมุดเมนูนี้'; if (b.title !== tt) b.title = tt;
     });
     renderPins(false);
   };
@@ -413,9 +414,11 @@
       li.after(mine);
     }
     const on = location.pathname.replace(/\/$/, '') === href;
-    mine.classList.toggle('menu-item-active', on);
+    if (mine.classList.contains('menu-item-active') !== on) mine.classList.toggle('menu-item-active', on);
     const a = mine.querySelector(':scope > a.menu-link'), ref = li.parentElement.querySelector(':scope > li:not(.menu-item-active):not(#nd-create-member):not(.nd-pin-item) > a.menu-link[href]');
-    if (a && ref) { a.style.cssText = ref.getAttribute('style') || ''; const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) t1.style.cssText = t2.getAttribute('style') || ''; }
+    // เขียนสไตล์เฉพาะตอนที่ต่างจากเดิม: เขียนซ้ำทุก 0.7 วินาทีทำให้ทั้งหน้าคำนวณสไตล์ใหม่ตลอด (เมนูกดช้า)
+    const same = (el, src) => { const v = src.getAttribute('style') || ''; if ((el.getAttribute('style') || '') !== v) { if (v) el.setAttribute('style', v); else el.removeAttribute('style'); } };
+    if (a && ref) { same(a, ref); const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) same(t1, t2); }
   };
   const startCreateMember = () => { syncCreateMember(); setInterval(syncCreateMember, 700); };
   if (document.body) startCreateMember(); else document.addEventListener('DOMContentLoaded', startCreateMember, { once: true });
@@ -459,7 +462,7 @@
   if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
 
   // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่าน attr(data-nd-js) ของ ul.menu-nav)
-  const ND_JS_VER = '1.17.1';
+  const ND_JS_VER = '1.17.2';
   setInterval(() => { const a = document.querySelector('#kt_aside .aside-menu ul.menu-nav'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
@@ -657,13 +660,16 @@
   const startCards = () => { tagCards(); setInterval(tagCards, 400); };
   if (document.body) startCards(); else document.addEventListener('DOMContentLoaded', startCards, { once: true });
 
-  // แถบโหลดด้านบน: นับคำขอ fetch / XHR ที่ค้างอยู่ แล้วติด html.nd-busy ให้ CSS แสดงแถบ
-  let ndPending = 0, ndBusyT = 0;
+  // แถบโหลดด้านบน: นับคำขอ fetch / XHR ที่ค้างอยู่ แล้วแสดงแถบ
+  // แถบอยู่ใน Shadow DOM: สลับคลาสข้างในไม่ทำให้เบราว์เซอร์คำนวณสไตล์ใหม่ทั้งหน้า
+  // (ไฟล์ CSS มีกฎ :has() เยอะ เปลี่ยนคลาสที่ <html> ครั้งเดียวกินเวลา ~0.1–0.5 วินาทีบนมือถือ)
+  let ndPending = 0, ndBusyT = 0, barIn = null;
+  const setBusy = (on) => { if (barIn && barIn.classList.contains('on') !== on) barIn.classList.toggle('on', on); };
   const ndBusy = (d) => {
     ndPending = Math.max(0, ndPending + d);
     clearTimeout(ndBusyT);
-    if (ndPending > 0) document.documentElement.classList.add('nd-busy');
-    else ndBusyT = setTimeout(() => { if (!ndPending) document.documentElement.classList.remove('nd-busy'); }, 120);
+    if (ndPending > 0) setBusy(true);
+    else ndBusyT = setTimeout(() => { if (!ndPending) setBusy(false); }, 120);
   };
   if (window.fetch && !window.fetch.__nd) {
     const of = window.fetch;
@@ -675,9 +681,23 @@
     const ns = function () { ndBusy(1); let done = false; this.addEventListener('loadend', () => { if (!done) { done = true; ndBusy(-1); } }); try { return os.apply(this, arguments); } catch (e) { if (!done) { done = true; ndBusy(-1); } throw e; } };
     ns.__nd = 1; XMLHttpRequest.prototype.send = ns;
   }
-  const addBar = () => { if (!document.getElementById('nd-bar')) { const b = document.createElement('div'); b.id = 'nd-bar'; document.body.appendChild(b); } };
+  const BAR_SHADOW_CSS = '.b{position:absolute;inset:0;opacity:0;transition:opacity .25s ease .1s}' +
+    '.b.on{opacity:1;transition-delay:.15s}' +
+    '.b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--nd-primary,#5254a3) 30%,color-mix(in oklch,var(--nd-primary,#5254a3),#fff 35%) 70%,transparent);transform-origin:left;transform:translateX(-100%)}' +
+    '.b.on::before{animation:nd-bar 1.1s ease-in-out infinite}' +
+    '@keyframes nd-bar{0%{transform:translateX(-100%) scaleX(.3)}50%{transform:translateX(20%) scaleX(.6)}100%{transform:translateX(110%) scaleX(.3)}}';
+  const addBar = () => {
+    if (document.getElementById('nd-loadbar')) return;
+    const h = document.createElement('div'); h.id = 'nd-loadbar';
+    h.style.cssText = 'position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;pointer-events:none;overflow:hidden';
+    const sr = h.attachShadow({ mode: 'open' });
+    sr.innerHTML = '<style>' + BAR_SHADOW_CSS + '</style><div class="b"></div>';
+    barIn = sr.lastChild;
+    if (ndPending > 0) barIn.classList.add('on');
+    document.body.appendChild(h);
+  };
   if (document.body) addBar(); else document.addEventListener('DOMContentLoaded', addBar, { once: true });
-  setInterval(() => { if (document.body && !document.getElementById('nd-bar')) addBar(); }, 2000);
+  setInterval(() => { if (document.body && !document.getElementById('nd-loadbar')) addBar(); }, 2000);
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
