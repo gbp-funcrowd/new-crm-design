@@ -3681,4 +3681,12 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div:has(> div > div[style*="min-height: 600px"][style*="width: 300px"])::before{content:"ตั้งค่าการสมัครสมาชิก";display:flex;align-items:center;min-height:44px;margin:0 0 16px;padding-right:120px;font-size:var(--nd-fs-xl);font-weight:700;line-height:28px;color:var(--nd-text)}
 /* addPoint / addWallet: the submit button has Bootstrap m-5 on a full-width button, so it was pushed 40px right and overflowed the card */
 #kt_content form.d-flex.flex-column > button.btn.m-5:last-child{align-self:stretch;width:auto!important;max-width:none!important;margin:16px 0 0!important;height:44px}
+/* customer-addwallet (+ similar forms): 300px expiry block → full width; empty mb-5 spacer and the submit button's m-5 left ~100px of blank space above the button */
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"]:has(> div > label + div .MuiSelect-root){width:100%!important;align-self:stretch}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div[style*="flex-direction: column"]:has(> label + div .MuiSelect-root){align-items:stretch!important;margin:0!important;gap:8px}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div > label + div[style*="flex-wrap: wrap"]{margin:0!important}
+#kt_content form.d-flex.flex-column > div[style*="width: 300px"] > div > label + div[style*="flex-wrap: wrap"] > *{flex:1 1 200px;min-width:0}
+#kt_content form.d-flex.flex-column > div.mb-5:empty{display:none!important}
+#kt_content form.d-flex.flex-column > div:has(> button.btn.m-5:only-child){align-self:stretch;margin-top:16px}
+#kt_content form.d-flex.flex-column > div > button.btn.m-5:only-child{align-self:stretch;width:auto!important;max-width:none!important;margin:0!important;height:44px}
 }
