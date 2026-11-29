@@ -285,9 +285,9 @@
     for (let n = h.parentElement; n && n !== content; n = n.parentElement) {
       if (getComputedStyle(n).backgroundColor === 'rgb(255, 255, 255)' && n.getBoundingClientRect().width > cw * 0.8) { card = n; break; }
     }
-    // ใส่เฉพาะหน้าที่มีกล่องเดียวและเตี้ยกว่า 60% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีปก)
+    // ใส่เฉพาะหน้าที่มีกล่องเดียวและเตี้ยกว่า 70% ของจอ (หน้าที่เนื้อหายาวไม่ต้องมีปก)
     const more = (n) => { for (; n && n !== content; n = n.parentElement) { for (let x = n.nextElementSibling; x; x = x.nextElementSibling) { if (x.offsetHeight > 40) return true; } } return false; };
-    if (!card || card.getBoundingClientRect().height > window.innerHeight * 0.6 || more(card)) return off();
+    if (!card || card.getBoundingClientRect().height > window.innerHeight * 0.7 || more(card)) return off();
     if (!document.getElementById('nd-band-css')) { const st = document.createElement('style'); st.id = 'nd-band-css'; st.textContent = BAND_CSS; document.head.appendChild(st); }
     if (!on) content.setAttribute('data-nd-cover-page', '');
     if (content.style.getPropertyValue('--nd-cover-img') !== url) content.style.setProperty('--nd-cover-img', url);
