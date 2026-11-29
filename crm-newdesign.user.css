@@ -3703,4 +3703,15 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 /* forms: Bootstrap mb-5 (40px) on the last block before the submit button made the gap 56px; keep the same 16px gap as between fields */
 #kt_content form.d-flex.flex-column > div.mb-5:has(~ div > button[type="submit"], ~ div > button.btn-primary, ~ button.btn-primary){margin-bottom:0!important}
 #kt_content form.d-flex.flex-column > div.mb-5 > h6:only-child{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;color:var(--nd-muted)!important}
+
+/* ===== rolesManage tabs (about roles / branches / admin list): one full-width row of equal tabs with a shared base line, instead of wrapping onto two lines ===== */
+@media (max-width:767.98px){
+  #kt_content .card-header > .card-title:has(div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){flex:1 0 100%!important;max-width:100%!important}
+  #kt_content .card-title > div:has(> div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){flex:1 1 auto!important;min-width:0!important;width:100%!important}
+  #kt_content .card-title div.mt-2:has(> div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text){align-self:stretch!important;width:100%!important;margin-top:4px!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text){flex-wrap:nowrap!important;gap:0!important;width:100%!important;border-bottom:1px solid var(--nd-line)!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text) > button.MuiButton-text{flex:1 1 0!important;min-width:0!important;height:44px!important;padding:0 4px!important;margin:0 0 -1px!important;border-radius:0!important;background:transparent!important;border-bottom-color:var(--nd-primary)!important;border-bottom-width:2px!important}
+  #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text) > button.MuiButton-text > p{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  #kt_content .card-header:has(> .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text) > .card-toolbar{margin-top:16px!important}
+}
 }
