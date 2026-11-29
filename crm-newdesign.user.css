@@ -3731,4 +3731,7 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 }
 #kt_content .card-body > .MuiStack-root > .MuiFormControl-root:has(#outlined-adornment-search:not([value=""])) > label[data-shrink="true"]{opacity:0!important}
 #kt_content .card-body > .MuiStack-root > .MuiFormControl-root:has(#outlined-adornment-search[value=""]) > label[data-shrink="true"]{transform:translate(14px,16px) scale(1)!important;color:var(--nd-muted)!important;opacity:.8}
+
+/* ===== shopping categories: the scrolling middle strip also matched the row rule (margin-top 8px, side padding), so its circles sat 8px lower than "ทั้งหมด" / "ทุกหมวด" ===== */
+#kt_content div:has(> #category-all) > div:has(> [id^="category-"]):not([id]){margin:0!important;padding:0 0 8px!important;align-self:flex-start}
 }
