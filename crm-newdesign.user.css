@@ -3742,4 +3742,9 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content .w-100:has(#category-all)::before{padding-top:0!important;margin:0!important}
 #kt_content .w-100:has(#category-all) div:has(> div > div > .package-search-input) > div:first-child{margin:0!important;padding:12px 0 0!important}
 #kt_content .w-100:has(#category-all) > div:has(> #category-all){margin-top:12px!important}
+
+/* ===== /categories (เลือกหมวดสินค้า, opened from "ทุกหมวด"): every category as a tile in a 4-column grid (6 from 600px) instead of one loose row with double side padding ===== */
+#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px!important;padding:0!important;margin:16px 0 0!important;max-width:none!important;width:100%!important}
+#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])) > [id^="category-"]{width:auto!important;min-width:0!important;flex:none!important;margin:0!important;padding:12px 4px!important;background:#fff;border:1px solid var(--nd-line);border-radius:16px;cursor:pointer}
+@media (min-width:600px){#kt_content div:has(> #category-all):not(:has(> #category-more)):not(:has(> div > [id^="category-"])){grid-template-columns:repeat(6,minmax(0,1fr))}}
 }
