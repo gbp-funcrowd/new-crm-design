@@ -3725,3 +3725,8 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 
 /* ===== shopping: 16px between the price-sort / view-mode row and the product list (was 4px) ===== */
 #kt_content .d-flex.justify-content-end:has(> .mode-icon){margin-bottom:16px!important}
+
+/* ===== shopping: tighter vertical rhythm: title → search 12px, search → categories 12px (was ~35px / 8px + padding) ===== */
+#kt_content .w-100:has(#category-all)::before{padding-top:0!important;margin:0!important}
+#kt_content .w-100:has(#category-all) div:has(> div > div > .package-search-input) > div:first-child{margin:0!important;padding:12px 0 0!important}
+#kt_content .w-100:has(#category-all) > div:has(> #category-all){margin-top:12px!important}
