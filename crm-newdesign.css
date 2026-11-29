@@ -9,7 +9,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
 
 :root {
-  --nd-ver: "1.20.10";
+  --nd-ver: "1.20.11";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: #5254a3;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -4022,5 +4022,12 @@ html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) #nd-cover-btn
 #nd-cart{position:relative;width:36px;height:36px;margin-right:8px;border:0;border-radius:50%;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
 #nd-cart:active{background:rgba(255,255,255,.15)}
 #nd-cart .nd-cart-n:empty{display:none}
-#nd-cart .nd-cart-n{position:absolute;top:-4px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:var(--nd-fs-2xs);font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--nd-primary)}
+#nd-cart .nd-cart-n{position:absolute;top:-5px;right:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:var(--nd-fs-xs);font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}
 html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){position:fixed!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* ===== Navbar language pill (globe + TH/EN) replaces round flag ===== */
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"]){display:inline-flex!important;align-items:center;gap:4px;width:auto!important;height:30px!important;padding:0 12px 0 8px!important;margin-left:8px!important;border-radius:999px!important;border:1.5px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:var(--nd-fs-xs);font-weight:700;letter-spacing:.3px;line-height:1}
+#kt_header_mobile .btn-dropdown > img[src*="/flags/"]{display:none!important}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"])::before{content:"";flex:0 0 16px;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"])::after{content:"EN"}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="238-thailand"])::after{content:"TH"}
