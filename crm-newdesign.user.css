@@ -3799,7 +3799,7 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
   #kt_content#kt_content:has(.center-content ~ .d-flex.justify-content-center.mt-4:not(:empty)){padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 }
 
-/* ===== version footer at the bottom of the side menu: CSS version (from --nd-ver, set by tools/build-usercss.py) + loader version (data-nd-js, set by the loader) ===== */
+/* ===== version footer at the bottom of the side menu: CSS version (from --nd-ver, set by tools/build-usercss.py) + loader version (data-nd-js on the menu list, set by the loader) ===== */
 #kt_aside .aside-menu ul.menu-nav::after{content:"ดีไซน์ " var(--nd-ver);display:block;list-style:none;margin:16px 16px 8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:var(--nd-fs-2xs);line-height:16px;color:rgba(255,255,255,.45);letter-spacing:.02em}
-#kt_aside[data-nd-js] .aside-menu ul.menu-nav::after{content:"ดีไซน์ " var(--nd-ver) " · สคริปต์ " attr(data-nd-js)}
+#kt_aside .aside-menu ul.menu-nav[data-nd-js]::after{content:"ดีไซน์ " var(--nd-ver) " · สคริปต์ " attr(data-nd-js)}
 }
