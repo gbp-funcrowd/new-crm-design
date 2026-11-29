@@ -67,7 +67,7 @@
 #root .btn, #root .MuiButtonBase-root, #root .ql-editor {
   font-family: "Bai Jamjuree", "Sarabun", system-ui, sans-serif !important;
 }
-body#kt_body, #kt_wrapper {
+body#kt_body, #kt_wrapper:not([style*="background"]) {
   background: var(--nd-bg) !important;           /* แทนพื้นหลังลายน้ำเดิม */
 }
 
