@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.16.1
+// @version      1.17.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -419,6 +419,44 @@
   };
   const startCreateMember = () => { syncCreateMember(); setInterval(syncCreateMember, 700); };
   if (document.body) startCreateMember(); else document.addEventListener('DOMContentLoaded', startCreateMember, { once: true });
+
+  // พื้นหลังที่ร้านตั้งเอง (เปลี่ยนธีมสี > พื้นหลัง): บอก CSS ว่าเป็นขาว / สว่าง / มืด
+  // html[data-nd-bg="white|light|dark"]: ขาว = การ์ดไม่มีกรอบ/เงา, มืด = ตัวหนังสือนอกการ์ดเป็นสีขาว
+  const bgCache = {};
+  const lumOf = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const imgLum = (url) => {
+    if (url in bgCache) return bgCache[url];
+    bgCache[url] = null;
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0, 16, 16);
+        const d = x.getImageData(0, 0, 16, 16).data; let t = 0;
+        for (let i = 0; i < d.length; i += 4) t += lumOf(d[i], d[i + 1], d[i + 2]);
+        bgCache[url] = t / (d.length / 4);
+      } catch (e) { bgCache[url] = 0.1; } // อ่านรูปไม่ได้ ถือว่ามืดไว้ก่อน (ตัวหนังสือขาวมีเงา อ่านได้ทั้งบนรูปสว่างและมืด)
+      syncBg();
+    };
+    im.onerror = () => { bgCache[url] = 0.1; syncBg(); };
+    im.src = url;
+    return null;
+  };
+  const syncBg = () => {
+    const w = document.getElementById('kt_wrapper'); const root = document.documentElement;
+    let mode = '';
+    if (w && /background/.test(w.getAttribute('style') || '')) {
+      const cs = getComputedStyle(w);
+      const m = (cs.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+      let L = null;
+      if (m) L = imgLum(m[1]);
+      else { const c = (cs.backgroundColor || '').match(/[\d.]+/g); if (c && (c[3] === undefined || +c[3] > 0.5)) L = lumOf(+c[0], +c[1], +c[2]); }
+      if (L !== null) mode = !m && L > 0.97 ? 'white' : L > 0.4 ? 'light' : 'dark';
+    }
+    if ((root.getAttribute('data-nd-bg') || '') !== mode) { if (mode) root.setAttribute('data-nd-bg', mode); else root.removeAttribute('data-nd-bg'); }
+  };
+  const startBg = () => { syncBg(); setInterval(syncBg, 1000); };
+  if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
   const IDX = '__ndIdx';

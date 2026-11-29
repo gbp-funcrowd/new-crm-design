@@ -3752,3 +3752,21 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
 #kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"] > [style*="border-radius: 50%"]{width:100%!important;height:auto!important;aspect-ratio:1 / 1;border-radius:0!important;box-shadow:none!important;object-fit:cover;background-size:cover!important;background-position:center!important}
 #kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > #category-all > [style*="border-radius: 50%"]{background-size:48px!important;background-repeat:no-repeat!important;background-color:var(--nd-tint-2,#eef)!important}
 #kt_content div:has(> h1):has(> div > #category-all):not(:has(#category-more)) > div:has(> #category-all) > [id^="category-"] > [style*="border-radius: 50%"] + div{padding:12px 12px 0!important;text-align:left!important;font-size:var(--nd-fs-base)!important;font-weight:700!important;line-height:20px!important}
+
+/* ===== shop background setting (loader 1.17.0 sets html[data-nd-bg]) ===== */
+/* white background: page boxes lose their white frame and shadow (nothing to lift them off); fields and tiles keep a thin line so they stay visible */
+html[data-nd-bg="white"] #kt_content :is(.card, .card.card-custom, .d-flex.flex-row.w-100.position-relative){box-shadow:none!important;border-color:transparent!important}
+html[data-nd-bg="white"] #kt_content div[mode] > div.text-center{box-shadow:none!important}
+html[data-nd-bg="white"] #kt_content .package-search-input{box-shadow:none!important}
+html[data-nd-bg="white"] #kt_content div:has(> .package-search-input){box-shadow:none!important;border:1px solid var(--nd-line)!important}
+/* dark colour or dark image: text that sits straight on the background turns white with a soft shadow; text inside white boxes is unchanged */
+html[data-nd-bg="dark"] #kt_content :is(h1,h2,h3,h4,h5,h6):not(.card *):not(.modal *):not(.MuiDialog-root *):not([class*="sc-"] .text-center *),
+html[data-nd-bg="dark"] #kt_content .w-100:has(#category-all)::before,
+html[data-nd-bg="dark"] #kt_content div[style*="max-width: 100vw"]:has(> div > div > div > .package-search-input):not(.w-100)::before,
+html[data-nd-bg="dark"] #kt_content .container:has(> .coupon-card)::before,
+html[data-nd-bg="dark"] #kt_content .container:has(> div:first-child > div > .package-search-input)::before,
+html[data-nd-bg="dark"] #kt_content div:has(> div > [style*="border-radius: 50%"] + div) [style*="border-radius: 50%"] + div,
+html[data-nd-bg="dark"] #kt_content div:has(> #category-all) [style*="border-radius: 50%"] + div,
+html[data-nd-bg="dark"] #kt_content .w-75.mx-auto span,
+html[data-nd-bg="dark"] #kt_content div[mode] + .d-flex.py-3 > span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html[data-nd-bg="dark"] #kt_content div:has(> #category-all):not(:has(#category-more)) > [id^="category-"] [style*="border-radius: 50%"] + div{color:var(--nd-text)!important;text-shadow:none}
