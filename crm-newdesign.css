@@ -9,7 +9,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
 
 :root {
-  --nd-ver: "1.20.9";
+  --nd-ver: "1.20.11";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: #5254a3;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -1902,7 +1902,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 /* ===== หน้ารายละเอียดสินค้า (shopProduct/<id>) แบบแอปในมือถือ ===== */
 @media (max-width:767.98px){
 #kt_content div:has(> .card-toolbar + .center-content){position:relative;padding:0!important;margin-top:-4px}
-#kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar{position:absolute;top:12px;left:var(--nd-gutter,16px);z-index:5;margin:0!important}
+#kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar{position:absolute;top:12px;right:var(--nd-gutter,16px);left:auto;z-index:5;margin:0!important}
 #kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar > div{margin:0!important}
 #kt_content div:has(> .card-toolbar + .center-content) > .card-toolbar .btn{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;border:0!important}
 #kt_content .card-toolbar + .center-content{padding:0!important}
@@ -1920,7 +1920,7 @@ body .MuiAutocomplete-popper .MuiAutocomplete-noOptions,body .MuiAutocomplete-po
 #kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child > .d-flex > img{width:34px!important;height:34px!important;border-radius:50%!important;object-fit:cover;background:#fff}
 #kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:last-child > .d-flex > span{font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-text)!important;line-height:1.3}
 #kt_content .card-toolbar + .center-content div:has(> .flaticon2-next){flex:none;white-space:nowrap;background:#fff!important}
-#kt_content .card-toolbar + .center-content > div > div[style*="max-width: 500px"]{margin:0!important;padding:20px 20px 8px!important;font-size:var(--nd-fs-md)!important;font-weight:700!important;max-width:none!important;border-top:8px solid var(--nd-bg,#f4f4f8)}
+#kt_content .card-toolbar + .center-content > div > div[style*="max-width: 500px"]{margin:0!important;padding:8px 20px 8px!important;font-size:var(--nd-fs-md)!important;font-weight:700!important;max-width:none!important;border-top:0!important}
 #kt_content .card-toolbar + .center-content > div > div:has(> .ql-editor){padding:0 20px 20px!important}
 #kt_content div:has(> .card-toolbar + .center-content) ~ .d-flex.justify-content-center.mt-4:not(:empty),#kt_content .card-toolbar + .center-content ~ .d-flex.justify-content-center.mt-4:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0!important;padding:12px var(--nd-gutter,16px) calc(12px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--nd-line);gap:12px}
 #kt_content div:has(> .card-toolbar + .center-content) ~ .d-flex.justify-content-center.mt-4:not(:empty) :is(.btn,button){flex:1 1 0;min-height:48px;border-radius:14px!important;margin:0!important}
@@ -3790,3 +3790,244 @@ html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row
 /* ===== version footer at the bottom of the side menu: CSS version (from --nd-ver, set by tools/build-usercss.py) + loader version (data-nd-js on the menu list, set by the loader) ===== */
 #kt_aside .aside-menu ul.menu-nav::after{content:"ดีไซน์ " var(--nd-ver);display:block;list-style:none;margin:16px 16px 8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:var(--nd-fs-2xs);line-height:16px;color:rgba(255,255,255,.45);letter-spacing:.02em}
 #kt_aside .aside-menu ul.menu-nav[data-nd-js]::after{content:"ดีไซน์ " var(--nd-ver) " · สคริปต์ " attr(data-nd-js)}
+
+/* ===== หน้าสถิติ: การ์ดชั้นเดียว — กราฟ/หัวข้อที่อยู่ในการ์ดใหญ่อยู่แล้วไม่มีกรอบ/พื้นขาว/เงาซ้อน, มือถือคั่นแต่ละหัวข้อด้วยเส้นบาง ===== */
+#kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id],
+#kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id] > div:only-child,
+#kt_content#kt_content .card :is(div.flex-grow-1, div[id], div[class*="sc-"]):has(> div > .apexcharts-canvas):not(.flex-1){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+@media (max-width:767.98px){
+  #kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div:not(:first-child) > div[id],
+  #kt_content#kt_content .card .card-body:has(.apexcharts-canvas) > div > div[id] + div[id]{border-top:1px solid var(--nd-line)!important;padding-top:20px!important}
+}
+
+/* ===== product page without "More for you": the white details sheet runs to the bottom of the screen (no page background strip under it); with the customer buy bar, the space for the bar is white too ===== */
+@media (max-width:767.98px){
+  #kt_content#kt_content#kt_content:has(.card-toolbar + .center-content > div > div:last-child > .ql-editor){padding-bottom:0!important}
+  #kt_content .card-toolbar + .center-content > div:has(> div:last-child > .ql-editor){padding-bottom:0!important}
+  #kt_content .card-toolbar + .center-content > div > div:last-child:has(> .ql-editor){padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
+  #kt_content:has(.center-content ~ .d-flex.justify-content-center.mt-4:not(:empty)) .card-toolbar + .center-content > div > div:last-child:has(> .ql-editor){padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+  #kt_content .center-content ~ .d-flex.justify-content-center.mt-4:empty{margin:0!important}
+}
+
+/* ===== product buy dialog (variants + quantity): bottom sheet on mobile, variant cards in 2 columns (selected = brand border; the site gives only the selected one a border-style), brand buttons ===== */
+.MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img){border-radius:24px!important;box-shadow:0 24px 48px -12px rgba(20,20,40,.35)!important;overflow:hidden}
+.MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img) > .MuiDialogContent-root{padding:20px!important}
+.MuiDialog-paper .d-block.mx-auto:has(> .d-flex.align-items-end > img){display:flex!important;flex-direction:column;gap:20px}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end:has(> img){margin:0!important;gap:16px;align-items:center!important;padding-bottom:20px;border-bottom:1px solid var(--nd-line)}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > img{width:88px!important;height:88px!important;border-radius:16px!important;object-fit:cover;background:var(--nd-tint-2);flex:none}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > div{display:flex;flex-direction:column;gap:4px}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > div > .d-flex{align-items:baseline;gap:8px}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > div > .d-flex > div:first-child{font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-primary)!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > div > .d-flex > div + div{font-size:var(--nd-fs-sm)!important;color:var(--nd-muted)!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.align-items-end > div > .mt-2{margin:0!important;font-size:var(--nd-fs-xs)!important;color:var(--nd-muted)!important}
+.MuiDialog-paper .d-block.mx-auto > .my-5:has(> .d-flex.flex-wrap){margin:0!important}
+.MuiDialog-paper .d-block.mx-auto > .my-5 > .p2{margin:0 0 8px!important;font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-text)!important}
+.MuiDialog-paper .d-block.mx-auto > .my-5 > .d-flex.flex-wrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0!important}
+.MuiDialog-paper .d-block.mx-auto > .my-5 > .d-flex.flex-wrap > div{width:auto!important;margin:0!important;min-height:52px;height:auto!important;padding:8px 12px 8px 8px!important;background:#fff!important;border-radius:12px!important;border-width:2px!important;border-color:var(--nd-primary)!important;box-shadow:0 0 0 1px var(--nd-line);cursor:pointer;font-size:var(--nd-fs-sm);font-weight:600;color:var(--nd-text)}
+.MuiDialog-paper .d-block.mx-auto > .my-5 > .d-flex.flex-wrap > div .default-variant-image,.MuiDialog-paper .d-block.mx-auto > .my-5 > .d-flex.flex-wrap > div img{border-radius:8px!important;margin-inline:0 12px!important;flex:none}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4{padding:0!important;margin:0!important;width:100%!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4 > span{font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-text)!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4 > div > div{height:40px;border-radius:12px!important;border-color:var(--nd-line)!important;overflow:hidden;align-items:center;display:flex}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4 > div > div > div:first-child,.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4 > div > div > div:last-child{width:36px!important;height:100%;display:flex;align-items:center;justify-content:center;font-size:var(--nd-fs-lg);color:var(--nd-primary);cursor:pointer}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-between.px-4 input{font-size:var(--nd-fs-md)!important;font-weight:600}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-center:last-child{gap:12px}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-center:last-child > button{flex:1 1 0;width:auto!important;margin:0!important;min-height:48px;border-radius:14px!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-center:last-child > button.MuiButton-contained:not(.Mui-disabled){background:var(--nd-primary)!important;color:#fff!important;border:0!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-center:last-child > button.MuiButton-outlined:not(.Mui-disabled){background:#fff!important;color:var(--nd-primary)!important;border:1.5px solid color-mix(in srgb,var(--nd-primary) 45%,transparent)!important}
+.MuiDialog-paper .d-block.mx-auto > .d-flex.justify-content-center:last-child > button.Mui-disabled{background:var(--nd-tint-2)!important;color:var(--nd-muted)!important;border:0!important}
+@media (max-width:767.98px){
+  .MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img){margin:auto 0 0!important;width:100%!important;max-width:none!important;max-height:calc(100% - 48px)!important;border-radius:24px 24px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
+  .MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img) > .MuiDialogContent-root{padding:28px 20px 20px!important}
+  .MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img)::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-20px;border-radius:4px;background:var(--nd-line-2)}
+}
+
+/* ===== product page (customer view): the floating cart sits at the top right, so the back button moves left of it ===== */
+html:not([data-nd-cart]) #kt_content div:has(> div > div > img[alt="Shopping Cart"]) div:has(> .card-toolbar + .center-content) > .card-toolbar{right:calc(var(--nd-gutter,16px) + 56px)!important;left:auto!important}
+
+/* ===== floating cart button (customer pages): round glass button top-right, red count badge on its corner ===== */
+#kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){top:72px!important;right:var(--nd-gutter,16px)!important;width:44px!important;height:44px!important;min-width:0!important;padding:0!important;box-sizing:border-box!important;border-radius:50%!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)!important;display:flex!important;align-items:center;justify-content:center;z-index:6!important}
+#kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)) img{height:22px!important;width:22px!important;display:block}
+#kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)) > div:first-child:not(:has(img)){position:absolute!important;top:-4px!important;right:-4px!important;left:auto!important;bottom:auto!important;min-width:20px!important;width:auto!important;height:20px!important;padding:0 8px!important;border-radius:999px!important;background:#ef4444!important;color:#fff!important;font-size:var(--nd-fs-2xs)!important;font-weight:700!important;line-height:20px!important;text-align:center;box-shadow:0 0 0 2px #fff,0 2px 6px -1px rgba(239,68,68,.5)!important;display:flex;align-items:center;justify-content:center;z-index:1}
+#kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)) > div:has(> img){display:flex;align-items:center;justify-content:center;line-height:0}
+#kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)) .text-danger:empty{display:none}
+
+/* ===== checkout (จ่ายเงิน): sections as white cards on the page background, choice cards for shipping, white payment row, summary card ===== */
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout){background:transparent!important;padding:16px var(--nd-gutter,16px) calc(24px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column;gap:12px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child{width:100%!important;max-width:none!important;display:flex;flex-direction:column;gap:12px;margin:0!important;padding:0!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div:empty, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:empty{display:none!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > h3{margin:4px 4px 0!important;font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-ink,var(--nd-text))!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div:not(:empty):not(.d-flex), #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > p + div.d-flex, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;padding:16px!important;margin:0!important;width:100%!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div:not(:empty) > :is(div,label):first-child:not(.position-relative):not(:has(> label)), #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > label:first-child, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div:first-child > span, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div:first-child[style*="font-weight"]{font-size:var(--nd-fs-base)!important;font-weight:700!important;color:var(--nd-text)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .d-flex.px-3{padding:0!important;margin:0 0 8px!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div{display:flex;gap:12px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:8px;border-radius:0!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > img{width:88px!important;height:88px!important;min-width:88px;border-radius:14px!important;object-fit:cover;background:var(--nd-tint-2)}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3{padding:0!important;min-width:0;gap:2px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3 > div:nth-child(2){font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3 > div:nth-child(3), #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3 > div:nth-child(4){font-size:var(--nd-fs-xs)!important;color:var(--nd-muted)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .d-flex.flex-wrap > div:first-child{font-size:var(--nd-fs-md)!important;font-weight:700!important;color:var(--nd-primary)!important;margin-right:8px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .d-flex.flex-wrap > div + div{font-size:var(--nd-fs-xs)!important;color:var(--nd-muted)!important;text-decoration:line-through;align-self:flex-end}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .align-self-end > div{height:34px;border-radius:10px!important;border-color:var(--nd-line)!important;overflow:hidden;display:flex;align-items:center}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .align-self-end > div > div:first-child, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .align-self-end > div > div:last-child{width:32px!important;height:100%;display:flex;align-items:center;justify-content:center;color:var(--nd-primary);font-size:var(--nd-fs-md);cursor:pointer}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div:has(> div + div + div){background:var(--nd-tint-2)!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:14px!important;padding:12px 16px!important;width:100%!important;margin:0!important;font-size:var(--nd-fs-sm)!important;color:var(--nd-text)!important;line-height:1.5}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div:has(> div + div + div) > div:empty{display:none}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div:has(> div > label > div > input[type=checkbox]){font-size:var(--nd-fs-base)!important;font-weight:700!important;color:var(--nd-text)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div:has(> label > div > input[type=checkbox]){display:flex;flex-direction:column;gap:8px;margin-top:8px;font-weight:400}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label:has(> div > input[type=checkbox]){margin:0!important;padding:12px 16px!important;min-height:52px;height:auto!important;border:1.5px solid var(--nd-line)!important;border-radius:14px!important;background:#fff!important;cursor:pointer;gap:12px;font-size:var(--nd-fs-sm)}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label:has(> div > input:checked){border-color:var(--nd-primary)!important;background:var(--nd-tint)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label > div > input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px!important;height:20px!important;min-width:20px;margin:0 12px 0 0!important;border-radius:50%!important;border:2px solid var(--nd-line-2)!important;background:#fff!important;align-self:center;position:relative}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label > div > input[type=checkbox]:checked{border:6px solid var(--nd-primary)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label > div > div > .mb-2{margin:0!important;font-weight:600;color:var(--nd-text)}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label > div > div > .ql-editor:empty{display:none}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > div > label > div:last-child{font-weight:600;color:var(--nd-text);white-space:nowrap}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .d-flex.mt-2.mb-3{margin:8px 0 0!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child #remark-checkout{height:96px!important;min-height:96px;border-radius:12px!important;margin-top:8px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child #remark-checkout ~ .text-right{font-size:var(--nd-fs-2xs)!important;color:var(--nd-muted)!important;margin-top:4px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > p.MuiTypography-root{margin:0 0 -12px!important;padding:16px 16px 4px!important;background:var(--nd-card,#fff);border:1px solid var(--nd-line);border-bottom:0;border-radius:var(--nd-radius,20px) var(--nd-radius,20px) 0 0;font-size:var(--nd-fs-base)!important;font-weight:700!important;color:var(--nd-text)!important;position:relative;z-index:1}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > p + div.d-flex{border-top:0!important;border-radius:0 0 var(--nd-radius,20px) var(--nd-radius,20px)!important;padding-top:8px!important;gap:8px;box-shadow:none!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > p + div.d-flex > p{flex:1 1 auto;min-width:0;height:44px;border:1px solid var(--nd-line)!important;border-radius:12px!important;margin:0!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > p + div.d-flex > button{height:44px!important;border-radius:12px!important;padding:0 16px!important;white-space:nowrap;flex:none;box-shadow:none!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"]{background:#fff!important;display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px!important;cursor:pointer;position:relative}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div{color:var(--nd-text)!important;height:auto!important;border:0!important;padding:0!important;background:transparent!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div:first-child{font-weight:700;font-size:var(--nd-fs-base);white-space:nowrap}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div:first-child br{display:none}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div:last-child{flex:1 1 auto;margin-left:auto!important;text-align:right;color:var(--nd-muted)!important;font-size:var(--nd-fs-sm)}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div:last-child:empty::before{content:"เลือกช่องทาง";color:var(--nd-primary);font-weight:600}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"]::after{content:"";width:8px;height:8px;border-right:2px solid var(--nd-muted);border-bottom:2px solid var(--nd-muted);transform:rotate(-45deg);flex:none;margin-left:4px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2){color:var(--nd-text)!important;display:flex;flex-direction:column;gap:12px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div{margin:0!important;font-size:var(--nd-fs-sm)!important;color:var(--nd-text)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div div{font-size:inherit!important;color:inherit!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div > div:last-child{font-weight:600}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:nth-last-child(3){margin-top:4px!important;padding:12px 0 4px!important;border-top:1px dashed var(--nd-line-2)!important;background:transparent!important;font-size:var(--nd-fs-md)!important;font-weight:700!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:nth-last-child(3) > div:last-child{color:var(--nd-primary)!important;font-size:var(--nd-fs-xl)!important;font-weight:700}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:last-child{gap:12px;margin-top:8px!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:last-child > button{height:48px!important;border-radius:14px!important;margin:0!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:last-child > .btn-light{width:auto!important;flex:0 0 auto;padding:0 20px!important;border:1px solid var(--nd-line)!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:nth-child(2) > div:last-child > .MuiButton-root{flex:1 1 auto}
+
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .d-flex.flex-wrap{align-items:baseline!important;column-gap:8px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative .d-flex.flex-wrap > div{margin:0!important;line-height:1.3!important;align-self:baseline!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .d-flex.px-3 > span + span{color:var(--nd-primary)!important;font-size:var(--nd-fs-sm)!important;font-weight:600}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .d-flex.px-3 + button{width:100%!important;min-height:48px;margin:0!important;border:1.5px dashed color-mix(in srgb,var(--nd-primary) 45%,transparent)!important;border-radius:14px!important;background:var(--nd-tint)!important;color:var(--nd-primary)!important;font-weight:600;font-size:var(--nd-fs-sm)!important;box-shadow:none!important}
+
+/* ===== address book (/address, opened from checkout "จัดการที่อยู่"): page background, left title, dashed add-address card, full-width brand confirm ===== */
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer){background:transparent!important;padding:56px var(--nd-gutter,16px) calc(24px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column;gap:12px}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > h3{margin:0 0 4px!important;text-align:left!important;font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-ink,var(--nd-text))!important;padding-right:120px}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > h3 + div:empty{display:none!important}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex.cursor-pointer{margin:0!important;padding:0 16px!important;min-height:56px;align-items:center;gap:12px;background:var(--nd-card,#fff);border:1.5px dashed color-mix(in srgb,var(--nd-primary) 45%,transparent);border-radius:var(--nd-radius,20px);color:var(--nd-primary)!important;font-weight:600;font-size:var(--nd-fs-base)}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex.cursor-pointer > div{color:var(--nd-primary)!important;font-size:var(--nd-fs-base)!important;margin:0!important}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex.cursor-pointer > div:first-child{width:24px!important;height:24px!important;border-radius:50%!important;border:0!important;background:var(--nd-primary)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:var(--nd-fs-md)!important;line-height:1}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex:last-child:has(> button){margin-top:8px}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex:last-child > button{width:100%!important;max-width:none!important;height:48px!important;border:0!important;border-radius:14px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-base)!important;font-weight:600!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div[style*="background-color"] > div:last-child{display:flex!important;justify-content:flex-end;align-items:center}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div, #kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3{height:auto!important;min-height:0!important}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div > .p-3 > .flex-grow-1{flex:0 0 auto!important;margin-top:8px}
+#kt_content#kt_content div[style*="padding-inline"]:has(#remark-checkout) > div:first-child > div > .position-relative > div{margin-bottom:0!important}
+
+/* ===== coupon dialog (checkout "ใส่รหัสคูปอง"): bottom sheet on mobile, tinted groups instead of teal boxes, 44px inputs, brand buttons ===== */
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root){border-radius:24px!important;overflow:hidden}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root{padding:24px 20px 20px!important;display:flex;flex-direction:column;gap:12px}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > p:first-child{font-size:var(--nd-fs-lg)!important;font-weight:700!important;color:var(--nd-text)!important;margin:0 0 4px!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div:not(.MuiBox-root):not(:has(*)){font-size:var(--nd-fs-base)!important;font-weight:700!important;color:var(--nd-text)!important;margin:4px 0 -4px!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div:has(> form), .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div:has(> .MuiSelect-root){background:var(--nd-tint-2)!important;border-radius:16px!important;padding:12px 16px 16px!important;margin:0!important;display:flex;flex-direction:column;gap:8px}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div:has(> form) > div:first-child, .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div:has(> .MuiSelect-root) > div:first-child{font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-muted)!important;margin:0!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div > form{display:flex!important;gap:8px;align-items:stretch;margin:0!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root .MuiOutlinedInput-root{background:#fff!important;border-radius:12px!important;min-height:44px}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root .MuiOutlinedInput-root .MuiOutlinedInput-input{min-height:0!important;padding-top:12px!important;padding-bottom:12px!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root .MuiOutlinedInput-notchedOutline{border-color:var(--nd-line)!important;border-radius:12px!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root .Mui-focused .MuiOutlinedInput-notchedOutline{border-color:var(--nd-primary)!important;border-width:1.5px!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div > form > button{height:44px!important;min-width:72px!important;border-radius:12px!important;box-shadow:none!important;font-weight:600!important;flex:none}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div > form > button:not(.Mui-disabled){background:var(--nd-primary)!important;color:#fff!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > div > form > button.Mui-disabled{background:#fff!important;color:var(--nd-muted)!important;border:1px solid var(--nd-line)!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > hr{margin:4px 0!important;border:0!important;border-top:1px solid var(--nd-line)!important;opacity:1;background:transparent!important;height:0!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > .MuiBox-root{margin:0!important;padding:4px 0!important;align-items:baseline}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > .MuiBox-root *{font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > .MuiBox-root > :last-child, .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > .MuiBox-root > :last-child *{font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-primary)!important}
+.MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root) > .MuiBox-root > button:last-child{width:100%!important;height:48px!important;border:0!important;border-radius:14px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;margin:4px 0 0!important}
+@media (max-width:767.98px){
+  .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root){margin:auto 0 0!important;width:100%!important;max-width:none!important;max-height:calc(100% - 48px)!important;border-radius:24px 24px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
+  .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root)::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-20px;border-radius:4px;background:var(--nd-line-2);z-index:1}
+}
+
+/* ===== close (×) button the loader adds to bottom-sheet dialogs (product buy / coupon) ===== */
+.MuiDialog-paper > .nd-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--nd-tint-2);color:var(--nd-text);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:2}
+.MuiDialog-paper > .nd-x:hover{background:var(--nd-tint)}
+
+/* ===== checkout payment method (/checkout/payment): title left, method choice cards (selected = the site puts a child in the dot), full-width confirm ===== */
+#kt_content div:has(> h4 + div + div > div .mr-4 + img){background:transparent!important;padding:16px var(--nd-gutter,16px) calc(24px + env(safe-area-inset-bottom))!important;max-width:none!important;width:100%!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4{padding:8px 180px 8px 4px!important;margin:0 0 8px!important;font-size:var(--nd-fs-xl)!important;font-weight:700!important;color:var(--nd-ink,var(--nd-text))!important;background:transparent!important;line-height:1.3!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div:empty{display:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div{display:flex!important;flex-direction:column;gap:8px;margin:0!important;width:100%!important;height:auto!important;background:var(--nd-card,#fff);border:1px solid var(--nd-line);border-radius:var(--nd-radius,20px);box-shadow:var(--nd-shadow-sm);padding:16px!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div{width:100%!important;margin:0!important;min-height:60px;height:auto!important;padding:16px 16px!important;border:1.5px solid var(--nd-line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff!important;display:flex;align-items:center;cursor:pointer}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div:has(.mr-4 > div){border-color:var(--nd-primary)!important;background:var(--nd-tint)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div > div:has(> .mr-4){width:100%!important;display:flex;align-items:center;margin:0!important;height:auto!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4{width:20px!important;height:20px!important;min-width:20px;margin:0 12px 0 0!important;border-radius:50%!important;background:#fff!important;border:2px solid var(--nd-line-2)!important;box-sizing:border-box}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4:has(> div){border:6px solid var(--nd-primary)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4 > div{display:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .mr-4 + img{width:24px!important;height:24px!important;margin-right:12px!important;object-fit:contain}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div span{font-size:var(--nd-fs-base)!important;font-weight:600!important;color:var(--nd-text)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div > div .text-right{font-size:var(--nd-fs-sm)!important;color:var(--nd-muted)!important;font-weight:500}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child:has(> button){margin-top:16px!important;width:100%!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button{width:100%!important;height:48px!important;border-radius:14px!important;background:var(--nd-primary)!important;color:#fff!important;font-size:var(--nd-fs-base)!important;font-weight:600!important;box-shadow:none!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > div:last-child > button.Mui-disabled{background:var(--nd-tint-2)!important;color:var(--nd-muted)!important}
+/* pages with both the floating cart and the injected back button: back button sits left of the cart */
+html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) > #nd-back{transform:translateX(-56px)}
+
+/* payment method page: title, back button, methods and confirm all inside one white card (readable on patterned shop backgrounds) */
+#kt_content div:has(> h4 + div + div > div .mr-4 + img){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter,16px) 24px!important;width:auto!important;padding:20px 16px!important;min-height:0!important;height:auto!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4{padding:4px 132px 12px 0!important;margin:0!important;font-size:var(--nd-fs-lg)!important}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4 + div + div{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+/* checkout flow (checkout, payment method, address book): no floating cart, the customer is already checking out */
+#kt_content:is(:has(#remark-checkout),:has(div > h4 + div + div > div .mr-4 + img),:has(div[style*="min-height: 100v"] > .d-flex.cursor-pointer.mb-4.p-1)) div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){display:none!important}
+#kt_content#kt_content:is(:has(#remark-checkout),:has(div > h4 + div + div > div .mr-4 + img),:has(div[style*="min-height: 100v"] > .d-flex.cursor-pointer.mb-4.p-1)) > #nd-back{transform:none}
+#kt_content div:has(> h4 + div + div > div .mr-4 + img) > h4{min-height:44px;display:flex;align-items:center;padding:0 132px 0 0!important;margin:0 0 16px!important}
+
+/* address book: title, back button, add-address and confirm inside one white card like other pages */
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter,16px) 24px!important;padding:20px 16px!important;min-height:0!important;height:auto!important;gap:16px!important}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > h3{min-height:44px;display:flex;align-items:center;padding:0 132px 0 0!important;margin:0!important;font-size:var(--nd-fs-lg)!important}
+#kt_content div[style*="min-height: 100v"]:has(> h3 + div + .d-flex.cursor-pointer) > .d-flex.cursor-pointer{border-radius:16px!important;background:var(--nd-tint)!important}
+
+/* home: cover collapse button sits left of the floating cart */
+html:not([data-nd-cart]) #kt_content:has(img[alt="Shopping Cart"]) #nd-cover-btn{transform:translate(-52px,5px)}
+
+/* ===== contact page (ติดต่อเรา): one white card with title row, logo, shop name and contact rows; no floating cart ===== */
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img){background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius,20px)!important;box-shadow:var(--nd-shadow-sm)!important;margin:16px var(--nd-gutter,16px) 24px!important;padding:20px 16px 8px!important;width:auto!important;max-width:none!important}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > h2{min-height:44px;display:flex;align-items:center;padding:0 132px 0 0!important;margin:0 0 8px!important;font-size:var(--nd-fs-lg)!important}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > .d-flex.flex-wrap{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important;margin:0!important;justify-content:center}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > .d-flex.flex-wrap > img{width:96px!important;height:96px!important;max-height:none!important;object-fit:contain;border-radius:24px!important;background:var(--nd-tint-2);padding:8px;margin:0 auto!important}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > div:last-child{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > div:last-child > div{padding:0!important;width:100%!important}
+#kt_content#kt_content div[style*="background-color: transparent"]:has(> h2 + .d-flex.flex-wrap > img) > div:last-child > div > .p-2:first-child{text-align:center;font-size:var(--nd-fs-lg)!important;font-weight:700!important;padding:12px 0 8px!important;border-bottom:1px solid var(--nd-line)}
+#kt_content:has(div[style*="background-color: transparent"] > h2 + .d-flex.flex-wrap > img) div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){display:none!important}
+#kt_content#kt_content:has(div[style*="background-color: transparent"] > h2 + .d-flex.flex-wrap > img) > #nd-back{transform:none}
+
+/* ===== customer history (/history): one-line scrollable tabs, compact record cards, empty rows hidden ===== */
+#kt_content .card-body > div > div[style*="flex-wrap: wrap"]:has(> button.MuiButton-outlined){flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#kt_content .card-body > div > div[style*="flex-wrap: wrap"]:has(> button.MuiButton-outlined)::-webkit-scrollbar{display:none}
+#kt_content .card-body > div > div[style*="flex-wrap: wrap"]:has(> button.MuiButton-outlined) > button{flex:none!important;white-space:nowrap!important;height:36px!important;min-height:36px!important;padding:0 16px!important;border-radius:999px!important;border:1px solid var(--nd-line)!important;background:#fff!important;color:var(--nd-text)!important;font-size:var(--nd-fs-sm)!important;font-weight:500!important;text-transform:none!important;box-shadow:none!important}
+#kt_content .card-body > div > div[style*="flex-wrap: wrap"]:has(> button.MuiButton-outlined) > button[style*="revert"]{background:var(--nd-primary)!important;border-color:var(--nd-primary)!important;color:#fff!important;font-weight:600!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span){padding:0!important;background:transparent!important;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"]{margin:0!important;padding:16px 16px!important;border:1px solid var(--nd-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;display:flex;flex-direction:column;gap:8px}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div{display:flex!important;align-items:baseline;gap:8px;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div:has(> span:empty){display:none!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div > label{flex:0 0 84px;width:84px!important;margin:0!important;font-weight:400!important;font-size:var(--nd-fs-xs)!important;color:var(--nd-muted)!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div > span{flex:1 1 auto;min-width:0;font-size:var(--nd-fs-sm)!important;color:var(--nd-text)!important;font-weight:500;word-break:break-word}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div:first-child{padding-bottom:8px!important;margin-bottom:2px!important;border-bottom:1px solid var(--nd-line)!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div:first-child > label{flex:none;width:auto!important}
+#kt_content .card-body > .promotions:has(> div[style*="border-radius"] > div > label[style*="margin-right"] + span) > div[style*="border-radius"] > div:first-child > span{font-weight:600;font-size:var(--nd-fs-sm)!important}
+/* floating cart hidden on sub-pages that show a back button (it collides with the title row); the product page keeps it */
+#kt_content:is(:has(.card-header .card-toolbar .btn),:has(> #nd-back)):not(:has(.card-toolbar + .center-content)) div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){display:none!important}
+#kt_content#kt_content:is(:has(.card-header .card-toolbar .btn),:has(> #nd-back)):not(:has(.card-toolbar + .center-content)) > #nd-back{transform:none}
+
+/* ===== cart in the mobile navbar (loader adds #nd-cart next to the language flag and sets html[data-nd-cart]); the site's floating cart stays in the DOM but hidden ===== */
+#nd-cart{position:relative;width:36px;height:36px;margin-right:8px;border:0;border-radius:50%;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
+#nd-cart:active{background:rgba(255,255,255,.15)}
+#nd-cart .nd-cart-n:empty{display:none}
+#nd-cart .nd-cart-n{position:absolute;top:-5px;right:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:var(--nd-fs-xs);font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}
+html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:has(div div img)){position:fixed!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* ===== Navbar language pill (globe + TH/EN) replaces round flag ===== */
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"]){display:inline-flex!important;align-items:center;gap:4px;width:auto!important;height:30px!important;padding:0 12px 0 8px!important;margin-left:8px!important;border-radius:999px!important;border:1.5px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:var(--nd-fs-xs);font-weight:700;letter-spacing:.3px;line-height:1}
+#kt_header_mobile .btn-dropdown > img[src*="/flags/"]{display:none!important}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"])::before{content:"";flex:0 0 16px;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="/flags/"])::after{content:"EN"}
+#kt_header_mobile#kt_header_mobile .topbar-item > .btn-dropdown:has(> img[src*="238-thailand"])::after{content:"TH"}

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.17.1
+// @version      1.18.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -383,7 +383,8 @@
         a.appendChild(b);
       }
       const on = pinned.has(pathOf(a.getAttribute('href')));
-      b.classList.toggle('on', on); b.title = on ? 'เลิกปักหมุด' : 'ปักหมุดเมนูนี้';
+      if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+      const tt = on ? 'เลิกปักหมุด' : 'ปักหมุดเมนูนี้'; if (b.title !== tt) b.title = tt;
     });
     renderPins(false);
   };
@@ -413,9 +414,11 @@
       li.after(mine);
     }
     const on = location.pathname.replace(/\/$/, '') === href;
-    mine.classList.toggle('menu-item-active', on);
+    if (mine.classList.contains('menu-item-active') !== on) mine.classList.toggle('menu-item-active', on);
     const a = mine.querySelector(':scope > a.menu-link'), ref = li.parentElement.querySelector(':scope > li:not(.menu-item-active):not(#nd-create-member):not(.nd-pin-item) > a.menu-link[href]');
-    if (a && ref) { a.style.cssText = ref.getAttribute('style') || ''; const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) t1.style.cssText = t2.getAttribute('style') || ''; }
+    // เขียนสไตล์เฉพาะตอนที่ต่างจากเดิม: เขียนซ้ำทุก 0.7 วินาทีทำให้ทั้งหน้าคำนวณสไตล์ใหม่ตลอด (เมนูกดช้า)
+    const same = (el, src) => { const v = src.getAttribute('style') || ''; if ((el.getAttribute('style') || '') !== v) { if (v) el.setAttribute('style', v); else el.removeAttribute('style'); } };
+    if (a && ref) { same(a, ref); const t1 = a.querySelector('.menu-text'), t2 = ref.querySelector('.menu-text'); if (t1 && t2) same(t1, t2); }
   };
   const startCreateMember = () => { syncCreateMember(); setInterval(syncCreateMember, 700); };
   if (document.body) startCreateMember(); else document.addEventListener('DOMContentLoaded', startCreateMember, { once: true });
@@ -459,7 +462,7 @@
   if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
 
   // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่าน attr(data-nd-js) ของ ul.menu-nav)
-  const ND_JS_VER = '1.17.1';
+  const ND_JS_VER = '1.18.0';
   setInterval(() => { const a = document.querySelector('#kt_aside .aside-menu ul.menu-nav'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
@@ -657,13 +660,16 @@
   const startCards = () => { tagCards(); setInterval(tagCards, 400); };
   if (document.body) startCards(); else document.addEventListener('DOMContentLoaded', startCards, { once: true });
 
-  // แถบโหลดด้านบน: นับคำขอ fetch / XHR ที่ค้างอยู่ แล้วติด html.nd-busy ให้ CSS แสดงแถบ
-  let ndPending = 0, ndBusyT = 0;
+  // แถบโหลดด้านบน: นับคำขอ fetch / XHR ที่ค้างอยู่ แล้วแสดงแถบ
+  // แถบอยู่ใน Shadow DOM: สลับคลาสข้างในไม่ทำให้เบราว์เซอร์คำนวณสไตล์ใหม่ทั้งหน้า
+  // (ไฟล์ CSS มีกฎ :has() เยอะ เปลี่ยนคลาสที่ <html> ครั้งเดียวกินเวลา ~0.1–0.5 วินาทีบนมือถือ)
+  let ndPending = 0, ndBusyT = 0, barIn = null;
+  const setBusy = (on) => { if (barIn && barIn.classList.contains('on') !== on) barIn.classList.toggle('on', on); };
   const ndBusy = (d) => {
     ndPending = Math.max(0, ndPending + d);
     clearTimeout(ndBusyT);
-    if (ndPending > 0) document.documentElement.classList.add('nd-busy');
-    else ndBusyT = setTimeout(() => { if (!ndPending) document.documentElement.classList.remove('nd-busy'); }, 120);
+    if (ndPending > 0) setBusy(true);
+    else ndBusyT = setTimeout(() => { if (!ndPending) setBusy(false); }, 120);
   };
   if (window.fetch && !window.fetch.__nd) {
     const of = window.fetch;
@@ -675,9 +681,71 @@
     const ns = function () { ndBusy(1); let done = false; this.addEventListener('loadend', () => { if (!done) { done = true; ndBusy(-1); } }); try { return os.apply(this, arguments); } catch (e) { if (!done) { done = true; ndBusy(-1); } throw e; } };
     ns.__nd = 1; XMLHttpRequest.prototype.send = ns;
   }
-  const addBar = () => { if (!document.getElementById('nd-bar')) { const b = document.createElement('div'); b.id = 'nd-bar'; document.body.appendChild(b); } };
+  const BAR_SHADOW_CSS = '.b{position:absolute;inset:0;opacity:0;transition:opacity .25s ease .1s}' +
+    '.b.on{opacity:1;transition-delay:.15s}' +
+    '.b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--nd-primary,#5254a3) 30%,color-mix(in oklch,var(--nd-primary,#5254a3),#fff 35%) 70%,transparent);transform-origin:left;transform:translateX(-100%)}' +
+    '.b.on::before{animation:nd-bar 1.1s ease-in-out infinite}' +
+    '@keyframes nd-bar{0%{transform:translateX(-100%) scaleX(.3)}50%{transform:translateX(20%) scaleX(.6)}100%{transform:translateX(110%) scaleX(.3)}}';
+  const addBar = () => {
+    if (document.getElementById('nd-loadbar')) return;
+    const h = document.createElement('div'); h.id = 'nd-loadbar';
+    h.style.cssText = 'position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;pointer-events:none;overflow:hidden';
+    const sr = h.attachShadow({ mode: 'open' });
+    sr.innerHTML = '<style>' + BAR_SHADOW_CSS + '</style><div class="b"></div>';
+    barIn = sr.lastChild;
+    if (ndPending > 0) barIn.classList.add('on');
+    document.body.appendChild(h);
+  };
   if (document.body) addBar(); else document.addEventListener('DOMContentLoaded', addBar, { once: true });
-  setInterval(() => { if (document.body && !document.getElementById('nd-bar')) addBar(); }, 2000);
+  setInterval(() => { if (document.body && !document.getElementById('nd-loadbar')) addBar(); }, 2000);
+
+  // ปุ่มกากบาทปิดบนหน้าต่างแบบ bottom sheet (เลือกสินค้า / คูปอง): กดแล้วจำลองการแตะพื้นหลัง ให้ MUI ปิดหน้าต่างเอง
+  const SHEET_SEL = '.MuiDialog-paper:has(> .MuiDialogContent-root > .d-block.mx-auto > .d-flex.align-items-end > img), .MuiDialog-paper:has(> .MuiBox-root > div > form input[type=text]):has(.MuiSelect-root)';
+  const closeSheet = (paper) => {
+    const c = paper.closest('.MuiDialog-container');
+    if (c) { c.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); c.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+    setTimeout(() => { if (paper.isConnected) paper.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }, 150);
+  };
+  const syncSheetX = () => {
+    let list; try { list = document.querySelectorAll(SHEET_SEL); } catch (e) { return; }
+    list.forEach((p) => {
+      if (p.querySelector(':scope > .nd-x')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'nd-x'; b.setAttribute('aria-label', 'ปิด');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeSheet(p); });
+      p.appendChild(b);
+    });
+  };
+  const startSheetX = () => setInterval(syncSheetX, 400);
+  if (document.body) startSheetX(); else document.addEventListener('DOMContentLoaded', startSheetX, { once: true });
+
+  // ตะกร้าสินค้าบน navbar มือถือ: ปุ่ม #nd-cart ข้างธงภาษา แสดงจำนวนจากตะกร้าลอยของเว็บ กดแล้วกดตะกร้าเดิมแทน (CSS ซ่อนตะกร้าลอยเมื่อ html[data-nd-cart])
+  const cartOrig = () => { const im = document.querySelector('#kt_content img[alt="Shopping Cart"]'); return im && im.parentElement && im.parentElement.parentElement; };
+  const syncCart = () => {
+    const orig = cartOrig();
+    const dd = document.querySelector('#kt_header_mobile .dropdown');
+    const grp = dd && dd.parentElement;
+    let btn = document.getElementById('nd-cart');
+    if (!orig || !grp) {
+      if (btn) btn.remove();
+      if (document.documentElement.hasAttribute('data-nd-cart')) document.documentElement.removeAttribute('data-nd-cart');
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'nd-cart'; btn.setAttribute('aria-label', 'ตะกร้าสินค้า');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 7V6a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 .92l1 12A2 2 0 0 1 19.2 22H4.8a2 2 0 0 1-2-2.08l1-12A1 1 0 0 1 4.8 7zm2 0h6V6a3 3 0 0 0-6 0zm-1 4.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zm8 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/></svg><span class="nd-cart-n"></span>';
+      btn.addEventListener('click', (e) => { e.preventDefault(); const o = cartOrig(); if (o) o.click(); });
+    }
+    if (grp.firstElementChild !== btn) grp.insertBefore(btn, grp.firstElementChild);
+    const f = orig.firstElementChild;
+    const count = f && !f.querySelector('img') ? f.textContent.trim() : '';
+    const n = btn.lastElementChild;
+    if (n.textContent !== count) n.textContent = count;
+    if (!document.documentElement.hasAttribute('data-nd-cart')) document.documentElement.setAttribute('data-nd-cart', '');
+  };
+  const startCart = () => { syncCart(); setInterval(syncCart, 500); };
+  if (document.body) startCart(); else document.addEventListener('DOMContentLoaded', startCart, { once: true });
 
   // ให้ไฟล์ดีไซน์อยู่ท้ายสุดเสมอ (เว็บอาจเพิ่ม <style> ทีหลัง)
   const keepLast = () => {
