@@ -4085,7 +4085,7 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 #kt_content#kt_content:has(.container[style*="z-index"] > div > div.promotions[style*="padding: 30px 50px"]) > #nd-back{align-self:flex-end!important;margin:32px calc(var(--nd-gutter) + var(--nd-pad)) -76px auto!important;z-index:5;transform:none!important}
 
 /* ===== order history (/order-history): one card, order boxes with header band, readable type ===== */
-#kt_content#kt_content div[class*="sc-"]:has(> header.mb-5 > h4.mx-5):has(> div > div > section > ul > li > img){margin:16px var(--nd-gutter) 24px!important;padding:16px var(--nd-pad) 8px!important;background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
+#kt_content#kt_content div[class*="sc-"]:has(> header.mb-5 > h4.mx-5):has(> div > div > section > ul > li > img){min-height:0!important;height:auto!important;margin:16px var(--nd-gutter) 24px!important;padding:16px var(--nd-pad) 8px!important;background:var(--nd-card,#fff)!important;border:1px solid var(--nd-line)!important;border-radius:var(--nd-radius)!important;box-shadow:var(--nd-shadow-sm)!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > header.mb-5{margin:0 0 12px!important;padding:0!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > header.mb-5 > h4{margin:0!important;min-height:44px;display:flex;align-items:center;padding-right:132px!important;font-size:var(--nd-fs-xl)!important;font-weight:800!important;color:var(--nd-text)!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > header.mb-5 > div{display:none!important}
@@ -4107,4 +4107,6 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > div.d-flex.py-3{padding:8px 0!important;gap:8px}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > div.d-flex.py-3 select{height:36px!important;border-radius:10px!important;background-color:var(--nd-tint)!important;margin-right:8px!important}
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > div.d-flex.py-3 span{font-size:var(--nd-fs-sm);color:var(--nd-muted)}
+#kt_content#kt_content .container[style*="z-index"] > div.h3.pt-4:has(> .MuiBox-root > button + button) + .container:empty{margin:0 0 24px!important;width:auto!important;max-width:none!important}
+#kt_content#kt_content .container[style*="z-index"] > div:has(> div.promotions[style*="padding: 30px 50px"]){display:flex!important;flex-direction:column!important;align-items:stretch!important}
 }
