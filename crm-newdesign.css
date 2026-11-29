@@ -3702,3 +3702,17 @@ body:has(#kt_aside li.menu-item-active > :is(a[href$="/admin/statistics/main"],a
   #kt_content .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"]:has(> button.MuiButton-text) > button.MuiButton-text > p{margin:0!important;font-size:var(--nd-fs-sm)!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
   #kt_content .card-header:has(> .card-title div.mt-2 > div[style*="gap: 10px 5px"][style*="flex-wrap: wrap"] > button.MuiButton-text) > .card-toolbar{margin-top:16px!important}
 }
+
+/* ===== customers/create (สร้างสมาชิก): shorter form on mobile: country code + phone, first + last name, email + birthday, starting points + wallet share a row; full-width submit ===== */
+@media (max-width:767.98px){
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > *{grid-column:1 / -1;min-width:0}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div.form-group:is(:has(> input[name="firstName"]),:has(> input[name="lastName"]),:has(> input[name="initialPoints"]),:has(> input[name="initialWallet"]),:has(> input[name="email"]),:has(> label + .MuiTextField-root input[placeholder="DD/MM/YYYY"])){grid-column:auto}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]){flex-wrap:nowrap!important;gap:12px!important;align-items:flex-start!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child{flex:0 0 176px!important;width:176px!important;min-width:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child *{min-width:0!important;max-width:100%!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child > div{margin:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:last-child{flex:1 1 0!important;min-width:0!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div[style*="flex-wrap: wrap"]:has(input[name="phone"]) > div.form-group:first-child label, #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div.form-group > div.mb-3:first-child:has(+ .d-flex input[type="radio"]){display:block;font-size:var(--nd-fs-sm)!important;font-weight:600!important;color:var(--nd-text)!important;line-height:20px!important;margin:0 0 8px!important}
+  #kt_content form:has(> div.form-group > input[name="firstName"]):has(> div.form-group > input[name="lastName"]) > div:has(> button.MuiButton-contained):last-child > button{width:100%!important;height:48px!important}
+}
