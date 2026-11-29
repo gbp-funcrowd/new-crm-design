@@ -3773,3 +3773,15 @@ html[data-nd-bg="dark"] #kt_content div:has(> #category-all):not(:has(#category-
 html[data-nd-bg="dark"] #kt_content .mode-icon:not(.mode-is-selected){opacity:.85}
 html[data-nd-bg="dark"] #kt_content :is(.h1,.h2,.h3,.h4,.h5,.h6):not(.card *):not(.modal *):not(.MuiDialog-root *){color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 html[data-nd-bg="dark"] #kt_content .w-100:has(> div > .h1.fw-800)::before{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+/* ===== white shop background: the page card kept its border/shadow because a #kt_content#kt_content .card rule outranked the 1.20.7 reset ===== */
+html[data-nd-bg="white"] body #kt_content#kt_content :is(.card, .d-flex.flex-row.w-100.position-relative){box-shadow:none!important;border-color:transparent!important}
+
+/* ===== product page: share icon drawn whole (40px circle, contain) instead of squashed/clipped in 36px ===== */
+#kt_content .center-content > div > div:nth-child(2) > .d-flex:first-child img[src*="share_logo"]{width:40px!important;height:40px!important;padding:8px!important;object-fit:contain!important;overflow:visible!important}
+
+/* ===== product page: the 96px space for the fixed buy bar sat between the details box and "More for you"; it now goes at the bottom of the page, and only when the bar is shown ===== */
+@media (max-width:767.98px){
+  #kt_content .card-toolbar + .center-content > div{padding-bottom:16px!important}
+  #kt_content#kt_content:has(.center-content ~ .d-flex.justify-content-center.mt-4:not(:empty)){padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+}
