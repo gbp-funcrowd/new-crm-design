@@ -9,7 +9,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
 
 :root {
-  --nd-ver: "1.20.13";
+  --nd-ver: "1.21.0";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: #5254a3;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -4097,3 +4097,58 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 #kt_content#kt_content div[class*="sc-"]:has(> div > div > section > ul > li > img) > div.d-flex.py-3 span{font-size:var(--nd-fs-sm);color:var(--nd-muted)}
 #kt_content#kt_content .container[style*="z-index"] > div.h3.pt-4:has(> .MuiBox-root > button + button) + .container:empty{margin:0 0 24px!important;width:auto!important;max-width:none!important}
 #kt_content#kt_content .container[style*="z-index"] > div:has(> div.promotions[style*="padding: 30px 50px"]){display:flex!important;flex-direction:column!important;align-items:stretch!important}
+
+/* ===== มือถือ "ตัวใหญ่ อ่านง่าย" ทุกหน้า (1.21.0): Metronic ตั้ง html 12px บนจอเล็ก ข้อความที่ไม่มีขนาดของตัวเองเลยเล็กกว่าหน้าที่ออกแบบใหม่ ===== */
+/* ฟอร์มแถว .form-group.row ถูก width:100% ทับ ทำให้ขอบ -8px ขวาหาย ช่องกรอกไม่เต็มการ์ด */
+#kt_content#kt_content form .form-group.row{width:auto!important}
+/* ช่องกรอก/ช่องเลือกแบบเดิมของเว็บสูง 48px เท่าช่องเลือกแบบ MUI ในฟอร์มเดียวกัน */
+#kt_content#kt_content :is(input.form-control,select.form-control,.custom-select,form select){min-height:48px}
+@media (max-width:767.98px){
+  /* ข้อความพื้นฐานในเนื้อหา 14px */
+  #kt_content{font-size:var(--nd-fs-base)}
+  /* ป้ายเหนือช่องกรอก / ข้อความข้างสวิตช์ / เช็กบ็อกซ์ */
+  #kt_content#kt_content form label:not(:has(input,select,textarea,img,.MuiSwitch-root)):not(.text-danger),
+  #kt_content#kt_content :is(.col-form-label,label.form-label,.MuiFormLabel-root:not(.MuiInputLabel-root)){font-size:var(--nd-fs-base)!important;font-weight:600;color:var(--nd-text)}
+  #kt_content#kt_content .MuiInputLabel-root:not(.MuiInputLabel-shrink){font-size:var(--nd-fs-md)!important;font-weight:400!important;color:var(--nd-muted)!important}
+  #kt_content#kt_content :is(.MuiFormControlLabel-label,.checkbox,.radio,.switch){font-size:var(--nd-fs-base)!important}
+  /* ปุ่มที่มีข้อความ: สูงอย่างน้อย 44px ตัวอักษร 14px */
+  #kt_content#kt_content :is(.btn,.MuiButton-root):not(.btn-icon):not(.MuiIconButton-root):not(:empty):not(#nd-back){min-height:44px;font-size:var(--nd-fs-base)!important;padding-left:16px;padding-right:16px}
+  /* ช่องกรอก / ช่องเลือก / ช่องค้นหาของตาราง สูง 48px เท่ากันทุกหน้า */
+  #kt_content#kt_content .MuiInputBase-root:not(.MuiInputBase-multiline):not(.MuiTablePagination-input):not(:has(textarea)){min-height:48px}
+  #kt_content#kt_content .MuiInputBase-root input.MuiInputBase-input{font-size:var(--nd-fs-md)!important}
+  /* ข้อความช่วยเหลือ / หมายเหตุใต้ฟอร์ม */
+  #kt_content#kt_content :is(.form-text,.invalid-feedback,.MuiFormHelperText-root){font-size:var(--nd-fs-sm)!important}
+  /* แถบเครื่องมือตาราง MRT (คอลัมน์ / ตัวกรอง) */
+  #kt_content#kt_content .MuiToolbar-root .MuiButton-root{font-size:var(--nd-fs-sm)!important;min-height:36px}
+  /* ช่องค้นหาในแถวตัวกรอง เต็มความกว้างบนมือถือ (จอใหญ่จำกัด 360px) */
+  #kt_content#kt_content .row > [class*="col-"]:has(> input.form-control[placeholder*="ค้นหา"]){max-width:none!important;flex:1 1 100%!important}
+  /* แท็บ MUI */
+  #kt_content#kt_content .MuiTab-root{font-size:var(--nd-fs-base)!important;min-height:48px}
+}
+/* หน้าแรก: ชื่อเมนูในไทล์ 13px, กล่องคะแนน/วอลเล็ตตัวใหญ่ขึ้น, วันที่เริ่มต้น/สิ้นสุด 13px */
+@media (min-width:361px){
+  #kt_content#kt_content ul > li:has(img.main-page-icon) .text-center{font-size:var(--nd-fs-sm)!important}
+}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(3),:nth-child(4)) > label:first-child{font-size:var(--nd-fs-xs)!important;width:3.9em!important}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(3),:nth-child(4)) > label:nth-child(2){font-size:var(--nd-fs-xl)!important}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(5),:nth-child(6)) label{font-size:var(--nd-fs-sm)!important}
+/* ===== หน้ารายละเอียดสินค้า บนจอ ≥768px: รูปซ้าย ข้อมูลขวา (เว็บตั้งกรอบรูป 1:1 เต็มความกว้าง เลยเกิดช่องว่างใหญ่ใต้รูป, รายละเอียดถูกจำกัด 500px อยู่กลาง) ===== */
+@media (min-width:768px){
+  #kt_content#kt_content .card-toolbar + .center-content > div{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:32px;align-items:start;padding:24px!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:first-child{grid-column:1;grid-row:1 / span 4;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1 / 1;margin:0!important;border-radius:var(--nd-radius);overflow:hidden;background:var(--nd-tint-2)}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:first-child :is(.carousel,.carousel-inner,.carousel-item){width:100%!important;max-width:none!important;height:100%!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:first-child .carousel img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;border-radius:0!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:not(:first-child){grid-column:2;min-width:0;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:nth-child(2){padding-top:4px!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:nth-child(2) > .d-flex:first-child > div:first-child > div:first-child{font-size:var(--nd-fs-2xl)!important;font-weight:700!important;line-height:1.35!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div[style*="max-width: 500px"]{margin:24px 0 8px!important;padding-top:20px!important;border-top:1px solid var(--nd-line)!important;font-size:var(--nd-fs-md)!important;font-weight:700!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div:has(> .ql-editor){display:block!important;padding-bottom:0!important}
+  #kt_content#kt_content .card-toolbar + .center-content > div > div > .ql-editor{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;text-align:left}
+}
+/* ปุ่ม "คอลัมน์" เหนือตาราง (เว็บตั้ง 10px) */
+#kt_content#kt_content .card-body > .d-flex.justify-content-end > .MuiButton-outlined{font-size:var(--nd-fs-sm)!important;min-height:36px;padding:4px 16px!important;border-radius:999px!important;gap:4px}
+/* หน้าสถิติ: ตัวเลือก วัน/สัปดาห์/เดือน/ปี เป็นแถบปุ่มกลุ่ม ตัวใหญ่ขึ้น */
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)){display:inline-flex!important;gap:2px;margin:0!important;padding:4px!important;list-style:none;background:var(--nd-tint-2);border-radius:999px}
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li{margin:0!important;padding:8px 12px!important;border-radius:999px;font-size:var(--nd-fs-sm)!important;line-height:20px;cursor:pointer;white-space:nowrap}
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li:hover{background:#fff}
+#kt_content#kt_content .card .d-flex.justify-content-between:has(> div > ul > li + li + li){flex-wrap:wrap;row-gap:8px;column-gap:8px}
