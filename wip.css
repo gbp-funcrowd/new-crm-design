@@ -22,3 +22,10 @@
   /* แท็บ MUI */
   #kt_content#kt_content .MuiTab-root{font-size:var(--nd-fs-base)!important;min-height:48px}
 }
+/* หน้าแรก: ชื่อเมนูในไทล์ 13px, กล่องคะแนน/วอลเล็ตตัวใหญ่ขึ้น, วันที่เริ่มต้น/สิ้นสุด 13px */
+@media (min-width:361px){
+  #kt_content#kt_content ul > li:has(img.main-page-icon) .text-center{font-size:var(--nd-fs-sm)!important}
+}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(3),:nth-child(4)) > label:first-child{font-size:var(--nd-fs-xs)!important;width:4.4em!important}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(3),:nth-child(4)) > label:nth-child(2){font-size:var(--nd-fs-xl)!important}
+#kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(5),:nth-child(6)) label{font-size:var(--nd-fs-sm)!important}
