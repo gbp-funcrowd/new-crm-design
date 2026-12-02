@@ -21,6 +21,8 @@
   #kt_content#kt_content :is(.form-text,.invalid-feedback,.MuiFormHelperText-root){font-size:var(--nd-fs-sm)!important}
   /* แถบเครื่องมือตาราง MRT (คอลัมน์ / ตัวกรอง) */
   #kt_content#kt_content .MuiToolbar-root .MuiButton-root{font-size:var(--nd-fs-sm)!important;min-height:36px}
+  /* ช่องค้นหาในแถวตัวกรอง เต็มความกว้างบนมือถือ (จอใหญ่จำกัด 360px) */
+  #kt_content#kt_content .row > [class*="col-"]:has(> input.form-control[placeholder*="ค้นหา"]){max-width:none!important;flex:1 1 100%!important}
   /* แท็บ MUI */
   #kt_content#kt_content .MuiTab-root{font-size:var(--nd-fs-base)!important;min-height:48px}
 }
