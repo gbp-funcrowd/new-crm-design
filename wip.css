@@ -9,7 +9,8 @@
   #kt_content{font-size:var(--nd-fs-base)}
   /* ป้ายเหนือช่องกรอก / ข้อความข้างสวิตช์ / เช็กบ็อกซ์ */
   #kt_content#kt_content form label:not(:has(input,select,textarea,img,.MuiSwitch-root)):not(.text-danger),
-  #kt_content#kt_content :is(.col-form-label,label.form-label,.MuiFormLabel-root:not(.MuiInputLabel-shrink)){font-size:var(--nd-fs-base)!important;font-weight:600;color:var(--nd-text)}
+  #kt_content#kt_content :is(.col-form-label,label.form-label,.MuiFormLabel-root:not(.MuiInputLabel-root)){font-size:var(--nd-fs-base)!important;font-weight:600;color:var(--nd-text)}
+  #kt_content#kt_content .MuiInputLabel-root:not(.MuiInputLabel-shrink){font-size:var(--nd-fs-md)!important;font-weight:400!important;color:var(--nd-muted)!important}
   #kt_content#kt_content :is(.MuiFormControlLabel-label,.checkbox,.radio,.switch){font-size:var(--nd-fs-base)!important}
   /* ปุ่มที่มีข้อความ: สูงอย่างน้อย 44px ตัวอักษร 14px */
   #kt_content#kt_content :is(.btn,.MuiButton-root):not(.btn-icon):not(.MuiIconButton-root):not(:empty):not(#nd-back){min-height:44px;font-size:var(--nd-fs-base)!important;padding-left:16px;padding-right:16px}
