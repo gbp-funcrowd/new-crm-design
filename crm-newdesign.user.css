@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           CRM Thailand – New Design
 @namespace      crm-newdesign
-@version        1.21.1
+@version        1.22.0
 @description    ดีไซน์ใหม่ครอบเว็บ CRM (แก้แค่หน้าตา ลิงก์/ฟังก์ชันเดิมใช้ได้ปกติ) เปลี่ยนสีหลักได้ที่ปุ่มตั้งค่าใน Stylus
 @homepageURL    https://github.com/gbp-funcrowd/new-crm-design
 @updateURL      https://gbp-funcrowd.github.io/new-crm-design/crm-newdesign.user.css
@@ -21,7 +21,7 @@
 
 
 :root {
-  --nd-ver: "1.21.1";
+  --nd-ver: "1.22.0";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: /*[[brand]]*/;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -4169,4 +4169,25 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 #kt_content#kt_content ul > li:has(img.main-page-icon) > div{justify-content:center!important;align-items:center!important}
 /* ไอคอนไทล์: ไม่ใส่เงา (ไอคอนเส้นสีเดียวดูเหมือนมีเงาซ้อน) */
 #kt_content#kt_content img.main-page-icon{filter:none!important}
+/* ===== สีที่ร้านตั้งเอง (เปลี่ยนธีมสี) ใช้เป็นหลัก เมื่อร้านเปลี่ยนจากค่าเริ่มต้น (1.22.0, สคริปต์ 1.19.0 ตั้ง html[data-nd-shop-*="light|dark"] + --nd-shop-*) ===== */
+/* แถบด้านบน */
+html[data-nd-shop-nav] body #kt_header#kt_header, html[data-nd-shop-nav] body #kt_header_mobile#kt_header_mobile{background:var(--nd-shop-nav)!important;background-image:none!important}
+html[data-nd-shop-nav="light"] body #kt_header_mobile#kt_header_mobile :is(a span, svg, .svg-icon, i),
+html[data-nd-shop-nav="light"] body #kt_header#kt_header :is(svg, .svg-icon, i){color:#1a1a27!important}
+html[data-nd-shop-nav="light"] body #kt_header_mobile#kt_header_mobile #kt_aside_mobile_toggle span,
+html[data-nd-shop-nav="light"] body #kt_header_mobile#kt_header_mobile #kt_aside_mobile_toggle span::before,
+html[data-nd-shop-nav="light"] body #kt_header_mobile#kt_header_mobile #kt_aside_mobile_toggle span::after{background:#1a1a27!important}
+html[data-nd-shop-nav="light"] body #kt_header#kt_header #kt_quick_user_toggle{background:rgba(0,0,0,.06)!important;border-color:rgba(0,0,0,.1)!important}
+html[data-nd-shop-nav="light"] body #kt_header#kt_header #kt_quick_user_toggle *{color:#1a1a27!important}
+/* แถบเมนูข้าง */
+html[data-nd-shop-aside] body #kt_aside#kt_aside{background:var(--nd-shop-aside)!important;background-image:none!important}
+html[data-nd-shop-aside] body #kt_aside#kt_aside :is(#kt_brand,.brand,#kt_aside_menu,.aside-menu,.aside-menu-wrapper){background:transparent!important;background-image:none!important}
+html[data-nd-shop-aside="light"] body #kt_aside#kt_aside :is(.menu-text,.brand-logo,h2,.menu-section,.menu-icon,svg,i){color:#1a1a27!important}
+html[data-nd-shop-aside="light"] body #kt_aside#kt_aside .menu-item > .menu-link:hover,
+html[data-nd-shop-aside="light"] body #kt_aside#kt_aside .menu-item-active > .menu-link{background:rgba(0,0,0,.06)!important}
+html[data-nd-shop-aside="light"] body #kt_aside#kt_aside .aside-menu ul.menu-nav::after{color:rgba(0,0,0,.45);border-top-color:rgba(0,0,0,.1)}
+/* หน้าหลัก: การ์ดสมาชิก (พื้นหลังเว็บใส่ให้เองอยู่แล้ว) สีอักษร / สีตัวเลข ตามที่ตั้ง; พื้นการ์ดเข้มแต่ไม่ได้ตั้งสีอักษร → ขาว */
+html[data-nd-shop-hbg="dark"]:not([data-nd-shop-htext]) #kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:first-child,:nth-child(5),:nth-child(6)) label{color:#fff!important}
+html[data-nd-shop-htext] #kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:first-child,:nth-child(5),:nth-child(6)) label{color:var(--nd-shop-htext)!important}
+html[data-nd-shop-hnum] #kt_content#kt_content .d-flex.flex-row.w-100.position-relative > div > div:last-child > div:is(:nth-child(3),:nth-child(4)) > label:nth-child(2){color:var(--nd-shop-hnum)!important}
 }

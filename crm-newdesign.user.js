@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CRM Thailand – New Design (ตัวโหลด)
 // @namespace    crm-newdesign
-// @version      1.18.0
+// @version      1.19.0
 // @description  โหลดดีไซน์ใหม่ล่าสุดจาก GitHub ทุกครั้งที่เปิดหน้า (อัปเดตถึงเครื่องภายในราว 5 นาที) (ยกเว้น mini POS) ใช้กับ iPhone/Userscripts หรือ Tampermonkey
 // @match        https://crm-thailand.getcode.dev/shop/*
 // @match        https://crm-thailand-dev.getcode.dev/shop/*
@@ -461,8 +461,35 @@
   const startBg = () => { syncBg(); setInterval(syncBg, 1000); };
   if (document.body) startBg(); else document.addEventListener('DOMContentLoaded', startBg, { once: true });
 
+  // สีที่ร้านตั้งเอง (เปลี่ยนธีมสี > แถบด้านบน / แถบเมนู / หน้าหลัก) ใช้เป็นหลัก ถ้าต่างจากค่าเริ่มต้นของระบบ
+  // เว็บเขียนสีที่ตั้งไว้เป็น inline style; สคริปต์คัดลอกค่าเป็นตัวแปร CSS บน <html> + data-nd-shop-* ให้ CSS ใช้แทนสีดีไซน์
+  // เขียนเฉพาะตอนค่าเปลี่ยน (ทุกการเขียนทำให้ทั้งหน้าคำนวณสไตล์ใหม่)
+  const SHOP_DEF = { nav: 'rgb(26, 26, 39)', aside: 'rgb(30, 30, 45)', hbg: 'rgb(255, 255, 255)', htext: 'rgb(26, 26, 39)', hnum: 'rgb(21, 183, 179)' };
+  const inlineOf = (el, prop) => (el && el.style && el.style[prop]) || '';
+  const setShop = (key, val) => {
+    const root = document.documentElement, attr = 'data-nd-shop-' + key, v = '--nd-shop-' + key;
+    const on = !!val && val !== SHOP_DEF[key];
+    if (on) {
+      const c = val.match(/[\d.]+/g) || [], tone = c.length >= 3 && lumOf(+c[0], +c[1], +c[2]) > 0.4 ? 'light' : 'dark';
+      if (root.style.getPropertyValue(v) !== val) root.style.setProperty(v, val);
+      if (root.getAttribute(attr) !== tone) root.setAttribute(attr, tone);
+    } else if (root.hasAttribute(attr)) { root.removeAttribute(attr); root.style.removeProperty(v); }
+  };
+  const syncShop = () => {
+    setShop('nav', inlineOf(document.getElementById('kt_header') || document.getElementById('kt_header_mobile'), 'backgroundColor'));
+    setShop('aside', inlineOf(document.getElementById('kt_aside'), 'backgroundColor'));
+    const card = document.querySelector('#kt_content .d-flex.flex-row.w-100.position-relative');
+    if (!card) return; // หน้าอื่นไม่มีการ์ดสมาชิก: คงค่าเดิมไว้
+    setShop('hbg', inlineOf(card, 'backgroundColor'));
+    const info = card.querySelector(':scope > div > div:last-child');
+    setShop('htext', inlineOf(info && info.querySelector(':scope > div:first-child label'), 'color'));
+    setShop('hnum', inlineOf(info && info.querySelector(':scope > div:nth-child(3) > label:nth-child(2)'), 'color'));
+  };
+  const startShop = () => { syncShop(); setInterval(syncShop, 1000); };
+  if (document.body) startShop(); else document.addEventListener('DOMContentLoaded', startShop, { once: true });
+
   // เวอร์ชันสคริปต์ โชว์ท้ายเมนูข้างคู่กับเวอร์ชันดีไซน์ (CSS อ่าน attr(data-nd-js) ของ ul.menu-nav)
-  const ND_JS_VER = '1.18.0';
+  const ND_JS_VER = '1.19.0';
   setInterval(() => { const a = document.querySelector('#kt_aside .aside-menu ul.menu-nav'); if (a && a.getAttribute('data-nd-js') !== ND_JS_VER) a.setAttribute('data-nd-js', ND_JS_VER); }, 1000);
 
   // ปุ่มย้อนกลับทุกหน้า (แสดงเมื่อมาจากหน้าก่อนในเว็บนี้ และหน้านั้นยังไม่มีปุ่มย้อนกลับ)
