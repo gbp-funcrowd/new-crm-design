@@ -4155,3 +4155,5 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 /* ===== ไทล์เมนูหน้าแรก: ไอคอน+ชื่อจัดกลางกล่องจริง (เดิมจองที่ 2 บรรทัด ชื่อบรรทัดเดียวเลยลอยสูง เหลือที่ว่างด้านล่าง) (1.21.1) ===== */
 #kt_content#kt_content ul > li:has(img.main-page-icon) .text-center{min-height:0!important}
 #kt_content#kt_content ul > li:has(img.main-page-icon) > div{justify-content:center!important;align-items:center!important}
+/* ไอคอนไทล์: ไม่ใส่เงา (ไอคอนเส้นสีเดียวดูเหมือนมีเงาซ้อน) */
+#kt_content#kt_content img.main-page-icon{filter:none!important}
