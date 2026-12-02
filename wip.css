@@ -50,5 +50,5 @@
 #kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li:hover{background:#fff}
 /* โดนัท/พายบนจอใหญ่ไม่ให้โตเต็มคอลัมน์ (สูงเกินกราฟเส้นข้างๆ) */
 @media (min-width:768px){
-  #kt_content#kt_content .card .flex-grow-1:has(.apexcharts-pie){max-width:380px;margin-left:auto!important;margin-right:auto!important}
+  #kt_content#kt_content .card div:has(> .apexcharts-canvas .apexcharts-pie){max-width:380px!important;margin-left:auto!important;margin-right:auto!important}
 }
