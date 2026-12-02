@@ -2,6 +2,8 @@
 /* ===== มือถือ "ตัวใหญ่ อ่านง่าย" ทุกหน้า (1.21.0): Metronic ตั้ง html 12px บนจอเล็ก ข้อความที่ไม่มีขนาดของตัวเองเลยเล็กกว่าหน้าที่ออกแบบใหม่ ===== */
 /* ฟอร์มแถว .form-group.row ถูก width:100% ทับ ทำให้ขอบ -8px ขวาหาย ช่องกรอกไม่เต็มการ์ด */
 #kt_content#kt_content form .form-group.row{width:auto!important}
+/* ช่องกรอก/ช่องเลือกแบบเดิมของเว็บสูง 48px เท่าช่องเลือกแบบ MUI ในฟอร์มเดียวกัน */
+#kt_content#kt_content :is(input.form-control,select.form-control,.custom-select){min-height:48px}
 @media (max-width:767.98px){
   /* ข้อความพื้นฐานในเนื้อหา 14px */
   #kt_content{font-size:var(--nd-fs-base)}
@@ -12,7 +14,6 @@
   /* ปุ่มที่มีข้อความ: สูงอย่างน้อย 44px ตัวอักษร 14px */
   #kt_content#kt_content :is(.btn,.MuiButton-root):not(.btn-icon):not(.MuiIconButton-root):not(:empty):not(#nd-back){min-height:44px;font-size:var(--nd-fs-base)!important;padding-left:16px;padding-right:16px}
   /* ช่องกรอก / ช่องเลือก / ช่องค้นหาของตาราง สูง 48px เท่ากันทุกหน้า */
-  #kt_content#kt_content :is(input.form-control,select.form-control,.custom-select,select){min-height:48px}
   #kt_content#kt_content .MuiInputBase-root:not(.MuiInputBase-multiline):not(.MuiTablePagination-input):not(:has(textarea)){min-height:48px}
   #kt_content#kt_content .MuiInputBase-root input.MuiInputBase-input{font-size:var(--nd-fs-md)!important}
   /* ข้อความช่วยเหลือ / หมายเหตุใต้ฟอร์ม */
