@@ -9,7 +9,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap");
 
 :root {
-  --nd-ver: "1.21.0";
+  --nd-ver: "1.21.1";
   /* ===== เปลี่ยนสีทั้งระบบ: แก้แค่บรรทัด --nd-brand บรรทัดเดียว ===== */
   --nd-brand: #5254a3;            /* สีหลักของร้าน (ตรงกับสีธีมที่ตั้งในระบบ) */
 
@@ -4152,3 +4152,6 @@ html[data-nd-cart] #kt_content div:has(> div > img[alt="Shopping Cart"]):not(:ha
 #kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li{margin:0!important;padding:8px 12px!important;border-radius:999px;font-size:var(--nd-fs-sm)!important;line-height:20px;cursor:pointer;white-space:nowrap}
 #kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li:hover{background:#fff}
 #kt_content#kt_content .card .d-flex.justify-content-between:has(> div > ul > li + li + li){flex-wrap:wrap;row-gap:8px;column-gap:8px}
+/* ===== ไทล์เมนูหน้าแรก: ไอคอน+ชื่อจัดกลางกล่องจริง (เดิมจองที่ 2 บรรทัด ชื่อบรรทัดเดียวเลยลอยสูง เหลือที่ว่างด้านล่าง) (1.21.1) ===== */
+#kt_content#kt_content ul > li:has(img.main-page-icon) .text-center{min-height:0!important}
+#kt_content#kt_content ul > li:has(img.main-page-icon) > div{justify-content:center!important;align-items:center!important}
