@@ -42,3 +42,13 @@
   #kt_content#kt_content .card-toolbar + .center-content > div > div:has(> .ql-editor){display:block!important;padding-bottom:0!important}
   #kt_content#kt_content .card-toolbar + .center-content > div > div > .ql-editor{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;text-align:left}
 }
+/* ปุ่ม "คอลัมน์" เหนือตาราง (เว็บตั้ง 10px) */
+#kt_content#kt_content .card-body > .d-flex.justify-content-end > .MuiButton-outlined{font-size:var(--nd-fs-sm)!important;min-height:36px;padding:4px 16px!important;border-radius:999px!important;gap:4px}
+/* หน้าสถิติ: ตัวเลือก วัน/สัปดาห์/เดือน/ปี เป็นแถบปุ่มกลุ่ม ตัวใหญ่ขึ้น */
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)){display:inline-flex!important;gap:2px;margin:0!important;padding:4px!important;list-style:none;background:var(--nd-tint-2);border-radius:999px}
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li{margin:0!important;padding:6px 12px!important;border-radius:999px;font-size:var(--nd-fs-sm)!important;line-height:20px;cursor:pointer;white-space:nowrap}
+#kt_content#kt_content .card .d-flex.justify-content-between > div > ul:has(> li + li + li):not(:has(a, ul)) > li:hover{background:#fff}
+/* โดนัท/พายบนจอใหญ่ไม่ให้โตเต็มคอลัมน์ (สูงเกินกราฟเส้นข้างๆ) */
+@media (min-width:768px){
+  #kt_content#kt_content .card .flex-grow-1:has(.apexcharts-pie){max-width:380px;margin-left:auto!important;margin-right:auto!important}
+}
