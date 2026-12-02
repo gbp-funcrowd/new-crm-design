@@ -3,7 +3,7 @@
 /* ฟอร์มแถว .form-group.row ถูก width:100% ทับ ทำให้ขอบ -8px ขวาหาย ช่องกรอกไม่เต็มการ์ด */
 #kt_content#kt_content form .form-group.row{width:auto!important}
 /* ช่องกรอก/ช่องเลือกแบบเดิมของเว็บสูง 48px เท่าช่องเลือกแบบ MUI ในฟอร์มเดียวกัน */
-#kt_content#kt_content :is(input.form-control,select.form-control,.custom-select){min-height:48px}
+#kt_content#kt_content :is(input.form-control,select.form-control,.custom-select,form select){min-height:48px}
 @media (max-width:767.98px){
   /* ข้อความพื้นฐานในเนื้อหา 14px */
   #kt_content{font-size:var(--nd-fs-base)}
